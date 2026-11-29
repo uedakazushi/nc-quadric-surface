@@ -1,0 +1,394 @@
+% 日本語 LuaLaTeX。2026-11-29 / v0.1
+% エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6> rsfs5 <6-8> rsfs7 <8-> rsfs10}{}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  hypertexnames=false,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={非可換二次曲面のspectral双対化とFricke境界}}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{problem}[theorem]{問題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\kk}{k}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\HH}{\mathcal H_2}
+\newcommand{\HHstack}{\mathfrak H_2}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\coh}{coh}
+\DeclareMathOperator{\qgr}{qgr}
+\DeclareMathOperator{\Qgr}{Qgr}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Supp}{Supp}
+\title{非可換二次曲面のspectral双対化とFricke境界：\\
+  相対gerbe、延長障害、二次自己双対層}
+\author{}
+\date{2026年11月29日\quad v0.1}
+\input{shared/paper-reference-numbers}
+\begin{document}
+\maketitle
+\begin{abstract}
+二つの被約二根対で表示されるnoncubic非可換二次曲面について、
+点曲線とspectral曲線を交換する二同種双対を相対化する。
+滑らかな部分では、粗パラメータ上のFricke対合
+$\chi\mapsto\chi/(\chi-1)$ を持ち上げる自然な射を構成し、
+順序付き標的への射が二次線束を分類する $\mu_2$-gerbe となることを示す。
+さらに一般慣性の中心へのGalois作用を比較し、
+この粗対合を覆うどの射も一般点で表現可能にならないことを証明する。
+
+二根対が一根を共有する場合と一致する場合には、
+双対化の出力を構造対象付き $H_2$ 曲面の族へ延長できない。
+そこで、節点種数一二重被覆上のrank-one torsion-free層に
+対称な自己双対積を保持した有限型Artin stackを構成する。
+そのbalanced開を二形式の商stackとして認識し、
+自然な順序付きFricke射を全noncubic表示からこの標的の開へ延長する。
+延長射は平坦・有限表示・全射で、準連接層の直像が完全であり、
+境界の全 $2$-fiber は重み $(-2,2)$ の
+$[\{ab=0\}/\mathbb G_m]$ で与えられる。
+共通正則模型上の線束と二乗自明化の障害、
+ruling交換の半周期torsor、OU四重射とのKummer比較も記述する。
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+\label{sec:sp-introduction}
+
+非可換二次曲面を曲線と線束で記述するとき、
+同じ二次形式から二つの異なる種数一曲線が現れる。
+一つは代数の可換化から得る点曲線であり、
+もう一つは二形式の積を分岐因子とするspectral曲線である。
+滑らかな場合、両者は自然な次数二の同種写像で結ばれる。
+しかし、その双対化が幾何同型類の対合を与えることから、
+族と自己同型を保つstack自己同値を得ることはできない。
+また、二形式の根が衝突する境界では、
+曲線の模型、線束の可逆性、二次積の保持がそれぞれ異なる制約を持つ。
+
+本稿の中心は、この双対化を実際の相対射として構成し、
+その慣性核と境界延長を決定することである。
+粗パラメータ上の公式に加えて、全同型を含むgroupoid、
+非被約基底への基底変更、境界のscheme-theoretic fiberを扱う。
+その結果、元の $H_2$ 標的では延長できない対応が、
+二次積付きtorsion-free層の標的では自然に延長できることを示す。
+
+\subsection{二根対、二曲線、構造対象}
+
+基礎体 $k$ は標数零とする。幾何同型類と慣性の具体形を述べる際は
+$k$ を代数閉とし、相対構成では任意の $k$-schemeを底とする。
+$W=k^2$ とし、二つのsquarefree二次形式の空間を
+\[
+ P=\{(f_1,f_2)\in k[u,v]_2^2:\Delta(f_1)\Delta(f_2)\ne0\}
+\]
+とする。二形式が根を共有することは許す。
+変数 $u,v$ の基底変更、平方根生成元 $c,d$ の独立なスカラー変更、
+および $c,d$ の交換が作用する。共通次数スカラーを除いた群は
+\[
+ G=\bigl((\GL_2\times\Gm^2)\rtimes S_2\bigr)/D,
+ \qquad D=\{(\lambda I_2,\lambda,\lambda):\lambda\in\Gm\}.
+\]
+この表示の商を $\mathfrak N^{\mathrm{pres}}=[P/G]$ と書く。
+二形式の順序を保持する商には上付き $\mathrm{ord}$ を付ける。
+根対が交わらない開を $\mathfrak N^{\mathrm{sm}}$ とする。
+
+論文IIの相対表示同値
+\cite[\PaperRef{B}{thm:noncubic-intrinsic-presentation-equivalence}]{QuadricModuli2026}
+により、この表示stackは構造対象 $\OO$ を指定した
+$H_2$ 曲面のnoncubic部分を記述する。
+ここで $H_2$ は、適合するSerre平方根と二次AS正則持上げの存在を
+性質として要求する内在的クラスであり、それらの選択自体を標識しない。
+本稿の族の構成はまず表示stack上で行い、
+内在的な解釈には同相対表示定理の適用範囲を用いる。
+
+二次形式の組から中央二重平方環
+\[
+ B_f=k[u,v]\langle c,d\rangle/(c^2-f_1,\ d^2-f_2)
+\]
+を作る。ただし $u,v$ は中心にあり、$c,d$ の可換性は課さない。
+対応する二曲線は
+\[
+ E_f=\{c^2=f_1(u,v),\ d^2=f_2(u,v)\}\subset\PP^3,
+ \qquad
+ C_q:\ y^2=q=f_1f_2\longrightarrow\PP^1.
+\]
+$E_f$ はここでは可換化 $\operatorname{Proj}(B_f^{\mathrm{ab}})$ の曲線を意味する。
+全てのpoint moduleを表す関手と、この曲線とを定義によって同一視しない。
+同時符号対合 $\delta:(c,d)\mapsto(-c,-d)$ の商は
+\[
+ r:E_f\longrightarrow C_q,\qquad y=cd
+\]
+である。根対が交わらなければ $r$ は有限étale次数二であり、
+\[
+ M_C=(r_*\OO_{E_f})^-,\qquad M_C^{\otimes2}\simeq\OO_{C_q}
+\]
+は非自明な二捩れ線束となる。
+一方、$E_f$ には二つのconic商から得る次数二pencil $F_c,F_d$ があり、
+$P_E=F_cF_d^{-1}\ne\OO_{E_f}$ も二捩れである。
+定理~\ref{thm:qa-point-spectral-dual-two-isogeny}は
+$(E_f,P_E)$ と $(C_q,M_C)$ が双対二同種に対応することを示す。
+
+点曲線の二pencilから、指定mutation後の一番頂点を構造対象とする
+AS商圏を認識する結果は論文IIIの
+定理~\ref{thm:qa-point-all-noncubic-pointed}を入力とする。
+その証明に必要なMCM行列核、有限directed End代数、相対降下は
+同稿に置く。本稿ではこの認識を使って二同種の出力のpointingを決定し、
+AS再構成そのものは再証明しない。
+
+\subsection{粗Fricke対合の相対持上げと一般非表現可能性}
+
+$f_i=a_i u^2+b_iuv+c_i v^2$ とし、
+\[
+ \Delta_i=b_i^2-4a_ic_i,\qquad
+ B_{12}=b_1b_2-2a_1c_2-2a_2c_1,\qquad
+ \chi=\frac{B_{12}^2}{\Delta_1\Delta_2}
+\]
+と置く。$\chi$ は表示の変更に不変であり、
+noncubic部分の良モジュライの座標を与える。
+滑らかな部分は $\chi\ne1$ であり、双対二同種は
+\[
+ \varphi(\chi)=\frac{\chi}{\chi-1}
+\]
+を誘導する。定理~\ref{thm:qa-spectral-avatar-pointed-involution}は、
+指定したpointed認識の下でこれがspectral avatarの出力であり、
+元のpointed同型類と一致するのは $\chi=0,2$ であることを示す。
+
+第一の相対的な主結果は、射
+\[
+ \mathscr D^{\mathrm{ord}}:\mathfrak N^{\mathrm{sm}}
+    \longrightarrow\mathfrak N^{\mathrm{sm,ord}}
+\]
+の構成である（定理~\ref{thm:qa-spectral-relative-nonfaithful-map}）。
+$C_q$ の二重被覆対合を $\iota$ とし、$M_C$ に対応する
+Jacobianの二捩れ点による平行移動を $t_{[M_C]}$ とする。
+可換な対合 $\iota,t_{[M_C]}\iota$ の二つの商から、
+順序付きの出力根対を得る。
+この操作は実際の二次線束 $(M_C,\mu)$ をそのPicard類へ移すため、
+$-1_{M_C}$ を忘れる。命題~\ref{prop:qa-spectral-relative-quadratic-gerbe}は、
+$\mathscr D^{\mathrm{ord}}$ が $\mu_2$-banded gerbeであることを示し、
+そのBrauer像を出力の二pencilのBrauer類の差で記述する。
+順序を忘れた射の幾何fiberは $B\mu_2\amalg B\mu_2$ となる。
+
+この非忠実性は、構成を改良すれば消える余剰標識ではない。
+定理~\ref{thm:qa-spectral-no-stack-autoequivalence}は、
+$\varphi$ を覆うどのstack射も一般点で表現可能にならないことを示す。
+$K=k(\chi)$ 上の一般慣性の幾何群は $D_8\times C_2$ であるが、
+その中心の非有理二点は
+\[
+ K\left(\sqrt{\frac{\chi-1}{4\chi}}\right)
+\]
+で分裂する。$\varphi$ で引き戻した標的では分裂体が
+$K(\sqrt{1/(4\chi)})$ に変わる。
+その比 $\chi-1$ は非平方であり、中心は有限étale群スキームとして非同型である。
+中心はinner formでも変わらないので、一般gerbeは同値にならない。
+また、一般点で表現可能な射なら同じ位数の有限慣性群への単射が同型となるため、
+同じ障害がその存在を排除する。
+
+\subsection{延長不能な標的と延長を受け入れる標的}
+
+二根対が一根を共有する場合と一致する場合はともに $\chi=1$ へ写る。
+双対座標 $\varphi(\chi)$ の極から、
+系~\ref{cor:qa-spectral-involution-no-h2-extension}は、
+この二つの境界を含む $\mathfrak N^{\mathrm{pres}}$ から
+$H_2$ stackへのspectral双対化の延長が存在しないことを示す。
+各境界を通る明示的traitに沿っても、有限分岐基底変更では極は消えない。
+また、二重根を許す平坦な代数模型は構成できるが、
+その特殊fiberには任意に高い次数の周期Extが現れる
+（命題~\ref{prop:qa-spectral-flat-singular-boundary}）。
+この模型は元の $H_2$ 曲面の延長を与えない。
+
+境界を含む相対spectralデータは
+\[
+ M=(r_*\OO_{E_f})^-,\qquad
+ \mu:M\otimes M\longrightarrow\OO_{C_q}
+\]
+である。共有根の上で $M$ は局所自由性を失うが、
+各既約成分上rank oneの相対torsion-free層としては平坦に存在する。
+二次積 $\mu$ の随伴は自己双対同型 $M\simeq M^\vee$ を与える。
+
+第二の主結果は、このデータを含む標的の相対認識である。
+$\mathfrak T_{\mathrm{nod}}$ を、smooth、既約nodal、$I_2$ の
+種数一二重被覆上の、Euler特性零のrank-one torsion-free層と
+自己双対対称積を分類するstackとする。
+定理~\ref{thm:qa-tf-nodal-finite-type-artin}はその有限型Artin性と
+アフィン有限表示の対角を示す。
+$H^0(C_s,M_s)=0$ で定まるbalanced開 $\mathfrak T_{\mathrm{bal}}$ では、
+定理~\ref{thm:qa-tf-balanced-quotient-recognition}により
+\[
+ \mathfrak T_{\mathrm{bal}}\simeq[\overline P_{\mathrm{nod}}/G].
+\]
+ここで $\overline P_{\mathrm{nod}}$ は二形式の積が零でなく、
+全ての幾何的根の重複度が高々二となる開であり、
+各形式が二重根を持つことを許す。
+この同値は非被約基底と全Isomを含む。
+元の $\mathfrak N^{\mathrm{pres}}$ は、両形式がsquarefreeとなる
+全忠実な開部分である。この開埋込みはデータの保持であり、
+$\mathscr D^{\mathrm{ord}}$ とは異なる射である。
+
+第三の主結果は、順序付きbalanced標的の開
+\[
+ \mathfrak U=\{(g_1,g_2):
+    \Delta(g_2)\ne0,\quad\operatorname{Res}(g_1,g_2)\ne0\}
+       \subset\mathfrak T_{\mathrm{bal}}^{\mathrm{ord}}
+\]
+への自然な延長
+\[
+ \overline{\mathscr D}^{\mathrm{ord}}:
+       \mathfrak N^{\mathrm{pres}}\longrightarrow\mathfrak U
+\]
+である（定理~\ref{thm:qa-global-fricke-balanced-extension}）。
+一根共有と一致根対はともに $(U^2,V(U+V))$ の線束境界へ写る。
+境界のframeを固定した全 $2$-fiber は
+\[
+ [\operatorname{Spec}k[a,b]/(ab)\,/\Gm],
+ \qquad z\cdot(a,b)=(z^{-2}a,z^2b)
+\]
+であり、二つの穿孔枝は $B\mu_2$、原点は $B\Gm$ である
+（系~\ref{cor:qa-global-fricke-boundary-fiber}）。
+命題~\ref{prop:qa-fricke-flat-good-moduli}は延長射の平坦性、有限表示性、全射性と
+$\OO$ の直像の一致、準連接層の直像の完全性を示す。
+これはArtin stackを標的に許した
+\cite[Remark~4.4]{AlperGoodModuli2013}の意味の良モジュライ射であり、
+代数空間を標的とする通常の良モジュライと区別する。
+順序を忘れた標的への射には、同じ $\OO$ 直像の主張を適用しない。
+
+\subsection{二つの代表例と境界模型}
+
+二曲線の区別は一般点ですでに可視化できる。
+$f_1=x(x-1)$、$f_2=(x-2)(x-3)$ の場合、
+例~\ref{ex:qa-point-spectral-j-distinction}で
+\[
+ j(C_q)=\frac{35152}{9},\qquad
+ j(E_f)=\frac{28756228}{3}
+\]
+を得る。従って二曲線は同型ではなく、
+一方のavatarによるpointed認識を他方へ直接移すことはできない。
+
+境界では、$f_1=x(x-1)$、$f_2=(x-s)(x-2)$ を取ると、
+$C_R:y^2=f_1f_2$ の全空間に表面 $A_1$ 特異点が現れる。
+一般fiberの非零二捩れ線束は、この全空間上の可逆線束には延長できない
+（命題~\ref{prop:qa-rootpair-nodal-picard-nonextension}）。
+その反不変moduleを最小解消上で可逆化しても、
+例外曲線上の次数の奇偶が多重次数零への補正を妨げる。
+第~\ref{sec:qa-spectral-boundary-models}節では二つの標準traitについて
+指定した一般同型のgraph閉包と共通正則模型を構成する。
+定理~\ref{thm:qa-boundary-input-two-torsion-line-obstruction}は、
+任意の有限DVR基底変更後も、指定した模型上では
+入力の線束とその二乗自明化を同時に延長できないことを示す。
+線束自体の延長と、二次構造を保つ延長とは区別される。
+
+\subsection{半周期torsorとOU四重射}
+
+滑らかな点曲線上の二pencilを交換する平行移動は、
+$2t=P_E$ を満たす半周期からなる有限étale次数四のtorsorを与える。
+第~\ref{sec:qa-half-period-ruling}節ではこのtorsorを、
+各根対から根を一つずつ選ぶ四重被覆と区別し、
+その一般 $D_4$-monodromyとconicのBrauer障害を記述する。
+また第~\ref{sec:qa-ou-picard-comparison}節では、
+OU四重射のtwisted有限群torsor構造をspectral曲線のPicard平方根と比較する。
+必要なOU有限群商、点曲線の二次形式pencil、ruling符号の計算は
+論文IVを入力とする。
+次数がともに四であることだけではtorsorを同一視できず、
+共通incidence上でも二捩れ局所系とKummer類を比較する必要がある。
+
+\subsection{先行研究との関係と論理的な入力}
+
+双対二同種とその具体公式は古典的な楕円曲線論に属し、
+\cite[III, Example~4.5]{SilvermanAEC2009}を用いる。
+四根の二組分割を三次式で記述するquartic resolventも古典的である
+\cite[Section~4.3]{Cremona1999}。
+本稿の主張は、これらの公式自体の新しさではなく、
+構造対象の指定、相対gerbe、一般慣性の中心、境界の全同型を含む
+spectral双対化の構成と制約にある。
+
+二重被覆の商stack表示には
+\cite[Theorem~4.1]{ArsieVistoli2004}の巡回被覆の枠組みがある。
+節点曲線上のrank-one torsion-free層にはcompactified Picardの理論
+\cite{AltmanKleiman1980}があり、二重被覆と二元二次形式の対応では
+\cite[Theorem~6.1(2)]{ErmanWood2017}が被約被覆の体上での
+traceable moduleとrank-one torsion-free層を結び付ける。
+本稿では、層の二次自己双対積を保持して全Isomを記述し、
+balanced条件の下で非被約基底も含む二形式商へ逆構成する。
+節点の多重次数と模型の比較には
+\cite{ChristPayneShen2023}も参照する。
+これらの既知理論の一般性と、本稿で固定する二次構造の追加条件は区別する。
+
+非可換曲面に関する入力は、論文Iの体上分類
+\cite{QuadricIntrinsic2026}、論文IIのnoncubic相対表示・慣性・閉境界
+\cite{QuadricModuli2026}、論文IIIのpointed有限End認識とBrauer降下
+\cite{QuiverAvatarModuli2026}である。
+論文IVの良モジュライとOU有限商
+\cite{QuadricGoodModuli2026}はOU比較のために用いる。
+中心の非表現可能性、二次TF標的の認識、Fricke延長の証明は本稿に置く。
+この依存関係は、AS再構成の証明をspectral対応の帰結で置き換えるものではない。
+
+\subsection{構成と適用範囲}
+
+第~\ref{sec:qa-rootpair-spectral-modules}節で相対反不変moduleと
+可逆Picard延長の障害を構成し、
+第~\ref{sec:qa-point-spectral-isogeny}節と
+第~\ref{sec:qa-spectral-pointed-atkin-lehner}節で双対二同種とpointed出力を記述する。
+第~\ref{sec:qa-spectral-relative-nonfaithful-map}節が相対gerbeと一般慣性障害、
+第~\ref{sec:qa-tf-quad-artin}節が二次TF標的の相対認識、
+第~\ref{sec:qa-global-fricke-boundary}節が全境界Fricke射を扱う。
+節点解消と共通正則模型は二次構造の延長障害を詳述し、
+OU比較と半周期torsorは双対化に伴う有限被覆を区別する。
+
+二次TF標的の有限型性は、幾何fiberがsmooth、nodal、$I_2$となる
+被約種数一二重被覆に対する主張である。
+非被約曲線全体や任意のrank-one層へ適用範囲を広げない。
+また、指定した点曲線とfinite Endからの認識を、
+内在的point-Hilbert関手全体の認識と同一視しない。
+本稿の境界延長は二次積付き層を標的に取り、
+$H_2$ への非延長と両立する。
+主要結果の証明は本文に収める一方、上記の個別比較を超えた
+新規性の最終判断には関連文献との追加照合を要する。
+
+\input{spectral/rootpair_spectral_modules}
+\input{spectral/point_spectral_isogeny}
+\input{spectral/spectral_atkin_lehner}
+\input{spectral/spectral_relative_correspondence}
+\input{spectral/nodal_resolution_obstruction}
+\input{spectral/torsion_free_spectral_recognition}
+\input{spectral/spectral_boundary_models}
+\input{spectral/fricke_boundary_descent}
+\input{spectral/ou_picard_comparison}
+\input{spectral/half_period_ruling}
+
+\section*{生成AIの利用}
+本稿の証明案の検討、計算コードの作成および文章の編集には ChatGPT を用いた。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

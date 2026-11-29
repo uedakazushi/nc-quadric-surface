@@ -1,0 +1,299 @@
+% !TeX root = ../nc-quadric-surface-spectral.tex
+% 2026-11-29 / v0.1
+\section{根対の相対spectral moduleと可逆Picard延長の障害}
+\label{sec:qa-rootpair-spectral-modules}
+
+二つのsquarefree二次形式 $f_1,f_2$ の積から、
+有限平坦二重被覆 $C:y^2=f_1f_2$ を作る。
+根対が非交差、一根共有、一致の場合、幾何fiberはそれぞれ
+滑らかな種数一曲線、既約一節点曲線、$I_2$曲線である。
+この基本幾何とquartic resolventは
+定理~\ref{thm:qa-noncubic-rootpair-quartic-resolvent}を用いる。
+本節では、四重平方根被覆の反不変部分を族として保持し、
+その非局所自由性が通常のPicard線束への延長を妨げることを示す。
+
+\begin{theorem}[根対からの相対torsion-free spectral avatar]
+\label{thm:qa-noncubic-rootpair-torsionfree-spectral-module}
+論文Bの二形式表示
+\[
+ (f_1,f_2)\in
+ \bigl(\operatorname{Sym}^2W^\vee\bigr)_{\mathrm{nd}}^2
+\]
+上で、$B=\PP(W)$と置き、
+$\widetilde p:\widetilde C\to B$、
+$p:C\to B$を以下の有限射、
+$r:\widetilde C\to C$をその間の自然な射とする。
+\[
+ \widetilde C=
+ \operatorname{Spec}_{\PP(W)}
+  \frac{\OO_{\PP(W)}[c,d]}
+       {(c^2-f_1,\ d^2-f_2)},\qquad
+ C=\operatorname{Spec}_{\PP(W)}
+  \frac{\OO_{\PP(W)}[y]}{(y^2-f_1f_2)}
+\]
+を取る。ただし$c,d$は局所的に
+$\OO_{\PP(W)}(-1)$の生成元、$y=cd$は
+$\OO_{\PP(W)}(-2)$の生成元と解釈する。
+$\widetilde C$から$C$への有限射は
+$(c,d)\mapsto(-c,-d)$の商であり、
+$\OO_C$-加群としての反不変部分と
+その$B$への直像はそれぞれ
+\[
+ \mathcal M=(r_*\OO_{\widetilde C})^-,
+ \qquad
+ p_*\mathcal M
+ \cong\OO_B(-1)c\oplus\OO_B(-1)d
+ \tag{Res-M}\label{eq:qa-rootpair-spectral-module}
+\]
+であり、$\mathcal M$は
+\[
+ y c=f_1 d,\qquad y d=f_2 c
+ \tag{Res-MF}\label{eq:qa-rootpair-spectral-matrix-factorization}
+\]
+を満たす。全二形式族と任意の基底変更にわたり、
+$C$は有限平坦二重被覆、$\mathcal M$は
+\emph{相対平坦なrank-one torsion-free sheaf}
+（各幾何fiber上で次数零）となる。
+この構成は二形式の基底変更・スカラー変更・
+二形式交換に関して自然なので、
+論文Bのnoncubic表示スタック
+$\mathfrak N^{\mathrm{pres}}=[P/G]$から
+「種数一の有限二重被覆とrank-one
+torsion-free sheaf」の相対群oidへの射を与える。
+
+二根対が交わらない滑らかなfiberでは、
+$\widetilde C\to C$はétale $\mu_2$-torsor、
+$\mathcal M$は非自明な
+$\Pic^0(C)[2]$の線束である。
+これは定理
+~\ref{thm:qa-avatar-two-torsion-root-pair-bijection}
+で定めた分割の2-torsionと一致する。
+他方、根対が一根を共有するとき
+$\mathcal M$はその節点で局所自由でなく、
+二根対が一致するときは二つの節点で
+局所自由でない。
+従って\emph{全noncubic根対配置にわたって}
+自然に存在するのは通常の$\Pic^0$線束ではなく、
+この相対torsion-free spectral moduleである。
+\end{theorem}
+\begin{proof}
+二つの二次平方根の代数は、
+$\OO_B$上の基底$1,c,d,cd$を持つ
+階数四の局所自由代数である。
+$\widetilde p_*\OO_{\widetilde C}$の
+同時符号変換の不変部分は$1,cd$、
+反不変部分は$c,d$なので
+式~\eqref{eq:qa-rootpair-spectral-module}を得る。
+$y=cd$による積は
+式~\eqref{eq:qa-rootpair-spectral-matrix-factorization}
+で与えられ、形式的には
+\[
+ \begin{pmatrix}0&f_2\\f_1&0\end{pmatrix}^2
+      =f_1f_2 I_2
+\]
+というmatrix factorizationである。
+$p_*\mathcal M$は$B$上で
+$\OO(-1)^{\oplus2}$だから、
+二形式パラメータとその任意基底変更に対して平坦。
+各幾何fiberでは二次拡大のgeneric点でrank一で、
+局所的に二次平方根代数の直和因子であるから
+torsion-freeである。
+Euler特性は
+\[
+ \chi(C,\mathcal M)
+ =\chi(\PP^1,\OO(-1)^{\oplus2})=0
+ =\chi(C,\OO_C)
+\]
+なので次数零である。
+
+$f_1,f_2$に共通零点がなければ、
+$c,d$が同時に零となる点がないため
+同時符号対合は自由で、
+$\widetilde C\to C$は有限étaleの二重torsor。
+このとき反不変部分$\mathcal M$は
+invertibleかつ$\mathcal M^2\simeq\OO_C$。
+$H^0(C,\mathcal M)=H^0(B,p_*\mathcal M)
+ =H^0(\PP^1,\OO(-1)^{\oplus2})=0$
+なので非自明である。
+$\widetilde C$の三つの二次部分被覆の
+分岐分割から、これは定理~\ref{thm:qa-avatar-two-torsion-root-pair-bijection}の2-torsionに一致する。
+
+共有根の局所では単元の平方根をétale局所に取り、
+\[
+ \OO_{C,o}^{\wedge}
+  \simeq k[[x,y]]/(y^2-x^2),\qquad
+ \mathcal M_o\cong
+   \langle c,d\mid yc=xd,\ yd=xc\rangle .
+\]
+$\mathcal M_o/(x,y)\mathcal M_o$の次元は二なので、
+rank一局所自由ではない。
+一致根対では$C$は二つのsectionの和で、
+その二つの交点の局所方程式も同じになり、
+$\mathcal M$は各節点で非局所自由である。
+二形式の交換は$c,d$の交換、
+スカラー変更は平方根のスカラー変更として
+作用し、構成は元の表示群の作用に整合する。
+\end{proof}
+
+\begin{corollary}[noncubic中央二重平方環の可換点曲線からの幾何射]
+\label{cor:qa-noncubic-central-square-point-curve-spectral-avatar}
+論文A・Bのnoncubic中央二重平方環
+\[
+ B_f=k[u,v]\langle c,d\rangle/
+          (c^2-f_1(u,v),\,d^2-f_2(u,v))
+\]
+に対し、通常の可換化を施した環と
+その射影曲線は
+\[
+ B_f^{\mathrm{ab}}=
+ k[u,v,c,d]/(c^2-f_1,\,d^2-f_2),\qquad
+ E_f=\operatorname{Proj}(B_f^{\mathrm{ab}})
+ \subset\PP^3
+\]
+である。これは定理
+~\ref{thm:qa-noncubic-rootpair-torsionfree-spectral-module}
+の四重被覆$\widetilde C$と自然に同型であり、
+\[
+ \boxed{\quad
+ E_f\xrightarrow{/\,\mu_2}C_{f_1f_2}
+ \xrightarrow{\;2:1\;}\PP^1,
+ \qquad
+ \mathcal M=(r_*\OO_{E_f})^- .
+ \quad}
+ \tag{NC-point-avatar}\label{eq:qa-noncubic-pointcurve-spectral-factorization}
+\]
+$\mu_2$は$(c,d)\mapsto(-c,-d)$として作用する。
+この対合の固定点は$f_1,f_2$の
+共通根の上に限られるので、二根対が
+非交差なら第一射はétale、
+一根共有または一致根対では
+固定点に対応する節点でétaleでなくなる。
+この場合、有限平坦な二重torsorと
+みなしてはならない。
+
+この射はnoncubic線形代数$B_f$から
+rank-one torsion-free spectral avatarへの
+\emph{具体的な幾何構成}である。
+非可換な$B_f$の$\qgr$と
+$\OO$-marked avatar側のheartが同値である
+と主張するものではない。
+\end{corollary}
+\begin{proof}
+$u,v$は中央にあるので、可換化において
+追加される関係は$cd=dc$だけである。
+そのProJの$\PP^1=\operatorname{Proj}k[u,v]$上の
+相対座標環は$1,c,d,cd$を基底とする
+二重平方根代数となる。
+これは前定理の$\widetilde C$そのものである。
+同時符号の不変部分は$1,cd$、
+反不変部分は$c,d$なので、
+商と$\mathcal M$の表示も一致する。
+非自明な同時符号の固定点は、
+射影座標$(u,v)$が非零である限り
+$c=d=0$を満たす点に限られ、
+これは$f_1=f_2=0$と同値である。
+$(u,v)=(0,0)$では二つの平方関係から
+$c=d=0$となり射影点は存在しない。
+従って固定点の条件が従う。
+\end{proof}
+
+\begin{proposition}[共有根退化での可逆Picard延長の局所障害]
+\label{prop:qa-rootpair-nodal-picard-nonextension}
+$R=k[[s]]$上の二根対の退化
+\[
+ f_1=x(x-1),\qquad f_2=(x-s)(x-2)
+\]
+を取り、$C_R:y^2=f_1f_2$とする。
+その一般fiberは滑らかな楕円曲線であり、
+特殊fiberは既約な一節点曲線となる。
+一般fiberの自然な非零2-torsion線束
+$\mathcal M_K$は、
+\emph{$C_R$全体の可逆線束には延長できない}。
+従って二根対から
+$C:y^2=f_1f_2$と
+\emph{可逆な}$P\in\Pic^0(C)$を
+割り当てる滑らかなavatar辞書は、
+この族に沿ってそのまま相対射としては延長できない。
+
+この障害は、$C_R$の節点における
+表面$A_1$特異点と、
+そこでの非自明なrank-one reflexive module
+によって検出される。
+$C_R$以外の曲線へのavatar再埋込み、
+$\Sigma_2$へのelementary transform、
+またはcompactified Picard型データ
+\cite{AltmanKleiman1980}による
+延長の可能性は排除しない。
+ただし同じ一径数基底の上で全空間の$A_1$特異点を
+最小解消するだけでは不十分である。
+命題~\ref{prop:qa-nodal-resolution-odd-exceptional-degree}の
+反不変moduleの可逆化は例外曲線上の次数が奇数であり、
+任意の垂直Cartier因子でtwistしても
+相対的な多重次数零線束にはならない。
+第~\ref{sec:qa-spectral-boundary-models}節の二traitでは，
+任意の有限DVR基底変更後の最小正則模型でも二乗自明な線束への延長は存在しない
+（定理~\ref{thm:qa-boundary-input-two-torsion-line-obstruction}）．
+線束自体への延長と，非可逆TF層・二次積を保持する標的は区別する．
+\end{proposition}
+\begin{proof}
+$s=0$では$f_1f_2=x^2(x-1)(x-2)$であり、
+特殊曲線は既約nodal genus一である。
+共通根$x=s=0$の完成局所環では、
+単元の平方根で座標を正規化すると
+\[
+ A=k[[x,s,y]]/(y^2-x(x-s)).
+\]
+二形式を別々に平方根化する被覆の完成環は
+$B=k[[c,d]]$で、
+\[
+ x=c^2,\quad x-s=d^2,\quad y=cd,\quad
+ A\simeq B^{\{\pm1\}}
+\]
+となる。$B$上の同時符号の反不変部分
+$M=Ac+Ad$は、商$A$上の
+rank-one maximal Cohen--Macaulay、従って
+rank-one reflexive moduleである。
+その最小生成元は$c,d$の二つなので非自由であり、
+$A$は表面$A_1$特異点を持つ。
+これは定理~\ref{thm:qa-noncubic-rootpair-torsionfree-spectral-module}の$\mathcal M$の完成stalkである。
+
+相対曲線の全空間$C_R$はnormalであり、
+その唯一の特異点で上記$A_1$局所型を持つ。
+$\mathcal M$はnormal曲面上の
+rank-one reflexive sheafで、
+一般fiberでは$\mathcal M_K\in\Pic^0(C_K)[2]$。
+もし可逆線束$L$が全空間上に存在して
+$L_K\simeq\mathcal M_K$となれば、
+normal曲面上のrank-one reflexive sheafの
+Weil因子記述から、$L$と$\mathcal M$の差は
+特殊fiberに支持されるWeil因子となる。
+この特殊fiberは\emph{既約}かつ
+パラメータ$s$で切られたCartier因子なので、
+その整数倍は主因子である。
+従って$L\simeq\mathcal M$となり、
+節点での非局所自由性に矛盾する。
+最後の留保は$C_R$を固定したときの
+可逆延長障害と、別のavatarモデルの存在を
+混同しないためである。
+\end{proof}
+
+
+\begin{remark}[体上のavatar辞書と相対spectral構成]
+\label{rem:qa-spectral-field-dictionary-relative-limit}
+定理~\ref{thm:qa-noncubic-rootpair-all-geometric-square-avatar-bijection}
+および定理~\ref{thm:qa-all-noncubic-sigma2-anticanonical-avatar-bijection}は、
+体上の幾何同型類を分類する。特異fiberで選ぶ
+$P=-1\in\Pic^0(C_q)\simeq\Gm$ は、滑らかな族の二捩れ線束の
+可逆な極限を指定するものではない。
+命題~\ref{prop:qa-rootpair-nodal-picard-nonextension}の族では
+そのような可逆延長は存在しない。
+
+滑らかな部分でsquare avatarへの換算を指定AS10 mutationと
+一番頂点のpointingへ接続すると、
+定理~\ref{thm:qa-spectral-avatar-pointed-involution}の二同種双対を得る。
+元の対象とpointed同値となるのは $\chi=0,2$ であり、
+系~\ref{cor:qa-spectral-involution-no-h2-extension}により、
+この対応先は二つのnoncubic境界で $H_2$ 族へ延長できない。
+体上のavatarの存在、元のpointed heartとの一致、
+相対Picardへの延長は、それぞれ異なる条件である。
+\end{remark}

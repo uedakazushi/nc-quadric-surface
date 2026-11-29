@@ -1,145 +1,107 @@
 % !TeX root = ../nc-quadric-surface-avatar.tex
-% 2026-11-22 / two genuinely distinct genus-one curves in noncubic comparison
-\section{Noncubic の点曲線と spectral 曲線の二重 isogeny}
-\label{sec:qa-point-spectral-isogeny}
+% 2026-11-29 / v0.1: the finite-End and pointed-recognition foundation
+\section{Noncubic点曲線の二pencilとpointed有限End認識}
+\label{sec:qa-noncubic-pointed-foundation}
 
-noncubic の中央二重平方環から得る可換点曲線と，
-二根対の四次 resolvent から得る spectral 曲線は，
-滑らかな場合でさえ一般に同型ではない．
-両者の関係を明示することは，avatar の幾何的分類を
-内在的 O-marked heart の同値と取り違えないために必要である．
+本節は中央二重平方環の可換点曲線と、二つのMCM加群から得る
+有限directed End代数を比較する。根対の非交差、一根共有、一致の
+三型を同時に扱い、指定したmutationと一添字shiftの後の構造対象を認識する。
+点曲線からその同時符号商への二同種とspectral双対化は別稿で扱う。
 
-\begin{theorem}[点曲線とspectral曲線の二重 isogeny]
-\label{thm:qa-point-spectral-dual-two-isogeny}
-$k$ を標数 $0$ の代数閉体，
-$f_1,f_2\in k[u,v]_2$ を squarefree かつ互いに
-根を共有しない二次形式とする．
+\begin{lemma}[全noncubic点曲線のファイバー積と二つのpencil]
+\label{lem:qa-pointed-all-rootpair-geometry}
+$k$を標数零の代数閉体とし、
+$f_1,f_2\in k[u,v]_2$をそれぞれsquarefreeとする。
+\emph{二つの根対が共有根を持つことを許す。}
 \[
- \begin{split}
- E_f&=\{c^2=f_1(u,v),\ d^2=f_2(u,v)\}
-                   \ \subset\PP^3_{[u:v:c:d]},\\
- C_q&=\{y^2=f_1(u,v)f_2(u,v)\}
-             \ \longrightarrow\PP^1_{[u:v]}
- \end{split}
+ Q_c=\operatorname{Proj}k[u,v,c]/(c^2-f_1),\quad
+ Q_d=\operatorname{Proj}k[u,v,d]/(d^2-f_2),\quad
+ E=\{c^2=f_1,\ d^2=f_2\}\subset\PP^3 .
 \]
-と置く．$E_f$ は
-定理~\cite[\PaperRef{A}{thm:ore-anticommuting-central}]{QuadricIntrinsic2026}
-に現れる中央二重平方環の可換点曲線であり，
-$C_q$ は
-式~\eqref{eq:qa-rootpair-spectral-curve}の
-spectral 曲線である．
-次が成り立つ．
-\begin{enumerate}
-\item $E_f$ と $C_q$ は滑らかな連結種数一曲線である．
- 同時符号対合
- $\tau(u,v,c,d)=(u,v,-c,-d)$ は $E_f$ に自由に作用し，
- \[
-   r:E_f\longrightarrow C_q,\qquad
-   [u:v:c:d]\longmapsto([u:v],y=cd)
-   \tag{Point--spectral}\label{eq:qa-point-spectral-cover}
- \]
- はその有限 \'{e}tale 二重商である．
- 原点を選べば $r$ は次数二の isogeny となる．
-\item $\alpha(c,d)=(-c,d)$ と $\beta(c,d)=(c,-d)$ とする．
- これらの商は滑らかな conic
- \[
-    Q_d=\{d^2=f_2(u,v)\},\qquad
-    Q_c=\{c^2=f_1(u,v)\}
- \]
- であり，商射を $p_d:E_f\to Q_d$，
- $p_c:E_f\to Q_c$ と書く．
- $Q_d,Q_c\simeq\PP^1$ 上で各々唯一の次数一線束
- $N_d,N_c$ を取り，
- $F_d=p_d^*N_d,\ F_c=p_c^*N_c$ とすると
- \[
-   \deg F_d=\deg F_c=2,\quad
-   F_d^{\otimes2}\simeq F_c^{\otimes2}
-       \simeq\OO_{E_f}(1),\quad
-   0\ne P_E:=F_cF_d^{-1}\in\Pic^0(E_f)[2].
-   \tag{Point-avatar}\label{eq:qa-point-curve-double-wall}
- \]
- 従って $(E_f,F_d,F_c,P_E)$ 自身が
- 二重壁上の square avatar を与える．
- また $\tau$ は $P_E$ による非自明二捩れ平行移動である．
-\item
- $M_C=(r_*\OO_{E_f})^-$ は
- 定理~\ref{thm:qa-noncubic-rootpair-torsionfree-spectral-module}
- の非自明二捩れ線束である．
- その $\Pic^0(C_q)[2]$ の点は，
- $r$ の\emph{双対 isogeny}の核を生成する：
- \[
-     0\longrightarrow
-       \{\OO_{C_q},M_C\}
-       \longrightarrow\Pic^0(C_q)
-       \xrightarrow{\ r^*\ }\Pic^0(E_f)
-       \longrightarrow0.
-       \tag{Dual-2}\label{eq:qa-point-spectral-dual-isogeny}
- \]
- 特に原点の選択の下で
- $E_f\simeq C_q/\langle M_C\rangle$ である．
-\end{enumerate}
-\end{theorem}
+自然な二重被覆$q_c:Q_c\to\PP^1_{[u:v]}$,
+$q_d:Q_d\to\PP^1_{[u:v]}$に関して、
+\begin{equation}
+ E\simeq Q_c\times_{\PP^1}Q_d
+ \ \hookrightarrow\ Q_c\times Q_d\simeq\PP^1\times\PP^1
+\label{eq:qa-pointed-fiber-product}
+\end{equation}
+は$(2,2)$型の被約Cartier因子である。
+四根相異なるときは滑らかな種数一曲線、
+共有根が一つのときは既約nodal曲線、
+二つの根対が一致するときは二本の滑らかな有理曲線が
+二点で横断する$I_2$曲線となる。
+各射影$p_c:E\to Q_c$、$p_d:E\to Q_d$から
+\[
+ F=p_c^*\OO_{\PP^1}(1),\qquad
+ G=p_d^*\OO_{\PP^1}(1),\qquad P=GF^{-1}
+\]
+を定めると、
+\[
+ F^2\simeq G^2\simeq\OO_E(1),\qquad
+ 0\ne P\in\Pic^0(E)[2],\qquad H^*(E,P)=0 .
+\]
+従って$(E,F,G,P)$は全三退化型でsquare avatarを定め、
+その線束列$(\OO_E,F,F^2,F^2G)$の
+上三角Hom次元は
+\[
+ \begin{pmatrix}
+ 1&2&4&6\\0&1&2&4\\0&0&1&2\\0&0&0&1
+ \end{pmatrix}.
+\]
+\end{lemma}
 \begin{proof}
-$E_f\to\PP^1$ は $c,d$ の符号を独立に変える
-biquadratic な次数四被覆である．
-$f_1,f_2$ の四分岐点が互いに異なるため，
-各分岐点では一方の平方根だけが分岐し，
-$E_f$ は滑らかで連結である．
-Riemann--Hurwitz により
+$f_i$がsquarefreeなので$Q_c,Q_d$は滑らかなconicで、
+いずれも$\PP^1$に同型である。
+各$q_i$は次数二、かつ
+$q_i^*\OO_{\PP^1}(1)=\OO_{Q_i}(1)
+ \simeq\OO_{\PP^1}(2)$である。
+$u,v$は$E$上で同時に零にならないから、
+両平方根の相対代数を$\PP^1_{[u:v]}$上で取ると
+\eqref{eq:qa-pointed-fiber-product}を得る。
+右の閉埋め込みは対角
+$\Delta\subset\PP^1\times\PP^1$の引戻しであり、
+その因子類は$(2,2)$である。
+特に$E$は連結・Gorenstein、$\omega_E\simeq\OO_E$、
+$h^0(\OO_E)=h^1(\OO_E)=1$である。
+
+$f_1,f_2$が互いに素なら二つの二重被覆は
+独立した分岐を持つので$E$は滑らかである。
+共通根を一つ持つ場合、根を局所座標$x=0$に移すと
+$f_1=x\,a(x), f_2=x\,b(x)$、$a(0)b(0)\ne0$となる。
+$c^2=xa(x)$で$x$を消去すると
+$d^2=(b(0)/a(0))c^2+$三次以上の項を得て、
+その点はordinary nodeである。
+二つの平方根の関数体拡大は独立だから$E$は既約である。
+二根対一致なら$f_2=\lambda f_1$であり、
+$(d-\sqrt\lambda c)(d+\sqrt\lambda c)=0$となる。
+二成分はconicで、$c=d=0$の二根で横断する。
+ゆえに全ての$E$は被約である。
+
+二つの平方根の射影で$\OO_E(1)$は
+各$Q_i$のconic超平面線束の引戻しである。
+従って$F^2=G^2=\OO_E(1)$。
+$I_2$でも$F,G$の各既約成分上の次数はともに一で、
+他の二型では次数二だから$P=GF^{-1}$は多重次数零である。
+さらに$(2,2)$ Cartier分解
 \[
- 2g(E_f)-2=4(-2)+4\cdot2=0.
+ 0\to\OO_{\PP^1\times\PP^1}(a-2,b-2)
+ \to\OO_{\PP^1\times\PP^1}(a,b)
+ \to\OO_E(a,b)\to0
 \]
-同時符号対合の固定点では$c=d=0$を要するが，
-これは$f_1=f_2=0$を意味して仮定に反する．
-この対合の不変関数は
-$u,v$ と $cd=y$ で，$y^2=f_1f_2$であるから，
-商は$C_q$である．
-商は非分岐二重被覆で，$C_q$も種数一となる．
-
-$\alpha$ と $\beta$ の不変式から，それぞれの
-商が $Q_d,Q_c$ であることが直ちに従う．
-squarefree 性によって conic は滑らかであり，
-$k$ は代数閉だから $\PP^1$ に同型である．
-Conic の超平面線束は $\OO_{\PP^1}(2)$なので，
-その平方根となる次数一線束は一意に存在する．
-$E_f$ の埋込の線形座標
-$(u,v,d)$，$(u,v,c)$ はそれぞれ
-$Q_d$，$Q_c$ の超平面切断の引戻しだから
-$F_d^2=F_c^2=\OO_{E_f}(1)$となる．
-それぞれ次数二で大域生成されており，
-相異なる二つの pencil は
-補題~\ref{lem:qa-core-two-pencils}により
-$E_f$を$\PP^1\times\PP^1$の$(2,2)$因子として
-閉埋め込みする．
-もし $F_d\simeq F_c$ なら二つの次数二線形系は
-基底の射影変換を除いて同じ射を定め，
-その deck involution も一致するはずである．
-しかし $\alpha\ne\beta$ なので非自明性を得る．
-
-滑らかな種数一曲線の次数二線束 $L$ は，
-原点を選んで$x\mapsto \ell_L-x$という
-involution を定める．
-従って二線束$F_d,F_c$の involution
-$\alpha,\beta$の積は，その差
-$F_cF_d^{-1}=P_E$による平行移動である
-（符号の違いは二捩れゆえ消える）．
-これで第二項が従う．
-
-最後に$E_f\to C_q$は \'{e}tale な
-$\mu_2$-torsorであり，
-$r_*\OO_{E_f}=\OO_{C_q}\oplus M_C$，
-$M_C^{\otimes2}\simeq\OO_{C_q}$である．
-$H^0(C_q,M_C)=0$は
-式~\eqref{eq:qa-rootpair-spectral-module}から従う．
-従って $M_C$ は非自明である．
-有限 \'{e}tale 同種写像の双対性，
-または線束の Galois descent から，
-$\ker r^*=\{\OO_{C_q},M_C\}$となる．
-次数二の isogeny の双対も次数二なので
-$r^*$ は全射となり，最後の完全列を得る．
+を$(a,b)=(-1,1)$に適用すると$H^0(E,P)=0$を得る。
+$\omega_E=\OO_E$とSerre双対性から$H^1(E,P)=0$。
+従って$P\ne\OO_E$であり、$P^2=\OO_E$である。
+同じ分解から
+$h^0\OO_E(1,0)=h^0\OO_E(0,1)=2$、
+$h^0\OO_E(2,0)=h^0\OO_E(1,1)=4$、
+$h^0\OO_E(2,1)=6$を得て、
+表の全ての成分が従う。
 \end{proof}
 
 
+以下では、この曲線を $E_f$ とも書き、
+$F_c=F$、$F_d=G$ とする。
+二つのconic上の次数一線束は、conicの超平面線束の平方根である。
 
 \begin{proposition}[非自由MCM二型の行列核は点曲線の二pencilを回収する]
 \label{prop:qa-point-mcm-matrix-pencils}
@@ -166,7 +128,7 @@ $E_f$上では両行列が全点で階数一となり，
  \kappa_c:E_f\longrightarrow\PP^1,\qquad
  \kappa_d:E_f\longrightarrow\PP^1
 \]
-は，それぞれ前定理の
+は，それぞれ補題~\ref{lem:qa-pointed-all-rootpair-geometry}の
 $p_c:E_f\to Q_c$，$p_d:E_f\to Q_d$
 と conic の同型 $Q_c,Q_d\simeq\PP^1$
 との合成に一致する（終域の射影変換を除く）．
@@ -312,100 +274,10 @@ $\langle u,v,c\rangle$である．
 二つの部分空間の共通部分と和は明らかである．
 \end{proof}
 
-\begin{lemma}[全noncubic点曲線のファイバー積と二つのpencil]
-\label{lem:qa-pointed-all-rootpair-geometry}
-$k$を標数零の代数閉体とし、
-$f_1,f_2\in k[u,v]_2$をそれぞれsquarefreeとする。
-\emph{二つの根対が共有根を持つことを許す。}
-\[
- Q_c=\operatorname{Proj}k[u,v,c]/(c^2-f_1),\quad
- Q_d=\operatorname{Proj}k[u,v,d]/(d^2-f_2),\quad
- E=\{c^2=f_1,\ d^2=f_2\}\subset\PP^3 .
-\]
-自然な二重被覆$q_c:Q_c\to\PP^1_{[u:v]}$,
-$q_d:Q_d\to\PP^1_{[u:v]}$に関して、
-\begin{equation}
- E\simeq Q_c\times_{\PP^1}Q_d
- \ \hookrightarrow\ Q_c\times Q_d\simeq\PP^1\times\PP^1
-\label{eq:qa-pointed-fiber-product}
-\end{equation}
-は$(2,2)$型の被約Cartier因子である。
-四根相異なるときは滑らかな種数一曲線、
-共有根が一つのときは既約nodal曲線、
-二つの根対が一致するときは二本の滑らかな有理曲線が
-二点で横断する$I_2$曲線となる。
-各射影$p_c:E\to Q_c$、$p_d:E\to Q_d$から
-\[
- F=p_c^*\OO_{\PP^1}(1),\qquad
- G=p_d^*\OO_{\PP^1}(1),\qquad P=GF^{-1}
-\]
-を定めると、
-\[
- F^2\simeq G^2\simeq\OO_E(1),\qquad
- 0\ne P\in\Pic^0(E)[2],\qquad H^*(E,P)=0 .
-\]
-従って$(E,F,G,P)$は全三退化型でsquare avatarを定め、
-その線束列$(\OO_E,F,F^2,F^2G)$の
-上三角Hom次元は
-\[
- \begin{pmatrix}
- 1&2&4&6\\0&1&2&4\\0&0&1&2\\0&0&0&1
- \end{pmatrix}.
-\]
-\end{lemma}
-\begin{proof}
-$f_i$がsquarefreeなので$Q_c,Q_d$は滑らかなconicで、
-いずれも$\PP^1$に同型である。
-各$q_i$は次数二、かつ
-$q_i^*\OO_{\PP^1}(1)=\OO_{Q_i}(1)
- \simeq\OO_{\PP^1}(2)$である。
-$u,v$は$E$上で同時に零にならないから、
-両平方根の相対代数を$\PP^1_{[u:v]}$上で取ると
-\eqref{eq:qa-pointed-fiber-product}を得る。
-右の閉埋め込みは対角
-$\Delta\subset\PP^1\times\PP^1$の引戻しであり、
-その因子類は$(2,2)$である。
-特に$E$は連結・Gorenstein、$\omega_E\simeq\OO_E$、
-$h^0(\OO_E)=h^1(\OO_E)=1$である。
-
-$f_1,f_2$が互いに素なら二つの二重被覆は
-独立した分岐を持つので$E$は滑らかである。
-共通根を一つ持つ場合、根を局所座標$x=0$に移すと
-$f_1=x\,a(x), f_2=x\,b(x)$、$a(0)b(0)\ne0$となる。
-$c^2=xa(x)$で$x$を消去すると
-$d^2=(b(0)/a(0))c^2+$三次以上の項を得て、
-その点はordinary nodeである。
-二つの平方根の関数体拡大は独立だから$E$は既約である。
-二根対一致なら$f_2=\lambda f_1$であり、
-$(d-\sqrt\lambda c)(d+\sqrt\lambda c)=0$となる。
-二成分はconicで、$c=d=0$の二根で横断する。
-ゆえに全ての$E$は被約である。
-
-二つの平方根の射影で$\OO_E(1)$は
-各$Q_i$のconic超平面線束の引戻しである。
-従って$F^2=G^2=\OO_E(1)$。
-$I_2$でも$F,G$の各既約成分上の次数はともに一で、
-他の二型では次数二だから$P=GF^{-1}$は多重次数零である。
-さらに$(2,2)$ Cartier分解
-\[
- 0\to\OO_{\PP^1\times\PP^1}(a-2,b-2)
- \to\OO_{\PP^1\times\PP^1}(a,b)
- \to\OO_E(a,b)\to0
-\]
-を$(a,b)=(-1,1)$に適用すると$H^0(E,P)=0$を得る。
-$\omega_E=\OO_E$とSerre双対性から$H^1(E,P)=0$。
-従って$P\ne\OO_E$であり、$P^2=\OO_E$である。
-同じ分解から
-$h^0\OO_E(1,0)=h^0\OO_E(0,1)=2$、
-$h^0\OO_E(2,0)=h^0\OO_E(1,1)=4$、
-$h^0\OO_E(2,1)=6$を得て、
-表の全ての成分が従う。
-\end{proof}
-
 \begin{lemma}[noncubic 点曲線への制限と四頂点Endの同型]
 \label{lem:qa-pointed-abelianization-four-end}
 標数零の代数閉体上、$f_1,f_2$がそれぞれ相異なる二根を持ち、
-共有根を持ってもよいとする（前補題の全三型）。
+共有根を持ってもよいとする（補題~\ref{lem:qa-pointed-all-rootpair-geometry}の全三型）。
 $B=B_f$、$R=B/(cd-dc)$、$E=\operatorname{Proj}R=E_f$とする。
 式~\eqref{eq:qa-point-mcm-matrices}に現れる
 二つの右$B$-加群$X_c=\operatorname{coker}M_c$,
@@ -745,7 +617,7 @@ conic上のodd section moduleの相対自由拡大なので、
 $\mathcal F,\mathcal G$にsheafifyする。
 よって$\mathcal B\to\mathcal R$から
 自然な相対代数射$\mathfrak B_S\to\mathfrak G_S$がある。
-全幾何fiberでは前補題によって同型であり、
+全幾何fiberでは補題~\ref{lem:qa-pointed-abelianization-four-end}によって同型であり、
 両辺は同階数の局所自由加群だから
 Nakayamaの補題で$S$上でも同型となる。
 この同型を$T$へtensorすれば、
@@ -753,101 +625,3 @@ Nakayamaの補題で$S$上でも同型となる。
 \eqref{eq:qa-point-relative-split-root-end}が得られる。
 \end{proof}
 
-\begin{corollary}[非零二捩れ付き楕円曲線上の双対二重商]
-\label{cor:qa-point-spectral-atkin-lehner}
-滑らかな楕円曲線と非零二捩れの組
-$(T,L)$ の同型類に対し
-\[
- \mathcal W_2(T,L)=
- \bigl(T/\langle L\rangle,\ L^\vee\bigr)
- \tag{Dual-wall}\label{eq:qa-point-spectral-dual-wall}
-\]
-と置く．ここで $L$ を原点選択によって
-位数二の点とみなし，$L^\vee$は
-商 isogeny の双対核を指定する非零二捩れである．
-この対応は同型類上の involution：
-$\mathcal W_2^2=\mathrm{id}$ を定める．
-前定理の根対から生じる二つの組は
-\[
- \mathcal W_2(C_q,M_C)=(E_f,P_E),\qquad
- \mathcal W_2(E_f,P_E)=(C_q,M_C)
-\]
-を満たす．
-これは楕円曲線と二捩れ\emph{だけ}の対応であり，
-$F_d,F_c$と$p^*\OO_{\PP^1}(1)$という
-異なる degree-two pencil まで
-自動的に同一視するものではない．
-\end{corollary}
-\begin{proof}
-有限 \'{e}tale 二重 isogeny
-$T\to T/\langle L\rangle$に対し，
-双対 isogeny の核は位数二である．
-さらに双対を取れば，楕円曲線の主偏極による
-二重双対の自然同型から元の isogeny に戻る．
-従って商と双対核の操作は二回で元に戻る．
-前定理で$r:E_f\to C_q$の核は$P_E$であり，
-$r^\vee:C_q\to E_f$の核は$M_C$と示したので，
-二つの表示が得られる．
-\end{proof}
-
-\begin{example}[二曲線は一般に同型でない]
-\label{ex:qa-point-spectral-j-distinction}
-アフィン座標$x=u/v$で
-$f_1=x(x-1)$，$f_2=(x-2)(x-3)$とする．
-$C_q$の射影模型は
-\[
- y^2=x(x-1)(x-2)(x-3).
-\]
-一方 $E_f$の関数体で
-$t=d/(x-3)$と置けば
-\[
- x=\frac{3t^2-2}{t^2-1},\qquad
- z=(t^2-1)c,\qquad
- z^2=(3t^2-2)(2t^2-1)=6t^4-7t^2+2.
-\]
-四次式 $az^4+bz^3+cz^2+dz+e$ の
-不変式を $I=12ae-3bd+c^2$，
-$J=72ace+9bcd-27ad^2-27b^2e-2c^3$
-とすると
-$j=1728\cdot4I^3/(4I^3-J^2)$である．
-$C_q$の四次式には $(I,J)=(13,-70)$，
-$E_f$の上の四次式には $(I,J)=(193,-5362)$を得るので，
-\[
- \boxed{j(C_q)=\frac{35152}{9},\qquad
-        j(E_f)=\frac{28756228}{3}.}
- \tag{Distinct-j}\label{eq:qa-point-spectral-distinct-j}
-\]
-従って両曲線は同型でない．
-この有理数の計算は
-
-\noindent\texttt{computations/verify\_rootpair\_resolvent\_spectral.py}
-にも厳密算術の検算を置く．
-\end{example}
-
-\begin{remark}[pointed 認識への帰結と退化境界]
-\label{rem:qa-point-spectral-pointed-warning}
-定理~\ref{thm:qa-noncubic-rootpair-all-geometric-square-avatar-bijection}
-で使った square avatar の曲線は \emph{$C_q$} である．
-一方，noncubic 中央二重平方環そのものの
-可換点曲線は \emph{$E_f$} であり，
-第二項は $E_f$ 上にも自然な
-二捩れ double-wall avatar があることを示す．
-式~\eqref{eq:qa-point-spectral-distinct-j}により，
-二つの構成を同一曲線とみなして
-avatar由来AS代数と$\qgr B_f$の
-pointed同値を結論することはできない．
-定理~\ref{thm:qa-point-all-noncubic-pointed}により、
-点曲線$E_f$のpencilから得るAS代数については
-mutation後の一添字shiftを通してpointed heartを直接認識できる。
-これは$C_q$側avatarとの直接同一視や、
-相対stackの同値ではない．
-
-$f_1,f_2$ が一根を共有すると，
-$\tau$には固定点が生じ，
-$r$は有限 \'{e}tale 二重isogenyではなくなる．
-その際に正しい相対対象は
-式~\eqref{eq:qa-rootpair-spectral-module}の
-torsion-free $M_C$とその二次積であり，
-双対isogenyの短完全列を特異fiberへ
-そのまま延長してはならない．
-\end{remark}
