@@ -4,27 +4,27 @@
 
 O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/QPの比較。
 
-2026-11-29 / v1.88。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
+2026-11-29 / v1.89。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
 
 ## Cloud Codexの開始点
 
-[公表工程表](PUBLICATION_ROADMAP.md) に D1–D6 の判定と根拠をまとめる。2026-11-29、A v1.74（79頁）・B v0.47（251頁）・C v4.73（415頁）は D1–D6 を満たす日本語公表候補版として内部確認を完了した。[起動・再現手順](CLOUD_CODEX.md)は同じリポジトリのルートから使える。
+公表単位は五稿 A–E（I–V）。[公表工程表](PUBLICATION_ROADMAP.md) D1–D6を五稿について確認し、研究価値の最大化を最優先に編集・必要な研究・再現を進める。現在は五稿への本文再編中であり、新構成の参照・組版・保存を完了判定するまでは公表候補版完成としない。[起動・再現手順](CLOUD_CODEX.md)は同じrepoのルートから使える。
 
 ## 到達点と次の課題
 
-A は構造対象を保つ体上の同値を二行列で判定する。B は相対族と全同型の降下を扱い、一致根対上で四つの生成元直線を並べ替えても canonical 偏極を判定できることを示す。C は有限窓からの復元と実現可能開を通じて良モジュライを構成する。滑らかな正則半単純楕円開では二つの分岐因子が異なる二捩れ条件に対応し、一方だけを満たす一般点の慣性も区別できる。[証明と範囲](notes/research_notes.md#論文の責任範囲と検証を要する依存)・[一次資料との比較](notes/literature.md)
-
-公表単位はこの三稿とする。共同研究者による著者・謝辞・英文化・外部公表の判断は別段階に置く。一般の関係式枠での偏極回収と全特異層の分類は発展課題である。
+体上の全pointed exact分類、相対Abel族と全Isom、有限窓からのAS/heart復元、全H2の良モジュライ、spectral相対射と境界障害には原稿上の証明がある。これらを、分類・相対モジュライ・表示再構成・商幾何・spectral境界の五つの問いへ再配置する。数学的な追加主張と、既存証明の移管・依存整理は区別する。
 
 ## 公表用原稿
 
 | 原稿 | 役割 |
 |---|---|
-| [A — nc-quadric-surface.tex](papers/nc-quadric-surface.tex) | 主原稿。強いH2の体上の全pointed exact分類、cubic/noncubicの全被覆と同値判定。分割節は papers/sections/。 |
-| [B — nc-quadric-surface-moduli.tex](papers/nc-quadric-surface-moduli.tex) | 内在的相対H2の代数性・smooth性・境界・慣性・good/coarse moduli・形式対。楕円型の標識忘却と無標識モジュライの対角の障害。分割節は papers/moduli/。 |
-| [C — nc-quadric-surface-avatar.tex](papers/nc-quadric-surface-avatar.tex) | 指定AS/avatar/8・10・12矢QPの相対分類と比較、全H2のgood moduli、忘却射・fiber、spectral境界。分割節は papers/quiver-avatar/。 |
+| [A / I — nc-quadric-surface.tex](papers/nc-quadric-surface.tex) | 主原稿。構造対象だけを保つ全H2の体上分類と二行列判定。papers/sections/。 |
+| [B / II — nc-quadric-surface-moduli.tex](papers/nc-quadric-surface-moduli.tex) | 内在的相対H2・境界・慣性・偏極・無標識対角障害。二rulingと有限foundation認識を共通基礎として集約。papers/moduli/。 |
+| [C / III — nc-quadric-surface-avatar.tex](papers/nc-quadric-surface-avatar.tex) | 有限foundationと全整数線束からのAS/heart復元、avatar・8/10/12矢QPの相対比較。papers/quiver-avatar/。 |
+| D / IV — papers/nc-quadric-surface-good-moduli.tex | 全H2の良モジュライ・半不変式環・ruling分岐と非平坦fiber・既存GITとの比較。papers/good-moduli/。 |
+| E / V — papers/nc-quadric-surface-spectral.tex | spectral二同種・相対gerbe・持上げと延長障害・二次自己双対TF標的へのFricke延長。papers/spectral/。 |
 
-Aの体上分類の公表前内部監査F6を2026-11-25に完了した。Bの指定七項目の点検記録は同日付。Cの指定四項目の内部監査と一次資料照合を完了した。三稿の先行結果との比較を序論に収録した。Bの主結果、CのS1–S5は原稿上証明されている。Cの指定範囲のS6点検を2026-11-24に記録した。全数学的独立監査、網羅的新規性、外部査読、形式証明は別状態である。正確な仮定、既知結果との関係、未解決の核心は研究方針・論文を参照する。CのMorita比較は指定cotangent表示群oidに限る。比較やCY構造の一般化は完了条件に含めない。幾何点分類と相対stack、good moduliとcoarse moduliを区別する。
+共通定理の証明正本は一箇所に置き、他稿は仮定・結論・番号を指定して引用する。成立済みの成果・必要な証明・再現資産は保持し、頁数を揃えるために削らない。各稿の確実性・依存は[研究方針](00_research_plan.md)と[研究ノート](notes/research_notes.md#論文の責任範囲と検証を要する依存)を参照。内部点検・計算・組版・全数学的独立監査・網羅的新規性・外部査読・形式証明は別の状態である。
 
 ## 現行資料
 
@@ -47,6 +47,8 @@ python3 scripts/check.py math
 latexmk papers/nc-quadric-surface.tex
 latexmk papers/nc-quadric-surface-moduli.tex
 latexmk papers/nc-quadric-surface-avatar.tex
+latexmk papers/nc-quadric-surface-good-moduli.tex
+latexmk papers/nc-quadric-surface-spectral.tex
 python3 scripts/paper_references.py
 ```
 
@@ -60,7 +62,7 @@ python3 scripts/check.py all --manuscript papers/nc-quadric-surface-avatar.tex
 
 のように指定する。Aの既定原稿は papers/nc-quadric-surface.tex。出力は build/ 内の同名PDF・synctex.gz。VS Codeではリポジトリのルートを開き、LaTeX Workshopから主原稿または対応するroot指定のある分割節を組版する。macOSではMacTeXの /Library/TeX/texbin を既存設定が補う。papers/ に移動して別のlatexmk設定を誤用しない。
 
-別稿の定理・式は、TeX ソースでは安定ラベルを保持し、PDF では相手稿で実際に印刷される「命題」「系」「式」などの番号で示す。番号表を同梱しているため各稿は単独で組版できる。三稿を組版した後、上の最終コマンドで組版結果と照合する。定理番号を変更した場合は `python3 scripts/paper_references.py --update` で番号表を更新し、再組版して照合する。
+別稿の定理・式は、TeX ソースでは安定ラベルを保持し、PDF では相手稿で実際に印刷される「命題」「系」「式」などの番号で示す。番号表を同梱しているため各稿は単独で組版できる。五稿を組版した後、上の最終コマンドで組版結果と照合する。定理番号を変更した場合は `python3 scripts/paper_references.py --update` で番号表を更新し、再組版して照合する。
 
 公表候補版の全計算を再現するときは、Python 3.12 の仮想環境に通常依存と NumPy・Numba を入れ、assert を有効にして次を実行する。通常 suite の48本に加え、ここには接空間・二次変形・有限窓等の13本が含まれる。
 

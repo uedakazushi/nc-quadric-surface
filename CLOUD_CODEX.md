@@ -1,12 +1,12 @@
 # Cloud Codexで公表候補版まで進める
 
-2026-11-29 / v0.30。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
+2026-11-29 / v0.31。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
 
 ## 起動時の依頼文
 
 対象repositoryは `uedakazushi/nc-quadric-surface`、再開の正本は最新main。Cloudのtaskまたは長時間実行の目標には次を指定する。
 
-> AGENTS.md、00_research_plan.md、PUBLICATION_ROADMAP.md、CLOUD_CODEX.mdを読み、研究価値の最大化を最優先として、工程表D1–D6を満たす日本語公表候補版まで研究と編集を進めて下さい。既知の誤りがなければR1から着手し、一次資料比較R2を並行して下さい。各単位で証明・反例・文献比較・原稿を実際に進め、必要な検証と通常保存を行い、実行可能な未達条件が残る限り次へ進んで下さい。課題順と公表単位は得られた証拠に応じて変更して下さい。一般枠の偏極認識などの強化課題だけで全体を止めず、必須の証明欠落を隠して完成扱いもしないで下さい。中断時は未達条件と次の命題・式・コマンドを現行資料に残して下さい。外部公表・投稿は、候補版と判断資料を整えた後の共同研究合意と区別して下さい。
+> AGENTS.md、00_research_plan.md、PUBLICATION_ROADMAP.md、CLOUD_CODEX.mdを読み、研究価値の最大化を最優先として、五稿A–Eそれぞれについて工程表D1–D6を満たす日本語公表候補版まで研究と編集を進めて下さい。既知の誤りがなければR1から着手し、一次資料比較R2を並行して下さい。各単位で証明・反例・文献比較・原稿を実際に進め、必要な検証と通常保存を行い、実行可能な未達条件が残る限り次へ進んで下さい。課題順と公表単位は得られた証拠に応じて変更して下さい。一般枠の偏極認識などの強化課題だけで全体を止めず、必須の証明欠落を隠して完成扱いもしないで下さい。中断時は未達条件と次の命題・式・コマンドを現行資料に残して下さい。外部公表・投稿は、候補版と判断資料を整えた後の共同研究合意と区別して下さい。
 
 この依頼は通常の研究・編集・検証・mainへの保存を含む。新しいtaskを作成したこと、環境をPublishしたこと、他のtaskが無期限に再起動することは、repoの整備からは帰結しない。サービス側の実行上限に達した場合は、保存した現在状態から次のtaskで続ける。
 
@@ -69,7 +69,7 @@ Cloudの再利用環境を整えるときは、接続するrepoと既存の公�
 | コマンド | 検証する範囲 |
 |---|---|
 | `python3 scripts/check.py doctor --strict` | 宣言Python依存・TeX・PDF確認コマンド。通信と書込認証、論文の証明は未確認。 |
-| `python3 scripts/check.py papers` | 三稿のinput/root・ラベル・引用・原稿間参照、ローカル資料・設定・追跡対象。 |
+| `python3 scripts/check.py papers` | 五稿のinput/root・ラベル・引用・原稿間参照、ローカル資料・設定・追跡対象。 |
 | `python3 scripts/check.py math --only verify_noncubic_polarization_coordinates` | 指定した登録済み計算。`--only`を反復して複数指定できる。 |
 | `python3 scripts/check.py math` | 登録された通常suiteの全計算。`computations/`の全ファイルとは限らない。 |
 | `python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex` | 指定稿のLuaLaTeX、最終ログ、PDF・SyncTeX。目視確認は含まない。 |
@@ -81,6 +81,8 @@ Cloudの再利用環境を整えるときは、接続するrepoと既存の公�
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-avatar.tex
+python3 scripts/check.py build --manuscript papers/nc-quadric-surface-good-moduli.tex
+python3 scripts/check.py build --manuscript papers/nc-quadric-surface-spectral.tex
 python3 scripts/paper_references.py
 ```
 

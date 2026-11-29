@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示 — nc-quadric-surface
 
-2026-11-29 / v1.80。
+2026-11-29 / v1.81。
 
 ## Cloud Codexの継続実行
 
@@ -14,7 +14,7 @@
 
 ## 現行の研究と優先順位
 
-研究固有の目標・確実性・次の着手先は [00_research_plan.md](00_research_plan.md) を正本とし、本書に重複して書かない。研究価値の最大化を最優先とし、[公表工程表](PUBLICATION_ROADMAP.md)を現在有効な工程・達成条件・見直し基準として更新する。A（体上分類）、B（内在的相対モジュライ）、C（指定AS/avatar/QP相対比較）を現行の作業基盤とするが、課題順・章順・論文の分割と統合は証明依存・新規性・読者の理解に応じて変更する。S1–S5の原稿上の証明と指定範囲S6の2026-11-24の点検を、全raw比較、形式証明、外部査読、新規性の確定と混同しない。無標識Abel圏を分類する標的の対角の非準コンパクト性は論文Bに統合した。[依存証明の点検記録](notes/unmarked_moduli_obstruction.md) ・[Aの体上分類の公表前内部監査](notes/research_notes.md#論文aの体上分類の点検)・[Bの相対理論の公表前内部監査](notes/research_notes.md#論文bの内在的相対理論の点検)・[Cの指定四項目の点検](notes/research_notes.md#論文cの相対比較の点検)を参照し、次は研究方針の優先順に従う。
+研究固有の目標・確実性・次の着手先は [00_research_plan.md](00_research_plan.md) を正本とし、本書に重複して書かない。研究価値の最大化を最優先とし、[公表工程表](PUBLICATION_ROADMAP.md)を現在有効な工程・達成条件・見直し基準として更新する。A（体上分類）、B（内在的相対モジュライと有限認識）、C（指定AS/avatar/QP再構成）、D（良モジュライとruling）、E（spectral/Frickeと境界）の五稿を現行の公表単位とするが、課題順・章順・論文の分割と統合は証明依存・新規性・読者の理解に応じて変更する。S1–S5の原稿上の証明と指定範囲S6の2026-11-24の点検を、全raw比較、形式証明、外部査読、新規性の確定と混同しない。無標識Abel圏を分類する標的の対角の非準コンパクト性は論文Bに統合した。[依存証明の点検記録](notes/unmarked_moduli_obstruction.md) ・[Aの体上分類の公表前内部監査](notes/research_notes.md#論文aの体上分類の点検)・[Bの相対理論の公表前内部監査](notes/research_notes.md#論文bの内在的相対理論の点検)・[Cの指定四項目の点検](notes/research_notes.md#論文cの相対比較の点検)を参照し、次は研究方針の優先順に従う。
 
 cotangent表示群oid上のMorita比較と本文で証明したCY構造の一般化を研究課題・完了条件に加えない。
 
@@ -25,7 +25,10 @@ cotangent表示群oid上のMorita比較と本文で証明したCY構造の一般
 - 全体の入口：[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。再開時に該当研究の概要、他研究との関係、再開先を確認する。
 - 最初に読む研究方針：`00_research_plan.md`。続いて本AGENTS.md、`PUBLICATION_ROADMAP.md` の完成条件と自走タスク、`CLOUD_CODEX.md`、課題に必要な原稿・研究ノートの節を確認する。巨大なノート全体を毎回読み直す代わりに、現行の参照先と定理ラベルから読む。
 - 別稿B：`papers/nc-quadric-surface-moduli.tex`。相対モジュライ・境界の現行証明本文を保持。指定した七項目の公表前内部監査は研究ノートに記載。
-- 別稿C：`papers/nc-quadric-surface-avatar.tex`。八・十・十二本矢の表示モジュライ・avatar・内在的忘却を扱う。分割節は `papers/quiver-avatar/`。個別の `sources`・`build` には `--manuscript papers/nc-quadric-surface-avatar.tex` を付ける。
+- 別稿C：`papers/nc-quadric-surface-avatar.tex`。有限foundationからの相対AS/heart復元、avatar・八・十・十二本矢の表示比較を扱う。分割節は `papers/quiver-avatar/`。個別の `sources`・`build` には `--manuscript papers/nc-quadric-surface-avatar.tex` を付ける。
+- 別稿D：`papers/nc-quadric-surface-good-moduli.tex`。全H2の良モジュライ・不変式・rulingの幾何。分割節は `papers/good-moduli/`。
+- 別稿E：`papers/nc-quadric-surface-spectral.tex`。spectral二同種、相対gerbe、Fricke境界延長と障害。分割節は `papers/spectral/`。
+- 五稿の共通基礎は証明の正本を一箇所に定め、正確な仮定と定理番号で引用する。論文本数を理由に結果や必要な証明を削らない。再編後の各稿についてD1–D6を判定する。
 - 主たる公表用原稿：`papers/nc-quadric-surface.tex`。リポジトリ直下からの相対パスであり、本文のある主原稿とする。節のソースを別ファイルから読み込んでもよい。独立した別論文には内容を表す名前を付け、役割をREADMEと研究方針に記す。
 - 本研究の現行ソース・入力・再現資産の正本はGitHubの `main`。研究以外の日常todoは別に管理する。
 
