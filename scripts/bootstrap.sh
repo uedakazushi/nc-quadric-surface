@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Best-effort dependency setup. A PARTIAL environment still permits research.
-# Exit 0 means this diagnostic/setup pass finished, not that all checks passed.
-set -u
+# Reusable setup: reuse matching dependencies, otherwise create an isolated venv.
+# 0 = declared dependencies available, 1 = setup failed, 2 = unavailable.
+# No mathematical checks, builds, remote authentication or Cloud UI changes.
+set -uo pipefail
 
 quadric_script_dir=${BASH_SOURCE[0]%/*}
 [[ "$quadric_script_dir" == "${BASH_SOURCE[0]}" ]] && quadric_script_dir=.
@@ -12,9 +13,10 @@ for quadric_arg in "$@"; do
         --with-tex) quadric_with_tex=1 ;;
         -h|--help)
             printf '%s\n' 'Usage: bash scripts/bootstrap.sh [--with-tex]' \
-                'Reuse a working Python/SymPy; otherwise try a repository .venv.' \
-                '--with-tex permits apt installation on Debian/Ubuntu with existing root or sudo -n access.' \
-                'Missing dependencies are reported as PARTIAL; proof and source work can continue.'
+                'Reuse Python with the pinned requirements; otherwise create an isolated repository .venv.' \
+                '--with-tex permits apt installation only when already root on Debian/Ubuntu; sudo is never called.' \
+                'Exit codes: 0 = dependencies available, 1 = setup failed, 2 = dependencies unavailable.' \
+                'Missing dependencies do not prevent independent proof/source work; no validation is implied.'
             exit 0 ;;
         *) printf 'Unknown option: %s\n' "$quadric_arg" >&2; exit 1 ;;
     esac
@@ -25,11 +27,19 @@ quadric_python_ok() {
 }
 
 quadric_sympy_ok() {
-    "$1" -c 'import re, sympy; v=tuple(map(int,re.match(r"(\d+)\.(\d+)",sympy.__version__).groups())); raise SystemExit(not ((1,12) <= v < (2,0)))' >/dev/null 2>&1
+    "$1" - "$quadric_root/scripts/check.py" <<'PY' >/dev/null 2>&1
+import runpy
+import sys
+from pathlib import Path
+checker = runpy.run_path(sys.argv[1])
+ok, _ = checker["python_dependencies"](Path(sys.executable))
+raise SystemExit(0 if ok else 1)
+PY
 }
 
 quadric_python=
 quadric_partial=0
+quadric_setup_failed=0
 if [[ -d "$quadric_root/.venv" ]]; then
     if quadric_python_ok "$quadric_root/.venv/bin/python"; then
         quadric_python="$quadric_root/.venv/bin/python"
@@ -55,10 +65,11 @@ fi
 if [[ -n "$quadric_python" ]]; then
     if ! quadric_sympy_ok "$quadric_python"; then
         if [[ ! -d "$quadric_root/.venv" ]]; then
-            printf '%s\n' 'SETUP: creating .venv with access to installed site packages.'
-            if ! "$quadric_python" -m venv --system-site-packages "$quadric_root/.venv"; then
+            printf '%s\n' 'SETUP: creating an isolated .venv (system Python packages are unchanged).'
+            if ! "$quadric_python" -m venv "$quadric_root/.venv"; then
                 printf '%s\n' 'PARTIAL: venv creation failed; no system Python packages were changed.'
                 quadric_partial=1
+                quadric_setup_failed=1
             fi
         fi
         if quadric_python_ok "$quadric_root/.venv/bin/python"; then
@@ -69,15 +80,16 @@ if [[ -n "$quadric_python" ]]; then
                     --no-input --retries 1 --timeout 15 -r "$quadric_root/requirements.txt"; then
                     printf '%s\n' 'PARTIAL: requirements could not be installed; continue proof/source work.'
                     quadric_partial=1
+                    quadric_setup_failed=1
                 fi
             fi
         fi
     fi
     if quadric_sympy_ok "$quadric_python"; then
         printf 'AVAILABLE: Python/SymPy via %s\n' "$quadric_python"
-        "$quadric_python" -c 'import sys, sympy; print("Python",sys.version.split()[0],"; SymPy",sympy.__version__)'
+        "$quadric_python" -c 'import sys, sympy, mpmath; print("Python",sys.version.split()[0],"; SymPy",sympy.__version__,"; mpmath",mpmath.__version__)'
     else
-        printf '%s\n' 'PARTIAL: SymPy >=1.12,<2 is unavailable; exact calculations remain unrun.'
+        printf '%s\n' 'PARTIAL: pinned requirements are unavailable; exact calculations remain unrun.'
         quadric_partial=1
     fi
 else
@@ -86,7 +98,8 @@ else
 fi
 
 quadric_tex_packages=(ltjsarticle.cls luatexja.sty amsmath.sty amssymb.sty amsthm.sty \
-    mathtools.sty geometry.sty booktabs.sty enumitem.sty hyperref.sty fix-cm.sty)
+    mathtools.sty geometry.sty booktabs.sty enumitem.sty hyperref.sty fix-cm.sty \
+    mathrsfs.sty tabularx.sty array.sty)
 quadric_tex_ok() {
     local quadric_tool quadric_package
     for quadric_tool in latexmk lualatex bibtex kpsewhich; do
@@ -110,31 +123,29 @@ if [[ $quadric_with_tex == 1 ]] && { ! quadric_tex_ok || ! quadric_poppler_ok; }
             fi
         done < /etc/os-release
     fi
-    quadric_privilege=()
     quadric_can_install=0
     if [[ "$quadric_os_id" == debian || "$quadric_os_id" == ubuntu ]] && command -v apt-get >/dev/null 2>&1; then
         if [[ $EUID == 0 ]]; then
             quadric_can_install=1
-        elif command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
-            quadric_privilege=(sudo -n)
-            quadric_can_install=1
         fi
     fi
     if [[ $quadric_can_install == 1 ]]; then
-        printf '%s\n' 'SETUP: trying Debian/Ubuntu TeX and Poppler packages with existing privileges.'
-        if "${quadric_privilege[@]}" env DEBIAN_FRONTEND=noninteractive apt-get \
+        printf '%s\n' 'SETUP: installing Debian/Ubuntu TeX and Poppler packages as the existing root user.'
+        if env DEBIAN_FRONTEND=noninteractive apt-get \
             -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update; then
-            if ! "${quadric_privilege[@]}" env DEBIAN_FRONTEND=noninteractive apt-get \
+            if ! env DEBIAN_FRONTEND=noninteractive apt-get \
                 -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 \
                 install -y --no-install-recommends latexmk texlive-luatex texlive-lang-japanese \
                 texlive-latex-extra texlive-fonts-recommended poppler-utils; then
                 printf '%s\n' 'PARTIAL: TeX/Poppler package installation failed; existing sources are preserved.'
+                quadric_setup_failed=1
             fi
         else
             printf '%s\n' 'PARTIAL: package index refresh failed; no further package attempt was made.'
+            quadric_setup_failed=1
         fi
     else
-        printf '%s\n' 'PARTIAL: --with-tex needs Debian/Ubuntu apt and existing root or noninteractive sudo access.'
+        printf '%s\n' 'PARTIAL: --with-tex needs Debian/Ubuntu apt and an already-root process; no sudo attempt was made.'
     fi
 fi
 
@@ -158,4 +169,6 @@ fi
 if [[ -n "$quadric_python" ]]; then
     printf 'Next diagnostic: "%s" "%s/scripts/check.py" doctor\n' "$quadric_python" "$quadric_root"
 fi
+[[ $quadric_setup_failed == 0 ]] || exit 1
+[[ $quadric_partial == 0 ]] || exit 2
 exit 0

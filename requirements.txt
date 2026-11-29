@@ -1,1 +1,4 @@
-sympy>=1.12,<2
+# Baseline for the registered exact checks; Python 3.9 or newer.
+sympy==1.14.0
+# SymPy's runtime dependency is pinned for reproducibility as well.
+mpmath==1.3.0

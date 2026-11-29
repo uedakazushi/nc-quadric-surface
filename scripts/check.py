@@ -2,7 +2,8 @@
 """Repository checks using only the Python standard library.
 
 Use Python 3.9+. Exit codes: 0 = performed and passed, 1 = failed,
-2 = a requested check was unavailable. Doctor is diagnostic and exits 0.
+2 = a requested check was unavailable (or invalid CLI arguments).
+Doctor is diagnostic unless --strict requests an environment readiness check.
 PASS never certifies a mathematical proof, novelty, or complete classification.
 """
 
@@ -52,17 +53,30 @@ def summary(name: str, failures: list[str], skipped: list[str]) -> int:
     return 0
 
 
-def python_dependencies() -> tuple[bool, str]:
-    executable = selected_python()
+def python_dependencies(executable: Path | None = None) -> tuple[bool, str]:
+    executable = executable if executable is not None else selected_python()
     if not executable.is_file():
         return False, f"Python executable missing: {executable}"
+    pins = {}
+    for line in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9.+-]+)", line)
+        if not match:
+            return False, f"unsupported requirement (expected an exact pin): {line}"
+        pins[match.group(1)] = match.group(2)
+    if not pins:
+        return False, "requirements.txt contains no exact dependency pins"
     probe = (
-        "import sys, re; "
-        "assert sys.version_info >= (3,9), 'Python 3.9+ required'; "
-        "import sympy; "
-        "v=tuple(map(int,re.match(r'(\\d+)\\.(\\d+)',sympy.__version__).groups())); "
-        "assert (1,12) <= v < (2,0), 'SymPy >=1.12,<2 required'; "
-        "print('Python '+sys.version.split()[0]+'; SymPy '+sympy.__version__)"
+        "import sys, importlib, importlib.metadata as metadata\n"
+        "if sys.version_info < (3,9): raise RuntimeError('Python 3.9+ required')\n"
+        "if sys.flags.optimize: raise RuntimeError('PYTHONOPTIMIZE must be unset: exact checks rely on assertions')\n"
+        f"pins={pins!r}\n"
+        "actual={name:metadata.version(name) for name in pins}\n"
+        "if actual!=pins: raise RuntimeError('pinned requirements mismatch: '+repr(actual)+'; expected '+repr(pins))\n"
+        "[importlib.import_module(name.replace('-', '_')) for name in pins]\n"
+        "print('Python '+sys.version.split()[0]+'; '+', '.join(name+' '+version for name,version in actual.items()))"
     )
     try:
         result = capture([str(executable), "-c", probe], timeout=30)
@@ -85,7 +99,7 @@ def missing_tex() -> list[str]:
     return missing
 
 
-def doctor() -> int:
+def doctor(*, strict: bool = False) -> int:
     print(f"Repository: {ROOT}")
     print(f"Checker runtime: {sys.executable} ({sys.version.split()[0]})")
     ok, detail = python_dependencies()
@@ -93,8 +107,19 @@ def doctor() -> int:
     missing = missing_tex()
     print("MISSING [build dependencies]: " + ", ".join(missing) if missing
           else "AVAILABLE [build dependencies]: commands and required TeX package files")
+    missing_pdf = []
     for tool in ("pdfinfo", "pdftoppm"):
-        print(f"{'AVAILABLE' if shutil.which(tool) else 'MISSING'} [optional PDF inspection]: {tool}")
+        print(f"{'AVAILABLE' if shutil.which(tool) else 'MISSING'} [PDF inspection]: {tool}")
+        if shutil.which(tool) is None:
+            missing_pdf.append(tool)
+    if ok:
+        optional = capture([str(selected_python()), "-c",
+            "import importlib.metadata as m; "
+            "installed={d.metadata['Name'].lower():d.version for d in m.distributions()}; "
+            "print(', '.join(name+' '+installed.get(name, '(not installed)') for name in ('numpy','numba')))"],
+            timeout=30)
+        print("OPTIONAL [large tangent checks, not part of the registered suite]: "
+              + optional.stdout.strip())
     if shutil.which("git"):
         head = capture(["git", "rev-parse", "HEAD"])
         branch = capture(["git", "branch", "--show-current"])
@@ -108,6 +133,13 @@ def doctor() -> int:
     print("UNCONFIRMED: remote write authentication, remote main and research-hub access; no network probe was made.")
     print("UNCONFIRMED: mathematical proofs, formal verification, rendered PDF appearance and VS Code UI.")
     print("DIAGNOSTIC ONLY: dependencies are not validation results. Continue available proof/source work.")
+    if strict:
+        skipped = ([] if ok else [detail])
+        if missing:
+            skipped.append("build dependencies: " + ", ".join(missing))
+        if missing_pdf:
+            skipped.append("PDF inspection commands: " + ", ".join(missing_pdf))
+        return summary("environment readiness", [], skipped)
     return 0
 
 
@@ -282,11 +314,8 @@ def sources() -> int:
     return summary("sources", failures, skipped)
 
 
-def math_checks() -> int:
-    ok, detail = python_dependencies()
-    if not ok:
-        return summary("math", [], [detail])
-    scripts = ("verify_quadric.py", "verify_pencil_tangent.py", "verify_reducible_quadruples.py", "verify_five_window_terminal.py", "verify_stack_symmetries.py", "verify_noncubic_antiserre_pivots.py",
+def registered_math_checks() -> tuple[str, ...]:
+    return ("verify_quadric.py", "verify_pencil_tangent.py", "verify_reducible_quadruples.py", "verify_five_window_terminal.py", "verify_stack_symmetries.py", "verify_noncubic_antiserre_pivots.py",
                "verify_noncubic_polarization_coordinates.py",
                "verify_quiver_avatar_charts.py", "verify_quadric_first_order_roots.py",
                "verify_noncubic_gale_root.py", "verify_noncubic_central_hull.py",
@@ -318,8 +347,16 @@ def math_checks() -> int:
                "verify_rootpair_resolvent_spectral.py",
                "verify_as_avatar_euler.py", "verify_avatar_cubic_obstruction.py", "verify_nodal_exceptional_parity.py",
                "verify_avatar_boundary_pbw.py", "verify_avatar_degenerate_rank.py", "audit_avatar_rank_independent.py", "verify_noncubic_boundary.py")
+
+
+def math_checks(only: list[str] | None = None) -> int:
+    scripts = tuple(dict.fromkeys(only)) if only else registered_math_checks()
+    ok, detail = python_dependencies()
+    if not ok:
+        return summary("math", [], [detail])
     failures = []
-    print(f"Running exact finite checks with {detail}", flush=True)
+    scope = "selected subset" if only else "registered default suite"
+    print(f"Running {len(scripts)} exact finite checks ({scope}) with {detail}", flush=True)
     for name in scripts:
         script = ROOT / "computations" / name
         if not script.is_file():
@@ -329,6 +366,30 @@ def math_checks() -> int:
         if result.returncode:
             failures.append(f"{name} exited {result.returncode}")
     return summary("math", failures, [])
+
+
+def classify_build_log(text: str) -> tuple[list[str], list[str]]:
+    """Keep one exact, observed kernel/nameref compatibility notice visible.
+
+    Other warnings, bad boxes, missing glyphs and unresolved references still fail.
+    This does not infer the mathematical or visual quality of a document.
+    """
+    lines = text.splitlines()
+    known = set()
+    notices = []
+    for index in range(len(lines) - 3):
+        block = [" ".join(line.split()) for line in lines[index:index+4]]
+        if (block[0] == r"Package nameref Warning: The definition of \label has changed!"
+                and block[1] == "(nameref) Check your packages!"
+                and block[2] == "(nameref) Replacing it with the kernel definition on input line"
+                and re.fullmatch(r"[0-9]+\.", block[3])):
+            known.add(index)
+            notices.append(block[0] + " (confirmed kernel replacement in the following log lines)")
+    failures = [line.strip() for index, line in enumerate(lines)
+                if index not in known and re.search(
+                    r"Warning|Undefined control sequence|Missing character:|"
+                    r"(?:Over|Under)full \\[hv]box|undefined (?:references|citations)", line)]
+    return failures, notices
 
 
 def build() -> int:
@@ -361,10 +422,10 @@ def build() -> int:
     if not log.is_file():
         failures.append("final LaTeX log missing")
     else:
-        warnings = [line.strip() for line in log.read_text(encoding="utf-8", errors="replace").splitlines()
-                    if re.search(r"Warning|Undefined control sequence|Missing character:|"
-                                 r"(?:Over|Under)full \\[hv]box|undefined (?:references|citations)", line)]
-        failures.extend("final log: " + warning for warning in warnings)
+        problems, notices = classify_build_log(log.read_text(encoding="utf-8", errors="replace"))
+        for notice in notices:
+            print("WARN [build]: " + notice)
+        failures.extend("final log: " + problem for problem in problems)
     print("latexmk completed; up-to-date outputs may have been reused. "
           "PDF/SyncTeX presence and final log checked; rendered pages and VS Code UI were not inspected.")
     return summary("build", failures, [])
@@ -460,12 +521,26 @@ def main() -> int:
     parser.add_argument("command", choices=("doctor", "sources", "papers", "math", "build", "all"))
     parser.add_argument("--manuscript", default="papers/nc-quadric-surface.tex",
                         help="main TeX file directly under papers/ (default: primary manuscript)")
+    parser.add_argument("--strict", action="store_true",
+                        help="doctor only: exit 2 if pinned Python, TeX or PDF tools are unavailable")
+    parser.add_argument("--only", action="append", metavar="SCRIPT",
+                        help="math/all: select a registered script (with or without .py); repeat for a subset")
     args = parser.parse_args()
+    if args.strict and args.command != "doctor":
+        parser.error("--strict is only supported by doctor")
+    if args.only and args.command not in ("math", "all"):
+        parser.error("--only is only supported by math or all")
+    if args.only:
+        args.only = [name if name.endswith(".py") else name + ".py" for name in args.only]
+        unknown = sorted(set(args.only) - set(registered_math_checks()))
+        if unknown:
+            parser.error("unknown registered math check: " + ", ".join(unknown))
     selected = (ROOT / args.manuscript).resolve()
     if selected.parent != (ROOT / "papers").resolve() or selected.suffix != ".tex" or not selected.is_file():
         parser.error("--manuscript must name an existing main .tex file directly under papers/")
     MAIN = selected
-    commands = {"doctor": doctor, "sources": sources, "papers": papers, "math": math_checks, "build": build}
+    commands = {"doctor": lambda: doctor(strict=args.strict), "sources": sources,
+                "papers": papers, "math": lambda: math_checks(args.only), "build": build}
     results = []
     names = ("sources", "math", "build") if args.command == "all" else (args.command,)
     for name in names:

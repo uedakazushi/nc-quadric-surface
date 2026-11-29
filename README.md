@@ -4,7 +4,13 @@
 
 O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/QPの比較。
 
-2026-11-29 / v1.86。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
+2026-11-29 / v1.87。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
+
+## Cloud Codexの開始点
+
+[公表工程表](PUBLICATION_ROADMAP.md)が完成条件D1–D6と現在の判定・実行課題R1–R5の正本。[CLOUD_CODEX.md](CLOUD_CODEX.md)に起動依頼文、環境準備、検証、保存・中断時の再開手順を置く。目標は、研究価値を最大化しながら、証明と一次資料比較を備えた日本語公表候補版をmainに保存すること。現在は候補版未完成であり、環境整備・数学の完成・共同研究の公表合意を区別する。
+
+既知の誤りがなければR1の中心依存と公表単位の確定から始め、R2の文献比較を並行する。強化研究R3/R4は得られた証拠に応じて選び、独立な編集・公表準備を止めない。完了条件を満たすまで、研究・編集・検証・保存・次課題の選択を繰り返す。
 
 ## 到達点と次の課題
 
@@ -12,7 +18,7 @@ O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/Q
 
 現行成果は、A の全 pointed exact 分類、B の内在的相対モジュライと境界・標識忘却の障害、C の相対 AS/avatar/QP 比較と全 H2 の good moduli・spectral 幾何である。原稿内の証明と、今回の点検・計算・組版・新規性確認は区別する。
 
-Bには、一致根対を通る正規形上の偏極回収式を追加した。Cには、良モジュライ上の ruling 忘却の二分岐成分、特殊点の長さ4のfiber、中央開の横断A1型を追加し、序論を再構成した。次は一般枠・cubic横断方向の認識、分岐の自己同値による解釈、原稿間の証明依存の整理へ進む。詳細な証明と未解決範囲は [研究方針](00_research_plan.md)・[研究ノート](notes/research_notes.md) を参照する。
+Bには、一致根対を通る正規形上の偏極回収式を追加した。Cには、良モジュライ上の ruling 忘却の二分岐成分、特殊点の長さ4のfiber、中央開の横断A1型を追加し、序論を再構成した。次は原稿間の証明依存と一次資料との差を閉じ、枠依存の解消、分岐の大域座標と既存自己同値記述の対応、最終編集を進める。一般枠・cubic横断方向の全解決は一律の公表条件にしない。詳細な証明と未解決範囲は [研究方針](00_research_plan.md)・[研究ノート](notes/research_notes.md) を参照する。
 
 ## 公表用原稿
 
@@ -39,7 +45,7 @@ Python 3.9以上とSymPy、LuaTeX-jaを含むTeX Live/MacTeX、latexmk、BibTeX�
 
 ```sh
 bash scripts/bootstrap.sh
-python3 scripts/check.py doctor
+python3 scripts/check.py doctor --strict
 python3 scripts/check.py papers
 python3 scripts/check.py math
 latexmk papers/nc-quadric-surface.tex
@@ -47,7 +53,9 @@ latexmk papers/nc-quadric-surface-moduli.tex
 latexmk papers/nc-quadric-surface-avatar.tex
 ```
 
-個別原稿の検証は例えば
+bootstrapの0は依存が利用可能な状態を表し、導入失敗は1、不足は2。`doctor --strict`の不足も2となる。準備処理や機械検査だけで数学的な完成を判定しない。既存環境の診断だけなら`doctor`を使い、必要なTeX等の導入は [Cloud手順](CLOUD_CODEX.md) を参照する。
+
+計算を選ぶ場合は `python3 scripts/check.py math --only verify_noncubic_polarization_coordinates` のように指定できる。`--only`は複数指定可。全通常suiteと、個別の重い検算・計算証明書は区別する。個別原稿の検証は例えば
 
 ```sh
 python3 scripts/check.py all --manuscript papers/nc-quadric-surface-avatar.tex

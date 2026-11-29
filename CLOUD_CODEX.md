@@ -1,76 +1,117 @@
-# Cloud Codexで研究を進める
+# Cloud Codexで公表候補版まで進める
 
-2026-11-25 / v0.28。研究の正本は [研究方針](00_research_plan.md)、実行指示は [AGENTS.md](AGENTS.md)。本ファイルは実行環境と運用の手引きであり、最新の数学的優先順位・完了条件は研究方針を参照する。
+2026-11-29 / v0.29。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
 
-## taskの起動依頼文
+## 起動時の依頼文
 
-Cloud Codexで uedakazushi/nc-quadric-surface の main を対象にする。
+対象repositoryは `uedakazushi/nc-quadric-surface`、再開の正本は最新main。Cloudのtaskまたは長時間実行の目標には次を指定する。
 
-> AGENTS.mdと00_research_plan.mdに従い、最優先課題を完了条件まで完成させて下さい。
+> AGENTS.md、00_research_plan.md、PUBLICATION_ROADMAP.md、CLOUD_CODEX.mdを読み、研究価値の最大化を最優先として、工程表D1–D6を満たす日本語公表候補版まで研究と編集を進めて下さい。既知の誤りがなければR1から着手し、一次資料比較R2を並行して下さい。各単位で証明・反例・文献比較・原稿を実際に進め、必要な検証と通常保存を行い、実行可能な未達条件が残る限り次へ進んで下さい。課題順と公表単位は得られた証拠に応じて変更して下さい。一般枠の偏極認識などの強化課題だけで全体を止めず、必須の証明欠落を隠して完成扱いもしないで下さい。中断時は未達条件と次の命題・式・コマンドを現行資料に残して下さい。外部公表・投稿は、候補版と判断資料を整えた後の共同研究合意と区別して下さい。
 
-このファイルの保存はCloud Codexのtask作成・実行やInstall scriptのPublishとは別。
+この依頼は通常の研究・編集・検証・mainへの保存を含む。新しいtaskを作成したこと、環境をPublishしたこと、他のtaskが無期限に再起動することは、repoの整備からは帰結しない。サービス側の実行上限に達した場合は、保存した現在状態から次のtaskで続ける。
 
-## 最優先課題の実行入口
+## 最初の確認
 
-[研究方針の優先順](00_research_plan.md#次の一手優先順) で着手先を確認する。無標識対角の証明と入力の所在は[点検記録](notes/unmarked_moduli_obstruction.md)にまとめた。数学的な点検、組版、対象repoとhubへの保存はそれぞれ実行範囲を記録する。
+1. 現在のcheckout・未commit変更・mainとの差を確認する。最新remoteを取得し、並行変更を保持する。作業者の変更を消すresetやforce pushは使わない。
+2. 上記四文書と共有hubの該当項目を読む。hubへアクセスできなくても対象repoの現行資料を使って進め、未確認情報を推測しない。
+3. 下の軽い検査を実行する。巨大な研究ノートの全文ではなく、工程表の入口と定理ラベルから必要な節を読む。旧版の監査は、現在の入力に適用する範囲を確認して再利用する。
+
+```sh
+git status --short --branch
+git fetch origin main
+git log -1 --oneline origin/main
+python3 scripts/check.py doctor
+python3 scripts/check.py papers
+```
+
+`git fetch`や診断が失敗しても、既存の未保存変更は保持する。認証・ネットワークの制約と数学上の障害は区別する。`papers`はPython標準ライブラリだけで動く。
 
 ## 環境の準備
 
-repoルートで実行する。スクリプト自体は実行場所に依存せずrepoを解決する。
+既に必要な依存がある環境では、次だけでよい。スクリプトはrepoの位置を自分で解決する。
 
 ```sh
 bash scripts/bootstrap.sh
-python3 scripts/check.py doctor
-python3 scripts/check.py sources --manuscript papers/nc-quadric-surface-moduli.tex
+python3 scripts/check.py doctor --strict
 ```
 
-bootstrapは既存のPython 3.9以上とSymPyを利用し、不足する場合にrepo内の`.venv`と`requirements.txt`を使う。システムのPythonパッケージを置き換えない。依存が既に使えれば導入のための通信をしない。別のPythonを探索候補の先頭にする場合は`QUADRIC_PYTHON`に実行ファイルの絶対パスを渡す。bootstrapが表示するPython実行ファイルを使ってcheckerを起動できる。`.venv`がある場合、checkerの計算部分はそのPythonを使う。
+通常計算の宣言依存は [requirements.txt](requirements.txt) のSymPy・mpmath。Python 3.9以上を用いる。bootstrapは宣言版が使える既存Pythonまたは`.venv`を再利用し、利用できれば依存導入の通信を行わない。不足時だけrepo内の隔離`.venv`へ導入する。既存の壊れた`.venv`は勝手に削除せず、不足を報告する。Pythonを明示する場合は`QUADRIC_PYTHON`に実行ファイルを渡す。checkerの計算は利用可能なrepo内`.venv`を優先するため、実際に選ばれたPythonをdoctorで確認する。計算のassertを有効に保つため、`python -O`/`-OO`や`PYTHONOPTIMIZE`を使用しない。
 
-LuaLaTeX組版とPDF表示用の依存も導入する場合は、次を用いる。
+LuaTeX-ja・latexmk・BibTeX・必要なフォント・Popplerも準備する場合は、次をInstall scriptの候補とする。
 
 ```sh
+set -e
 bash scripts/bootstrap.sh --with-tex
+python3 scripts/check.py doctor --strict
 python3 scripts/check.py papers
-python3 scripts/check.py all --manuscript papers/nc-quadric-surface-moduli.tex
 ```
 
-`--with-tex`はDebian/Ubuntuで、既にrootまたは非対話sudo権限がある場合に限り、latexmk・LuaTeX-ja・必要なTeXパッケージ・Popplerの導入を試す。他OSではその環境のTeX Live/MacTeX等を用いる。導入できない場合は`PARTIAL`と表示して終了し、可能な証明・資料比較・原稿編集を続ける。bootstrapの終了コード0は準備処理の終了を表し、全依存の充足や検証成功を意味しない。欠落を隠すために権限や承認設定を変更しない。
+`--with-tex`は既にrootとして動いているDebian/Ubuntu環境でのみapt導入を試す。sudoや権限の変更を自動で行わない。他OS・権限のない環境では、既存TeX Live/MacTeX等を利用する。依存不足時は利用可能な証明・文献・ソース作業を続ける。旧taskのTeX overlay、一時絶対パス、外部研究のcacheを標準環境の前提にしない。
 
-Cloudの再利用環境では、このrepoを接続し、Install scriptに上記bootstrapを登録して環境内で試した後、Publishする。setup script欄がある環境でも同じコマンドを使える。既に用意されたTeXを使う環境なら`--with-tex`は不要。軽い再開時確認は`doctor`と`sources`でよく、毎回TeX全体を再導入しない。設定保存とPublish、repo更新と環境再作成は別の操作である。本ファイルの追加だけではCloud環境の作成・Publish・task起動は行われない。
+| 終了状態 | 意味と扱い |
+|---|---|
+| bootstrap 0 | 宣言した依存が利用可能。数学・組版を検証した意味ではない。 |
+| bootstrap 1 | 導入等の実行に失敗。原因を直して必要な処理だけ再実行する。 |
+| bootstrap 2 | 必要依存が不足。準備完了としない。独立な研究・編集は進める。 |
+| doctor 0 | 通常は診断処理の終了。`--strict`付きの場合だけ、要求依存の不足がないことを表す。 |
+| doctor --strict 2 | 通常計算・TeX・PDF表示の依存に不足。実際のbuild成功やフォント表示は別途確認する。 |
 
-Pythonの導入には環境に応じてPyPI、TeXの導入にはOSのパッケージ配布元への接続が必要になる。一次文献は [文献ノート](notes/literature.md) のURLから必要なものを取得する。GitHub、arXiv、出版社等への接続可否を現行の許可範囲で確認し、取得できない資料の内容を推測しない。導入時の通信と研究実行時の通信を同一視しない。
+重い接空間検算などのNumPy/Numbaは通常suiteの依存と分ける。公表する証明にその計算証明書が必要なら、研究ノートと該当スクリプトから入力・依存・実行条件を確認して再現する。通常suiteが通っただけで未登録の証明書を確認済みにしない。
 
-## 検証コマンド
+Cloudの再利用環境を整えるときは、接続するrepoと既存の公開範囲を維持し、Install scriptを実際に試してから環境をPublish/Republishする。repoへの保存、環境設定の保存、Publish、新しいtaskでの実行確認は別々の操作である。既存taskが新しい環境へ自動的に置き換わるとも仮定しない。
 
-checker自体はPython標準ライブラリだけで動く。必要な段階を個別に呼び出せる。
+必要な通信先は、GitHubの対象repo・共有hub、Python/OSの依存配布元、および[文献ノート](notes/literature.md)に記した一次資料のホスト。許可済みの接続・connectorを使い、取得不能なら資料名・必要箇所を残して別課題を進める。認証情報をrepoに保存せず、アクセス権・公開範囲を変更して解決しない。
 
-| コマンド | 確認すること |
-| --- | --- |
-| `python3 scripts/check.py doctor` | Python/SymPy、TeX、PDF確認コマンド、現在のGit commit・branchの診断。通信・書込認証は確認しない |
-| `python3 scripts/check.py sources --manuscript papers/nc-quadric-surface-moduli.tex` | 必須ファイル、TeXのinput/root・ラベル・引用、設定JSON、ローカルMarkdown参照、Git追跡対象と空白の点検 |
-| `python3 scripts/check.py papers` | A/B/Cの3原稿のソース・引用・原稿間ラベル・指定型の接続を一度に点検（数学的証明そのものではない） |
-| `python3 scripts/check.py math` | 既存の`computations/verify_quadric.py`による有理数・記号演算 |
-| `python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex` | repoの`.latexmkrc`を指定したLuaLaTeX組版、最終ログ、PDFとSyncTeX |
-| `python3 scripts/check.py all --manuscript papers/nc-quadric-surface-moduli.tex` | sources・math・buildを個別に実行し、いずれかの依存不足だけで他の確認を省略しない |
+## 検証を選ぶ
 
-検証コマンドの終了コードは**PASS=0、FAIL=1、SKIP=2**。一つでもFAILなら全体は1、FAILがなく未実施があれば2となる。doctorの0は診断処理の終了のみを意味する。数学的主張の証明、文献の適用仮定、新規性、全分類の達成、PDFの目視、GitHubへの反映をこのコードだけで判定しない。
+検証は変更に必要な範囲から行う。数学の証明、内部点検、厳密計算、組版、表示、保存の結果は別々に記す。
 
-今回の主組版対象は論文Bの`papers/nc-quadric-surface-moduli.tex`、出力先は`build/nc-quadric-surface-moduli.pdf`と同名の`.synctex.gz`。論文A/Cは変更や依存が及ぶときに各主原稿を指定して確認する。レイアウトを変更した場合はPDFを表示して確認する。PDF・中間生成物・`.venv`は追跡しない。検算の対象と理論による証明の境界は [研究ノート](notes/research_notes.md#検証範囲と再現手順) に記す。
+| コマンド | 検証する範囲 |
+|---|---|
+| `python3 scripts/check.py doctor --strict` | 宣言Python依存・TeX・PDF確認コマンド。通信と書込認証、論文の証明は未確認。 |
+| `python3 scripts/check.py papers` | 三稿のinput/root・ラベル・引用・原稿間参照、ローカル資料・設定・追跡対象。 |
+| `python3 scripts/check.py math --only verify_noncubic_polarization_coordinates` | 指定した登録済み計算。`--only`を反復して複数指定できる。 |
+| `python3 scripts/check.py math` | 登録された通常suiteの全計算。`computations/`の全ファイルとは限らない。 |
+| `python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex` | 指定稿のLuaLaTeX、最終ログ、PDF・SyncTeX。目視確認は含まない。 |
+| `python3 scripts/check.py all --manuscript papers/nc-quadric-surface-moduli.tex` | 指定稿のsources、通常math suite、build。必要に応じて`--only`で計算を限定する。 |
+
+全公表対象稿の組版はそれぞれ指定する。全稿を毎回再組版する必要はないが、公表候補版のD5判定時には対象稿の確認を揃える。
+
+```sh
+python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex
+python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex
+python3 scripts/check.py build --manuscript papers/nc-quadric-surface-avatar.tex
+```
+
+出力先は`build/`の同名PDFと`.synctex.gz`。参照未解決・文字欠落・はみ出し等は修正し、表示に影響する変更はPDFの該当頁を確認する。既知の限定的な環境警告を区別しても、ログ全体を無視しない。VS Codeの設定検査、レシピ相当コマンド、UIの実操作も別の確認である。
+
+checkerは**PASS=0、FAIL=1、SKIP=2**。引数誤りも2なので出力を読む。依存不足により未実行ならD5を満たしたとしない。コード0は記載した機械検査だけの合格であり、D1–D6、新規性、全H2分類、形式証明の認証ではない。PDF・組版中間物・cache・`.venv`はGitに追跡しない。
+
+## 研究と編集の反復
+
+1. 工程表から未達条件に直結する一単位を選び、入口の定理・証明・文献を読む。課題の肯定・否定・既知性・本質的障害のどれが成果になるかを明確にする。
+2. 証明・反例・比較・編集を実行する。独立な部分は担当ファイルを分けて委任できる。同じ原稿を複数担当が同時に書き換えない。
+3. 新しい主張の仮定・依存・証明と反例を点検し、必要計算・ソース確認・組版を実行する。以前の点検結果を今回の再実行と呼ばない。
+4. 原稿の適切な節と研究/文献ノートへ統合し、方針・工程表・READMEの必要箇所だけ更新する。別の作業ログ・旧版コピー・重複todoを増やさない。
+5. 通常保存し、残るD条件と実行可能な課題を再評価して続ける。一つの補題の完成、予定の試行回数、工程表の更新だけで全体を完了扱いしない。
+
+詰まった場合は、使えない仮定・最小反例・具体的な未解決写像を記し、入力を変える必要のある課題と独立課題を分ける。必要な一次資料や権限がないときも同じ扱いにする。R3/R4の未解決はそれだけで公表の阻害条件ではないが、主定理の未証明入力は阻害条件である。
 
 ## 保存と再開
 
-1. 作業開始時にcheckout、未commit変更、`origin/main`との差を確認する。別担当の変更を上書きしない。更新を取得できなければその制約を明記し、利用できる現行資料で独立な課題を進める。
-2. **切りのよいところで随時、前回の成功したmainへのpushから長くても約15分以内に**、意味のある一区切りを現在の原稿・ノート・方針・READMEへ統合してpushする。これは保存間隔であり、研究の停止時刻ではない。15分以内に証明が閉じない場合も、証明済みの部分と未完成の部分を区別して中間保存する。長い計算・組版・文献調査を始める前にも保存し、それらの終了を待って保存を先延ばしにしない。次に着手する未解決命題と最初の式・入力を研究方針へ残す。
-3. 変更に必要な確認を実行し、自分が扱ったファイルを選んで通常commitする。最新remoteを読み、並行変更を保って必要な統合をしてから`git push origin HEAD:main`する。拒否された場合にforce pushで解決しない。利用可能なGitHub connectorで通常commitを作る方法も使える。
-4. remoteのmainに保存commitが含まれることを確認する。公開repoのgit読取成功は書込認証の成功ではない。認証情報をrepoへ記載しない。Cloud上の書込権限が前のtaskから引き継がれるとも仮定しない。
-5. 本repoの保存後、research-hubの最新READMEと適用指示を読み、該当項目の到達点・確実性・核心・次の一手・正本を更新する。hubへの権限は別に確認し、Gitの通常統合または最新SHAを条件とした更新で他研究の変更を保持する。
-6. 本repoとhubの保存を別々に確認する。hubが未反映でも利用可能な研究は続け、未反映内容と理由を報告する。本repoへの保存自体ができない場合の緊急保存はAGENTS.mdの規則に従う。
+- **前回の成功したpushから約15分以内を原則**に、意味のある単位を通常コミットで保存する。これは停止時刻ではない。長い計算・組版の前にも保存し、証明途中なら成立部分と未完成部分を明示する。
+- 自分が扱ったファイルを選んでcommitする。保存直前に最新remoteを読み、通常の統合で並行変更を保持する。mainへの書込権限がある場合は`git push origin HEAD:main`し、拒否をforceで回避しない。利用可能なGitHub connectorによる通常コミットもよい。大規模再編や競合はbranch/PRで調整する。
+- 保存後はremote mainに保存commitが含まれることを確認する。branchやPRのみへ保存した場合は「main未反映」と記し、変更と検証結果をレビュー可能な形で残す。読取成功から書込権限を推定しない。認証不足を繰り返し試さず、利用可能な正規の経路を確認する。
+- 対象repoを保存した後、**research-hub-okawa**の最新READMEとAGENTSを読み、対応項目の概要・確実性・核心・次の一手・正本・資料確認日を更新する。詳細なtodo・証明は複製しない。個人hubの管理や私的情報を共同作業の前提にしない。
+- 対象repoと共有hubの保存を別々に確認する。hub未反映でも研究成果は保存し、未反映内容と理由を残す。個人Libraryへの定常的二重保存・ZIP・GitHub Actionsは行わない。保存不能時はAGENTSの共同研究の緊急保存規則に従う。
+- 中断時は工程表の該当課題を現在の状態へ書き換える。未達D条件、次に読むファイル/定理、次の命題・最初の式/コマンド、未実行検証、未保存/未反映範囲が分かればよい。履歴を追記する引継ぎログは作らない。
 
+最終報告は「数学・編集で得た成果」「実行した検証と限界」「保存commitとhub反映」「残るD条件または外部手続」を分ける。D1–D6を満たせば内部候補版完成を報告し、必要な共同研究判断を具体的に提示する。人間の確認、外部査読、著者合意、公表・投稿をAIが代わりに済ませたとしない。
 
-## 実行環境について参照した公式資料
+## 参照した公式資料
 
-2026-11-21に公式ガイドを確認した。UIの名称や利用可能な機能は実際の環境を優先する。
+2026-11-29に公式本文を確認。UIの名称・利用可能な機能は実際の環境に従う。本書はrepo側の準備であり、Cloudのアカウント設定を変更した記録ではない。
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)：再利用環境、Install script、Publishとtaskの関係。
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)：環境の準備・Install script・Publish、新規taskと既存taskの状態。
 - [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)：repoに置く継続指示。
-- [Long-running work](https://learn.chatgpt.com/docs/long-running-work)：達成条件・制約・途中保存を伴う長時間の研究作業。
+- [Long-running work](https://learn.chatgpt.com/docs/long-running-work)：目標・完成条件・制約を与えた継続作業。
