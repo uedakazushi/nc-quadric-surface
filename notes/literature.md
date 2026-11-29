@@ -1,22 +1,24 @@
 # 非可換 quadric 分類：現行文献比較
 
+五稿の分担：Aは体上pointed分類、Bは相対族と有限recognition、CはAS/avatar/QP再構成、Dは良モジュライとruling、Eはspectral/Frickeと境界。以下の一次本文の確認日は実際の照合日であり、再編に伴って全資料を再読したとはしない。包括的新規性の確定と指定した既知結果との差の照合を区別する。
+
 ## 慣性から三次表示への開埋込み
 
 - 張の次数付き加群圏の同値は一つの代数とその twist を比較する。Bでは右規約の明示作用と、次数スカラーを除いた射影枠を用いる。Artin 変形から元の canonical 族と自己同値までを回収する部分には B の cubic/noncubic 両方の Abel 変形比較を使う。[Zhang, Theorem 3.1](https://doi.org/10.1112/plms/s3-72.2.281)・[右規約](../papers/moduli/antiserre_polarization.tex)
 - Stacks の小拡大による smoothness 試験では、基底が局所 Noetherian、射が局所有限型で、Artin 環から基底への射には有限型性を課す。ここでは両スキームが代数閉体上有限型なので閉点の剰余体での試験が使える。エタールかつ普遍単射な射が開埋込みとなる定理を、任意の代数閉拡大体上で射影枠を回収した後に適用する。いずれも2026-11-25に一次本文を照合した。[Tag 02HY](https://stacks.math.columbia.edu/tag/02HY)・[Tag 025G](https://stacks.math.columbia.edu/tag/025G)
 
-## 三稿の序論で比較する分類問題
+## 五稿の序論で比較する分類問題
 
 下表は2026-11-25の照合に基づく。2026-11-29には Van den Bergh の偶数部分の関係式、De Deken–Lowen の変形関手、OU の比較射、Alper の商の適用条件、BGW の不変式環を再読し、以下の対応を確認した。
 
-| 原典と確認箇所 | 固定するデータ・許す同値 | 三稿の対応箇所 |
+| 原典と確認箇所 | 固定するデータ・許す同値 | 五稿の対応箇所 |
 |---|---|---|
 | [Van den Bergh, Thms. 5.5.10, 6.1](https://arxiv.org/pdf/0807.3753v3) | 添字付き cubic 代数と許容・linear 四つ組の同型。偶数環の hull の一意性では次数 −4 の自己同型の類を指定する。 | [Aの体上分類](../papers/sections/classification.tex)では平方根と ambient を忘れ、構造対象を保つ。 |
 | [Mori–Ueyama, Thm. 2.6(2)](https://arxiv.org/pdf/1708.00167)・[Mori–Nyman, Thm. 6.13](https://arxiv.org/pdf/2307.15253v1) | 前者は Hom 有限な Abel 圏と指定 ample pair から triple を回復する。後者は正則中心二次商が domain かつ standard で tails が滑らかな場合に、三次元・Gorenstein parameter 四の AS 正則整数添字代数で tails を実現する。 | [Aの normal helix](../papers/sections/normal_comparison.tex)は正則正規切断を対象とする。二つの初期 MCM 型の乗法が cubic 表示の存在を検出する。 |
 | [Itaba–Matsuno–Saito, Thms. 3.3, 4.2, 4.3](https://arxiv.org/pdf/2511.02361v1) | 標数零の代数閉体。通常の二生成 cubic AS 正則環で、点スキームが三角形をなす二直線と conic、一点で会う二直線と conic、四辺形の場合について関係式、次数付き環同型、graded Morita 同値を決定する。 | [Aの二行列判定](../papers/sections/first_orbit_object.tex)の入力は四生成の適合切断環の二次関係である。比較するのは指定対象付き tails の exact 同値。 |
 | [Okawa による Kitamura との共同研究報告、Def. 2, Thms. 1, 3](https://doi.org/10.4171/OWR/2022/23) | 無標識 cubic qgr の二面体軌道と、固定した qgr 内の line bundle の整数格子を記述する。照合できた本文はこの報告であり、そこで準備中とされた詳細稿の刊行は確認できていない。 | [Bの忘却定理](../papers/moduli/marking_forgetting.tex)は許容構造対象を圏の自己同値で割った後の濃度を、滑らかな非共鳴楕円型で決定する。 |
 | [Belmans, Prop. 31, Cor. 32, Table 2](https://arxiv.org/pdf/1705.06098) | cubic qgr の四頂点から高次 Hochschild 消滅と二次・一次の次元差三を得る。 | [Bの有限型 atlas](../papers/moduli/h2_smooth_atlas.tex)には指定同型の相対持上げと有限型効果性を要する。noncubic 境界の形式対は B の別の計算による。 |
-| [Okawa–Ueda, (1.2), Thm. 1.1(4), §§3, 5](https://arxiv.org/pdf/1403.0713) | 複素数体上のコンパクト GIT 商の四重射と古典 conifold の potential。 | [Cの比較と古典ファイバー](../papers/quiver-avatar/git_comparison.tex)は稠密開のスタック射の次数四・二と、古典点での GIT ファイバーの局所長一・三を区別する。[Aの可換点](../papers/sections/commutative_roots.tex)における四種類の根は pointed 共役類である。 |
+| [Okawa–Ueda, (1.2), Thm. 1.1(4), §§3, 5](https://arxiv.org/pdf/1403.0713) | 複素数体上のコンパクト GIT 商の四重射と古典 conifold の potential。 | [Dの比較と古典ファイバー](../papers/good-moduli/cubic_stack_comparison.tex)は稠密開のスタック射の次数四・二と、古典点での GIT ファイバーの局所長一・三を区別する。[Aの可換点](../papers/sections/commutative_roots.tex)における四種類の根は pointed 共役類である。 |
 
 ## Cの周期標識、幾何復元、負巡回枠（2026-11-25確認）
 
@@ -54,15 +56,15 @@ Van den Bergh の楕円型での Lemma 7.3 の証明冒頭（arXiv v3 印字 p.2
 
 Van den Bergh [arXiv v3](https://arxiv.org/pdf/0807.3753v3) Theorem 5.5.10 は添字を保持する cubic 代数と許容・linear四つ組等の同型による分類。Okawa（Kitamuraとの共同研究）[Oberwolfach Report 23/2022](https://doi.org/10.4171/OWR/2022/23), pp. 1271–1273 の Theorems 1, 3 は無標識 qgr 同値の二面体群軌道と、rank one torsion-free かつ自己Euler数1のline bundleを扱う。同報告では詳細稿は当時準備中。Bでは内在的な二つのfoundationから非共鳴楕円型の計数を証明し、幾何点でその同値を検出する任意の分類射に対角の障害を導いた。これらの照合は網羅的な新規性調査ではない。
 
-## 二対称形式pencilの不変式定理（Cの明示good moduliの入力）
+## 二対称形式pencilの不変式定理（Dの明示good moduliの入力）
 
 Bhargava–Gross–Wang, *Arithmetic invariant theory II: Pure inner forms and obstructions to the existence of orbits*, in *Representations of Reductive Groups*, Progress in Mathematics **312** (2015), pp. 139–171, §4.2, DOI [10.1007/978-3-319-23443-4_5](https://doi.org/10.1007/978-3-319-23443-4_5), [著者版PDF](https://www.math.uwaterloo.ca/~x46wang/Papers/AIT2.pdf), arXiv:1310.7689。2026-11-29に一次著者版の印字pp.13–14、§4.2の冒頭を再照合した。標数は2でなく、SL_nによる二つの対称形式の全不変式環が、determinant pencilのn+1係数で自由生成される。この環の主張と、同節Theorem 6の正則半単純fiberの単一軌道性を区別する。Cは標数零・n=4を使い、双対表現との差を逆転置で吸収する。
 
-SO4の第一基本定理から二つの行列をGram二形式へ移し、共通指標χ0の釣合い条件を抽出してordered五生成一関係とunordered四生成を得る部分は [CのGram pencil節](../papers/quiver-avatar/global_h2_invariant_hull.tex) に証明がある。2026-11-29の指定範囲の点検では、この半群表示・交換作用・同一指標による飽和と一次入力の適用を確認した。全相対heart認識の再監査は含めない。
+SO4の第一基本定理から二つの行列をGram二形式へ移し、共通指標χ0の釣合い条件を抽出してordered五生成一関係とunordered四生成を得る部分は [DのGram pencil節](../papers/good-moduli/global_h2_invariant_hull.tex) に証明がある。2026-11-29の指定範囲の点検では、この半群表示・交換作用・同一指標による飽和と一次入力の適用を確認した。全相対heart認識の再監査は含めない。
 
-[Ruling射の節](../papers/quiver-avatar/global_h2_ruling_discriminant.tex) の二次Veronese、分岐二成分、唯一の非平坦点の長さ4のfiber、中央開の横断A1型は、この環から本稿内で直接導く幾何的帰結である。古典的不変式定理の新発見とも、これらの帰結について網羅的な新規性確認が済んだとも主張しない。
+[Ruling射の節](../papers/good-moduli/global_h2_ruling_discriminant.tex) の二次Veronese、分岐二成分、唯一の非平坦点の長さ4のfiber、中央開の横断A1型は、この環から本稿内で直接導く幾何的帰結である。古典的不変式定理の新発見とも、これらの帰結について網羅的な新規性確認が済んだとも主張しない。
 
-各項目に資料確認日を記す。2026-11-29（日本時間）、v2.18。現行三論文A/B/Cに対応する一次資料比較。
+各項目に資料確認日を記す。2026-11-29（日本時間）、v2.19。現行五論文A–Eに対応する一次資料比較。
 以下で「確認」は記載箇所の本文・仮定の照合を意味し、外部論文の全証明を独立に再検証したという意味ではない。
 
 ## C v4.68の全相対比較で使う一次文献
@@ -164,7 +166,7 @@ Noncubic spinor pointingの排除は、二周期point moduleとh局所化の直�
 
 [同Lemma 66.14.2, Tag 07S7](https://stacks.math.columbia.edu/tag/07S7) は射影的scheme上の有限局所自由群の自由作用についてscheme商とtorsorを与える。本稿では群C2がétaleなので被覆もétale。引用キー `StacksFreeQuotients`。[Theorem 30.20.5, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC) はNoetherian基底・proper射・coherent層に対する形式関数定理であり、A1解消の無限小近傍の $\OO_{\PP^1}(2j)$ のcohomology消滅から $Rf_*\OO=\OO$ を導く。引用キー `StacksFormalFunctions`。
 
-古典的なblowup・有理二重点・楕円曲線の加法公式を新結果とはしない。Cの具体的な結論は二traitの指定同型のgraph、二組の交互収縮、自然Fricke像のbalanced TF延長と被約線束境界、一致型の模型同型と四捩れtranslation・conic順序交換の組合せである。証明は [境界模型](../papers/quiver-avatar/spectral_boundary_models.tex)。全G同変な自然Fricke射のbalanced標的への境界降下と全fiberは [大域降下](../papers/quiver-avatar/fricke_boundary_descent.tex) に直接証明した。任意非平坦底でのgraph形成、H2 heartの延長、包括的新規性確認は主張しない。
+古典的なblowup・有理二重点・楕円曲線の加法公式を新結果とはしない。Cの具体的な結論は二traitの指定同型のgraph、二組の交互収縮、自然Fricke像のbalanced TF延長と被約線束境界、一致型の模型同型と四捩れtranslation・conic順序交換の組合せである。証明は [境界模型](../papers/spectral/spectral_boundary_models.tex)。全G同変な自然Fricke射のbalanced標的への境界降下と全fiberは [大域降下](../papers/spectral/fricke_boundary_descent.tex) に直接証明した。任意非平坦底でのgraph形成、H2 heartの延長、包括的新規性確認は主張しない。
 
 [Stacks Lemma 55.10.1, Tag 0C6B](https://stacks.math.columbia.edu/tag/0C6B) の正の種数の滑らかな射影曲線の最小正則模型の一意性を2026-11-23に一次確認した。指定generic同型で標識を変えることで全halving補正を最小正則模型へ延長する。原模型の同型やpencilの平方根延長はこの一般定理から従わない。引用キー `StacksMinimalModels`。同日のSilverman第2版III Theorem 10.1（printed p.103）の一次確認により、$j\ne0,1728$ の原点固定自己同型は $\{\pm1\}$ とした。halving四点の具体式・最小分岐・Kummer class・成分回転は原稿の直接計算である。
 
@@ -174,27 +176,27 @@ Noncubic spinor pointingの排除は、二周期point moduleとh局所化の直�
 
 Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009, DOI [10.1007/978-0-387-09494-6](https://doi.org/10.1007/978-0-387-09494-6), Chapter III, Example 4.5, printed p.70 を[第2版の一次本文](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf)（PDF 88頁目）で照合した。$y^2=x(x^2+ax+b)$ と $Y^2=X(X^2-2aX+a^2-4b)$ の双対二同種が明示される。Cで採用したYの符号は同書と逆だが、核と標識付き商は同じである。今回の引用キーは `SilvermanAEC2009`。別版の `SilvermanAEC1986` の当該箇所を再確認したと読み替えない。
 
-二同種の双対化・Atkin–Lehner対合・商の公式は既知結果である。本稿の具体的な追加は、逆pencil構成とAS10の指定一番頂点を介してspectral avatarのpointed H2像を同定し、noncubic不変量で $\chi\mapsto\chi/(\chi-1)$ と書くこと、自己双対二点と二捩れ標識を失う等j反例を示すこと、およびBの閉境界を入力に二退化型でH2族への延長を排除することである。証明正本は [spectral対合と境界](../papers/quiver-avatar/spectral_atkin_lehner.tex)。このpointed適用・延長不能の新規性を網羅的に確定したとは主張しない。
+二同種の双対化・Atkin–Lehner対合・商の公式は既知結果である。本稿の具体的な追加は、逆pencil構成とAS10の指定一番頂点を介してspectral avatarのpointed H2像を同定し、noncubic不変量で $\chi\mapsto\chi/(\chi-1)$ と書くこと、自己双対二点と二捩れ標識を失う等j反例を示すこと、およびBの閉境界を入力に二退化型でH2族への延長を排除することである。証明正本は [spectral対合と境界](../papers/spectral/spectral_atkin_lehner.tex)。このpointed適用・延長不能の新規性を網羅的に確定したとは主張しない。
 
 ## 節点二次自己双対TF標的の代数性
 
 2026-11-29に以下の原典を照合した。Arsie–Vistoli, Theorem 4.1（著者版 p.7）は Brauer–Severi 束上の uniform cyclic cover を形式の商スタックとして記述する。$(n,r,d)=(1,2,2)$ とし、二元四次形式の根の重複度を二以下に制限すると、C の二重被覆の基底が得られる。標的曲線、被覆、被覆の同型すべてを含む既知の表示であり、判別式の非消滅に制限した Corollary 4.2 だけを使うと節点を失う。[Arsie–Vistoli](https://arxiv.org/pdf/math/0301008)
 
-Erman–Wood, §2.2, Theorem 6.1(1)–(3)（著者版 pp.5–6, 20–21）は、体上の固定した射影直線の二重被覆で、直像が階数二の束となり正則表現と同じ trace を持つ加群を扱う。被覆が滑らかなら線束、被約なら各成分で階数一の torsion-free 層が得られる。C ではこの層に対称積 $M\otimes M\to\mathcal O_C$ を指定し、随伴射が同型となることを課す。同型にも積の保存を課すので、例えば滑らかな連結幾何ファイバーでの層のスカラー慣性はこの標識によって $\mathbb G_m$ から $\mu_2$ になる。C の `lem:qa-tf-trace-zero` は非被約パラメータ上の等式を示し、`lem:qa-tf-uniform-boundedness` は自己双対性から二つの分解型に絞る。これらを用いる `thm:qa-tf-balanced-quotient-recognition` が二形式とその同型を回収する。[Erman–Wood](https://arxiv.org/pdf/1111.0498)・[C の節点標的](../papers/quiver-avatar/torsion_free_spectral_recognition.tex)
+Erman–Wood, §2.2, Theorem 6.1(1)–(3)（著者版 pp.5–6, 20–21）は、体上の固定した射影直線の二重被覆で、直像が階数二の束となり正則表現と同じ trace を持つ加群を扱う。被覆が滑らかなら線束、被約なら各成分で階数一の torsion-free 層が得られる。C ではこの層に対称積 $M\otimes M\to\mathcal O_C$ を指定し、随伴射が同型となることを課す。同型にも積の保存を課すので、例えば滑らかな連結幾何ファイバーでの層のスカラー慣性はこの標識によって $\mathbb G_m$ から $\mu_2$ になる。C の `lem:qa-tf-trace-zero` は非被約パラメータ上の等式を示し、`lem:qa-tf-uniform-boundedness` は自己双対性から二つの分解型に絞る。これらを用いる `thm:qa-tf-balanced-quotient-recognition` が二形式とその同型を回収する。[Erman–Wood](https://arxiv.org/pdf/1111.0498)・[E の節点標的](../papers/spectral/torsion_free_spectral_recognition.tex)
 
 2026-11-22にStacks Projectの一次本文を確認した。Coh stackのArtin性は [Theorem 99.6.1, 09DS](https://stacks.math.columbia.edu/tag/09DS)、affine有限表示対角と局所有限表示は [Lemmas 108.4.1–108.4.2, 0DLX](https://stacks.math.columbia.edu/tag/0DLX)。Homのaffine有限表示は [Proposition 99.3.10, 08K6](https://stacks.math.columbia.edu/tag/08K6) で、標的層のfinite presentation・基底flat・proper supportを確認する。直像ベクトル束へのfiberwise flatnessは [Theorem 76.23.3, 05X0](https://stacks.math.columbia.edu/tag/05X0)、固定多項式Quotの有限型性は [Lemma 108.6.1, 0DP9](https://stacks.math.columbia.edu/tag/0DP9)。引用キーは `StacksCoherentSheaves`。
 
-Cの具体的な追加は、二重代数のFrobenius双対による自己双対性の有限行列表示、非被約底でのtrace零、被約連結rank-one自己双対層の $h^0\le1$ と二分解型による一様有界性、等方線からの全二形式・同型層の回収である。[証明](../papers/quiver-avatar/torsion_free_spectral_recognition.tex) は全節点標的の有限型Artin性と、balanced開 $[\overline P_{\rm nod}/G]$、元のnoncubicのsquarefree開を与える。既知のCoh/Quot代数性を新成果とはしない。固定被覆のfiberは二次因子分解schemeと交換作用で計算し、境界の非被約構造まで保持する。これは二捩れ・四分岐点の二対分割の古典的関係を具体的なTF標的へ適用するもので、包括的新規性は未確定。非被約spectral曲線全体の有限型性、任意AS heartとの比較、包括的な新規性の確定は未実施。
+Cの具体的な追加は、二重代数のFrobenius双対による自己双対性の有限行列表示、非被約底でのtrace零、被約連結rank-one自己双対層の $h^0\le1$ と二分解型による一様有界性、等方線からの全二形式・同型層の回収である。[証明](../papers/spectral/torsion_free_spectral_recognition.tex) は全節点標的の有限型Artin性と、balanced開 $[\overline P_{\rm nod}/G]$、元のnoncubicのsquarefree開を与える。既知のCoh/Quot代数性を新成果とはしない。固定被覆のfiberは二次因子分解schemeと交換作用で計算し、境界の非被約構造まで保持する。これは二捩れ・四分岐点の二対分割の古典的関係を具体的なTF標的へ適用するもので、包括的新規性は未確定。非被約spectral曲線全体の有限型性、任意AS heartとの比較、包括的な新規性の確定は未実施。
 
 ## 相対spectral gerbe・慣性・特異境界の入力
 
 Stacks Projectの [Lemma 108.9.1, Tag 0DME](https://stacks.math.columbia.edu/tag/0DME) は、相対Picard stackからPicard functorへの射がgerbeとなることを与える。[Section 59.28, Tag 03PK](https://stacks.math.columbia.edu/tag/03PK) のKummer列と [Lemma 59.28.5, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q) は、線束と二乗自明化の組と $\mu_2$-torsorとの対応を与える。これらを2026-11-22に一次本文で確認した。一般基底で $\operatorname{Pic}(S)/2$ を捨てて $H^2(S,\mu_2)$ をBrauer 2-torsionと同一視してはならない。引用キーは `StacksRelativePicard`、`StacksKummer`。
 
-[原稿Cの相対対応](../papers/quiver-avatar/spectral_relative_correspondence.tex) は、この既知一般論を使って順序付き二conic標的上の二次線束gerbeを記述し、入力二被覆との局所逆・射・降下を直接証明する。任意基底変更と両立する射、その $\mu_2$ 核、幾何fiber $2B\mu_2$、一般逆gerbeのindex 4が具体的な結論である。古典的二同種の新発見としない。
+[原稿Eの相対対応](../papers/spectral/spectral_relative_correspondence.tex) は、この既知一般論を使って順序付き二conic標的上の二次線束gerbeを記述し、入力二被覆との局所逆・射・降下を直接証明する。任意基底変更と両立する射、その $\mu_2$ 核、幾何fiber $2B\mu_2$、一般逆gerbeのindex 4が具体的な結論である。古典的二同種の新発見としない。
 
 [Stacks Lemma 101.6.2, Tag 04YY](https://stacks.math.columbia.edu/tag/04YY) は相対慣性核の自明性によるrepresentability判定を与え、同日に本文を照合した。Cでは一般慣性の中心を具体的に計算し、双対化前後の非同型な二次分裂体がinner formでも残ることから、粗対合を覆う自己同値と一般representable liftを排除する。幾何点の抽象群の同型だけを比較した結果ではない。
 
-境界の無限Extは、Bの任意二形式に対するClifford標準形とweighted projective stackへのsheafificationを入力に、Cで周期解消から証明する。通常のmatrix factorization・dimension shifting・Serre双対性の一般手法と、具体的な退化代数における $\operatorname{Ext}^n=k$ およびH2判別式条件を区別する。Kuznetsov の §3.5, Proposition 3.13、Corollary 3.14（arXiv 版 p.12）は偶数階数の二次束から作る偶 Clifford 代数を判別二重被覆上で扱い、corank 二以上を除いて Azumaya 性を得る。滑らかな曲線上で同系が層圏を同定する仮定は、全 fiber の corank が一以下で判別因子が滑らかなことである。C の重根を持つ特殊 fiber における点対象の無限自己 Ext はこの系の適用外であり、C の二周期解消が証明を担う。[Kuznetsov](https://arxiv.org/pdf/math/0510670)・[C の境界での解消](../papers/quiver-avatar/spectral_relative_correspondence.tex)
+境界の無限Extは、Bの任意二形式に対するClifford標準形とweighted projective stackへのsheafificationを入力に、Cで周期解消から証明する。通常のmatrix factorization・dimension shifting・Serre双対性の一般手法と、具体的な退化代数における $\operatorname{Ext}^n=k$ およびH2判別式条件を区別する。Kuznetsov の §3.5, Proposition 3.13、Corollary 3.14（arXiv 版 p.12）は偶数階数の二次束から作る偶 Clifford 代数を判別二重被覆上で扱い、corank 二以上を除いて Azumaya 性を得る。滑らかな曲線上で同系が層圏を同定する仮定は、全 fiber の corank が一以下で判別因子が滑らかなことである。C の重根を持つ特殊 fiber における点対象の無限自己 Ext はこの系の適用外であり、C の二周期解消が証明を担う。[Kuznetsov](https://arxiv.org/pdf/math/0510670)・[E の境界での解消](../papers/spectral/spectral_relative_correspondence.tex)
 
 ## 対称Morita降下と相対Serre完成
 
@@ -695,7 +697,7 @@ k[[a,u,v]]^{C3}。これは全noncubic境界の定理ではない。
 
 **Artin変形と相対rulingの内部入力。** Cのprop:qa-ou-formal-two-ruling-liftsは、論文Bのthm:artin-foundation-lift（De Deken--Lowen 2011 Theorem 5.13の適用、flat geometric helixの同型類一意持上げ）と、prop:relative-ruling-involution/prop:ruling-involution-mutation（base change自然なkernel/cokernel mutation）から、全H2点の二normal foundationがArtin形式近傍で互いに非同型に持ち上がることを導く。これは文献の一般的なhelix変形定理の新規主張とは区別する。選択スタックの有限型基底上の代数化と noncubic を含む商の相対同値は、同じ節の `thm:qa-global-two-ruling-etale-cover` が有限型 atlas での有効降下から導く。
 
-**有限étale二択の降下と開埋込：一般理論の一次入力。** Stacks Project [Tag 0BLY, Lemma95.6.1](https://stacks.math.columbia.edu/tag/0BLY) は有限étale morphismのfppf効果的降下を与える。[Tag 0616, Lemma76.16.8](https://stacks.math.columbia.edu/tag/0616) は代数空間の局所有限表示・形式的étaleとétaleの同値、[Tag 05W4, Lemma67.51.2](https://stacks.math.columbia.edu/tag/05W4) はétale universally injective morphismの開埋込性を示す。今回これらの本文を一次web版で確認した。数学的固有入力はBの全H2 smooth atlas・relative perfect Morita/反Serre・Artin foundation deformation/効果的étale chart、およびCで構成した相対Homの二選択の開閉cocycleである。Cに全H2のfinite étale ruling coverと、選択付きH2から有限foundationスタックの実現可能開への開埋込・S2商同型を証明として統合した。**未確認点**：Bの全原稿にわたる相対perfectness/Artin効果性の全面独立監査、非被約基底のKスカラー比較の独立形式検証。有限方程式による実現可能開の認識は [四交差条件](../papers/quiver-avatar/square_explicit_h2_open.tex) の `thm:qa-square-explicit-h2-open` にある。既存の一般定理と本研究固有のH2群oid比較を区別し、結果の新規性は未確認。
+**有限étale二択の降下と開埋込：一般理論の一次入力。** Stacks Project [Tag 0BLY, Lemma95.6.1](https://stacks.math.columbia.edu/tag/0BLY) は有限étale morphismのfppf効果的降下を与える。[Tag 0616, Lemma76.16.8](https://stacks.math.columbia.edu/tag/0616) は代数空間の局所有限表示・形式的étaleとétaleの同値、[Tag 05W4, Lemma67.51.2](https://stacks.math.columbia.edu/tag/05W4) はétale universally injective morphismの開埋込性を示す。今回これらの本文を一次web版で確認した。数学的固有入力はBの全H2 smooth atlas・relative perfect Morita/反Serre・Artin foundation deformation/効果的étale chart、およびCで構成した相対Homの二選択の開閉cocycleである。Cに全H2のfinite étale ruling coverと、選択付きH2から有限foundationスタックの実現可能開への開埋込・S2商同型を証明として統合した。**未確認点**：Bの全原稿にわたる相対perfectness/Artin効果性の全面独立監査、非被約基底のKスカラー比較の独立形式検証。有限方程式による実現可能開の認識は [四交差条件](../papers/good-moduli/square_explicit_h2_open.tex) の `thm:qa-square-explicit-h2-open` にある。既存の一般定理と本研究固有のH2群oid比較を区別し、結果の新規性は未確認。
 
 **非構成的有限多項式判定と可換gerbeの証明範囲。** U0⊂A64は有限型開、realizable W_Hは開なので、その閉補集合のイデアルがNoether性で有限生成となる。G/Kのrational作用で有限次元安定部分表現を選べる。これはStacksの一般原理と本研究の新しい相対開埋込の形式的帰結で、explicitな演算アルゴリズムではない。可換QのAut=(PGL2×PGL2)⋊C2の因子交換からruling coverの非自明性が従う。C cor:qa-realizable-foundation-finite-open-criterion、cor:qa-ruling-cover-nontrivial-commutative-gerbeに証明。文献の包括的新規性は未確認。
 
@@ -990,7 +992,7 @@ cubicから全H2への比較、最初の軌道対象の認識、階数三支持�
 | `Alper2009` | [arXiv:0804.2242v3](https://arxiv.org/abs/0804.2242v3), Example 8.3、Theorems 13.2, 6.6 | affine/linearly reductive商のgood moduli spaceと、locally noetherianの場合の代数空間への普遍性。noncubic表示のχ商に適用。§2のquasi-separated規約を超える任意の代数空間へのcoarse space不存在は本文の直接証明による。 |
 | `StacksModuli` | [0DLS](https://stacks.math.columbia.edu/tag/0DLS)、[06PD](https://stacks.math.columbia.edu/tag/06PD)、[04V2](https://stacks.math.columbia.edu/tag/04V2)、[04XL](https://stacks.math.columbia.edu/tag/04XL)、[0DR5](https://stacks.math.columbia.edu/tag/0DR5) | 商の代数性・滑らかさ、商stack間のgerbe判定、慣性のrigidification、stackの位相とsmooth表示からの成分認識。平方根やambientという対象の選択を忘れる操作は、単に慣性の部分群を除く操作とは限らない。 |
 
-本文のA64 foundation chart、全Artin局所変形の表示、HH消滅、geometric cubic開部分、ruling二択と二短完全列による相対S2交換、全H2の幾何点群oidの全充満な実現、noncubic慣性とχ商、九生成のdegree gerbeの中立化は、これらを踏まえた明示構成である。cubic非空開の稠密性から実現点集合の誘導位相での既約性が従い、任意noncubic点への一次元特殊化は二写像の線形補間で構成する。相対smoothproper性は有向代数の有限長相対bar分解で直接示す。内在的相対fppf stackの再構成・全忠実性・対角の有限表示性はrelative_moduli節で証明した。実現部分層の有限型代数性と内在的位相は `h2_smooth_atlas.tex` で証明した。任意の foundation の実現可能性は別問題であり、[C の相対比較](../papers/quiver-avatar/git_comparison.tex) が特定するのは有限 foundation 商のうち実現可能な開部分である。既知文献との包括的な新規性比較は未完了。
+本文のA64 foundation chart、全Artin局所変形の表示、HH消滅、geometric cubic開部分、ruling二択と二短完全列による相対S2交換、全H2の幾何点群oidの全充満な実現、noncubic慣性とχ商、九生成のdegree gerbeの中立化は、これらを踏まえた明示構成である。cubic非空開の稠密性から実現点集合の誘導位相での既約性が従い、任意noncubic点への一次元特殊化は二写像の線形補間で構成する。相対smoothproper性は有向代数の有限長相対bar分解で直接示す。内在的相対fppf stackの再構成・全忠実性・対角の有限表示性はrelative_moduli節で証明した。実現部分層の有限型代数性と内在的位相は `h2_smooth_atlas.tex` で証明した。任意の foundation の実現可能性は別問題であり、[D の相対比較](../papers/good-moduli/cubic_stack_comparison.tex) が特定するのは有限 foundation 商のうち実現可能な開部分である。既知文献との包括的な新規性比較は未完了。
 
 ## 八・十・十二本矢と avatar の資料
 
@@ -1009,7 +1011,7 @@ square辞書 $H=F_sG_sP^{-1}$ とrotated square $H_r=F_sG_sP$ を区別する。
 
 ## 中心結果に含まれない比較問題
 
-A の有限判定をさらに少数の曲線・線束変換へ簡約する問題と、全根・全 ambient を含む忘却の 2-fiber の計算は残る。OU の四重射の定義域は potential の商であり、可換点における四つの根の共役類から一般の root 忘却射の次数は決まらない。これらの問いを扱う際には射と慣性を含めて標的を指定する。[A の二行列判定](../papers/sections/first_orbit_object.tex)・[C の GIT 比較](../papers/quiver-avatar/git_comparison.tex)
+A の有限判定をさらに少数の曲線・線束変換へ簡約する問題と、全根・全 ambient を含む忘却の 2-fiber の計算は残る。OU の四重射の定義域は potential の商であり、可換点における四つの根の共役類から一般の root 忘却射の次数は決まらない。これらの問いを扱う際には射と慣性を含めて標的を指定する。[A の二行列判定](../papers/sections/first_orbit_object.tex)・[D の GIT 比較](../papers/good-moduli/cubic_stack_comparison.tex)
 
 ## Kitamura–Okawa の cubic Z-algebra 復元報告と忘却
 
@@ -1063,7 +1065,7 @@ Alper [arXiv:0804.2242v3](https://arxiv.org/pdf/0804.2242v3) のTheorem13.2（af
 
 Stacks [Tag 0DUP](https://stacks.math.columbia.edu/tag/0DUP), Lemma 106.13.4 と [Tag 0DUR](https://stacks.math.columbia.edu/tag/0DUR), Lemma 106.13.6 の本文・証明を2026-11-22に確認した。有限 affine atlas を持つ商の不変式環が、任意の代数空間に対して categorical となることを使う。DM開の証明では [A¹/μ2] のchartを反射とgerbeに沿って貼り合わせ、任意の基底変更後も A[x]/(x²-s) の不変式環がAとなることを確認する。各点の有限慣性だけからKeel–Moriの仮定を結論せず、実際の慣性射がproperでないことを別に証明した。非affine開P°のHartogsによる判定と、Alper `Alper2009` Propositions 3.3, 3.9のcohomological affinenessの合成・Serre判定を用い、χ_DMがgood moduliでないことを示す。
 
-Jarod Alper–Jack Hall–David Rydh, *A Luna étale slice theorem for algebraic stacks*, *Annals of Mathematics* **191** (2020), 675–738, [DOI](https://doi.org/10.4007/annals.2020.191.3.1), [出版社PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf), Theorems 1.1, 1.2（特にp.676）を2026-11-22に一次確認した。有限型smoothスタックの閉点、affine対角、線型簡約な安定化群という仮定を本稿の一致点で確認する。Theorem 1.2は接表現商との共通étale近傍を与え、affine対角の下で元のスタックへの射をaffineに取れる。原稿では全HH作用を実際のruling mutationと全Grassmann接空間から計算し、smooth境界のイデアルから同変正則パラメータを選んで対の形式線型化を得る。不変式環k[ac,(x+y)²,(x-y)²]は直接計算する。共通étale近傍で得るsmooth三次元のgood moduli spaceと、全H2の大域good moduli spaceの構成を区別する。全体については[Cの大域good moduli節](../papers/quiver-avatar/global_h2_good_moduli.tex)の `thm:qa-global-h2-quasiprojective-good-moduli` が、共通指標を持つ半不変式による飽和開の貼合せから準射影的good moduliを与える。局所slice定理だけを大域存在の根拠にはしない。これらの具体的な表現・境界への適用について包括的新規性は未確認である。
+Jarod Alper–Jack Hall–David Rydh, *A Luna étale slice theorem for algebraic stacks*, *Annals of Mathematics* **191** (2020), 675–738, [DOI](https://doi.org/10.4007/annals.2020.191.3.1), [出版社PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf), Theorems 1.1, 1.2（特にp.676）を2026-11-22に一次確認した。有限型smoothスタックの閉点、affine対角、線型簡約な安定化群という仮定を本稿の一致点で確認する。Theorem 1.2は接表現商との共通étale近傍を与え、affine対角の下で元のスタックへの射をaffineに取れる。原稿では全HH作用を実際のruling mutationと全Grassmann接空間から計算し、smooth境界のイデアルから同変正則パラメータを選んで対の形式線型化を得る。不変式環k[ac,(x+y)²,(x-y)²]は直接計算する。共通étale近傍で得るsmooth三次元のgood moduli spaceと、全H2の大域good moduli spaceの構成を区別する。全体については[Dの大域good moduli節](../papers/good-moduli/global_h2_good_moduli.tex)の `thm:qa-global-h2-quasiprojective-good-moduli` が、共通指標を持つ半不変式による飽和開の貼合せから準射影的good moduliを与える。局所slice定理だけを大域存在の根拠にはしない。これらの具体的な表現・境界への適用について包括的新規性は未確認である。
 
 ### 非被約曲線の切断と cluster の制限
 Catanese–Franciosi–Hulek–Reid, *Embeddings of Curves and Surfaces*, 刊行版 (Nagoya Math. J. 154 (1999), 185–220, DOI 10.1017/S0027763000025381) および arXiv:alg-geom/9607021v1 の補題2.3–2.4と定理1.1の証明を一次本文で照合した。論文Cの有限窓に用いる不等式は、双対化層への射の annihilator が定める部分曲線への因数分解と、交わりの長さを含む Euler 特性比較で得る。C では滑らかな曲面上の Cartier 因子に限り、一般点の DVR 商を用いて同じ議論を直接証明した。

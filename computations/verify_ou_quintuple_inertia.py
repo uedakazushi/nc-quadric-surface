@@ -11,7 +11,7 @@ For X=diag(1,2,3,5), check:
 
 Run: python3 computations/verify_ou_quintuple_inertia.py
 No external dependencies. These exact checks support, but do not replace,
-the symbolic proof in papers/quiver-avatar/git_comparison.tex.
+the symbolic proof in papers/good-moduli/cubic_stack_comparison.tex.
 """
 from fractions import Fraction
 from itertools import combinations, product

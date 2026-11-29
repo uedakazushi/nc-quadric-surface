@@ -37,19 +37,20 @@ pointed変形の同型に関する二者の置換と両立する。
 \emph{両方のnormal foundationの選択}は
 Artin形式近傍で消失せず、形式的には二つの
 互いに異なる持上げを持つ。
-ただしこれは同型類の\emph{Artin局所}での
-命題であり、任意の有限型・非被約基底上に
-この二択を有限étale代数空間として代数化したこと、
-また$\mathfrak Q_{\mathrm{fnd}}\simeq\HHstack$という
-全相対群oid同値を証明したことを意味しない。
+本命題は同型類の\emph{Artin局所}での比較である。
+二択の大域的な有限étale被覆は
+定理~\ref{thm:qa-global-two-ruling-etale-cover}、
+有限foundationの実現可能開への同定は
+定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}で証明する。
+後者も$\mathfrak Q_{\mathrm{fnd}}$全体と$\HHstack$との同値を主張するものではない。
 \end{proposition}
 \begin{proof}
 二つのnormal foundationは本稿
-\cite[\PaperRef{B}{cor:two-intrinsic-foundations}]{QuadricModuli2026}
+系~\ref{cor:two-intrinsic-foundations}
 により存在し、その第一項は同じ$\mathcal O$、
 第二項$X,Y$は互いに非同型である。
 本稿
-\cite[\PaperRef{B}{thm:artin-foundation-lift}]{QuadricModuli2026}
+定理~\ref{thm:artin-foundation-lift}
 を各full helixへ独立に適用すると、
 各項のflat noetherian持上げの同型類の一意性、
 四項tilting性、前向きHomの有限自由性と
@@ -60,8 +61,8 @@ Artin形式近傍で消失せず、形式的には二つの
 この一意性と同定されたflat Homから従う。
 
 本稿
-\cite[\PaperRef{B}{prop:ruling-involution-mutation},
-\PaperRef{B}{prop:relative-ruling-involution}]{QuadricModuli2026}
+命題~\ref{prop:ruling-involution-mutation},
+命題~\ref{prop:relative-ruling-involution}
 は、全normal foundationで二つの評価写像の
 全射・部分束条件が成立し、そのkernel/cokernel
 構成が任意基底変更に整合して二つのrulingを交換する
@@ -119,9 +120,9 @@ $\HHstack$の全相対商同型を示すには
 \end{theorem}
 \begin{proof}
 本稿の
-\cite[\PaperRef{B}{thm:global-h2-smooth-finite-type},
-\PaperRef{B}{thm:cubic-smooth-open},
-\PaperRef{B}{cor:noncubic-effective-smooth-neighborhood}]{QuadricModuli2026}
+定理~\ref{thm:global-h2-smooth-finite-type},
+定理~\ref{thm:cubic-smooth-open},
+系~\ref{cor:noncubic-effective-smooth-neighborhood}
 により、有限型のsmooth全射
 $q:U\to\HHstack$を、各成分上にflat compactな
 full normal geometric helixを持つように取れる。
@@ -131,8 +132,8 @@ cubic点では相対geometric quintupleと可換二次曲面の
 各四項窓$\mathcal E^X$は基底変更に対して
 strong exceptionalで、相対$\RHom$は有限局所自由である。
 本稿
-\cite[\PaperRef{B}{prop:relative-ruling-involution},
-\PaperRef{B}{prop:ruling-involution-mutation}]{QuadricModuli2026}
+命題~\ref{prop:relative-ruling-involution},
+命題~\ref{prop:ruling-involution-mutation}
 の二つのkernel/cokernelを取れば、
 非被約な任意底変更と可換に
 もう一方の$\mathcal E^Y=\tau\mathcal E^X$を得る。
@@ -143,8 +144,8 @@ strong exceptionalで、相対$\RHom$は有限局所自由である。
  \RHom(Y,Y)=k[0]
  \tag{Rul-orth}\label{eq:qa-ruling-relative-orthogonality}
 \]
-である。これは同論文
-\cite[\PaperRef{B}{prop:ruling-involution-mutation}]{QuadricModuli2026}
+である。これは本稿の
+命題~\ref{prop:ruling-involution-mutation}
 のmutation計算により従う。
 
 smooth groupoid $R=U\times_{\HHstack}U
@@ -212,8 +213,8 @@ $\{X,Y\}$として内在的に特徴付けられ、
 \begin{theorem}[内在的$H_2$の有限foundation表示スタックへの開埋込]
 \label{thm:qa-intrinsic-h2-open-in-foundation-stack}
 本稿
-\cite[\PaperRef{B}{prop:foundation-stack},
-\PaperRef{B}{prop:relative-ruling-involution}]{QuadricModuli2026}
+命題~\ref{prop:foundation-stack},
+命題~\ref{prop:relative-ruling-involution}
 の有限型滑らかな表示スタックと代数的対合を
 \[
  \mathfrak F_0=[U_0/(\mathcal G/K)],\qquad
@@ -289,7 +290,7 @@ $\mathcal G/K$商では消える。
 \emph{(2) 幾何点の射と一次変形。}
 まず任意の $k$ 値対象を考える。開性の判定には後で有限型スキームの
 atlas の閉点を用いる。本稿
-\cite[\PaperRef{B}{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+系~\ref{cor:h2-point-groupoid-foundation}
 の全充満な関手を、指定した ruling を保つ射に制限すると、
 $\Xi(k)$ は全充満である。ここで有限代数の同型は頂点を固定し、
 各項の比較同型の変更による頂点スカラーは既に剛体化されている。
@@ -308,12 +309,12 @@ $\operatorname{Pic}(D)=0$ である。還元で残る頂点スカラーも
 $D^\times\to k^\times$ の全射性により調整できる。
 
 本稿
-\cite[\PaperRef{B}{prop:relative-h2-antiserre-reconstruction}]{QuadricModuli2026}
+命題~\ref{prop:relative-h2-antiserre-reconstruction}
 により、二族の coherent heart を反 Serre 環から復元する。
 同環の Artin 変形に関する
-\cite[\PaperRef{B}{prop:artin-relations-flat-abelian}]{QuadricModuli2026}
+命題~\ref{prop:artin-relations-flat-abelian}
 を適用すると、これらは $D$ 上の flat Abel 変形となる。
-同論文\cite[\PaperRef{B}{thm:artin-foundation-lift}(2)--(4)]{QuadricModuli2026}
+本稿の定理~\ref{thm:artin-foundation-lift}(2)--(4)
 により、各族の実際の四項和は compact tilting generator で、
 その compact 圏は相対 End 代数の perfect 圏に同値である。
 従って上の頂点保存代数同型はこれらの間に Morita 同値を与え、
@@ -321,7 +322,7 @@ $D^\times\to k^\times$ の全射性により調整できる。
 相対 Serre 双対の表現対象の一意性により、この同値は
 $t=S^{-1}[2]$ と自然に可換する。
 本稿
-\cite[\PaperRef{B}{lem:foundation-relative-antiserre-perfect}]{QuadricModuli2026}
+補題~\ref{lem:foundation-relative-antiserre-perfect}
 の逆双対化複体を $n$ 回 tensor し、構造対象 $\mathcal O$ の
 成分を取ると、すべての $n\geq0$ について
 $\operatorname{Hom}(\mathcal O,t^n\mathcal O)$ の同型を得る。
@@ -329,7 +330,7 @@ $\operatorname{Hom}(\mathcal O,t^n\mathcal O)$ の同型を得る。
 tensor の合成が軌道積を与えるので、反 Serre 環の同型であり、
 還元は指定した恒等となる。異なる比較による次数スカラーは
 次数一の射影枠を変えない。本稿の
-\cite[\PaperRef{B}{prop:relative-h2-stack-recognition}]{QuadricModuli2026}
+命題~\ref{prop:relative-h2-stack-recognition}
 を $D$ と $k$ に適用すると、元の族と定数族の間に
 閉 fiber 上恒等の pointed exact 同型が存在する。
 さらに有限 \'etale な ruling 被覆の二つの切断が等しい座は
@@ -343,8 +344,8 @@ tensor の合成が軌道積を与えるので、反 Serre 環の同型であり
 
 \emph{(3) 開埋込と任意底での全 Isom。}
 本稿
-\cite[\PaperRef{B}{thm:global-h2-smooth-finite-type},
-\PaperRef{B}{prop:foundation-stack}]{QuadricModuli2026}
+定理~\ref{thm:global-h2-smooth-finite-type},
+命題~\ref{prop:foundation-stack}
 と定理~\ref{thm:qa-global-two-ruling-etale-cover}より、両スタックは
 標数零で smooth、有限型、純次元三、対角は affine 有限表示である。
 (2) の全充満性は各 $k$ 値対象の自己同型群にも適用される。
@@ -353,13 +354,13 @@ tensor の合成が軌道積を与えるので、反 Serre 環の同型であり
 Cartier の定理により自明なので、相対微分の台は閉点を含まず空である。
 従って核は unramified であり、その単位切断は開埋込である。
 補集合も閉点を含まないので空である。これで $\Xi$ は表現可能となる
-（本稿 \cite[\PaperRef{B}{lem:charzero-geometric-inertia-faithful}]{QuadricModuli2026}）。
+（本稿 補題~\ref{lem:charzero-geometric-inertia-faithful}）。
 各 $k$ 値対象では滑らかな有限型慣性群間の同型を得る。実際、その射は核が
 自明で、全 $k$-点に全射なので、標数零で同次元の滑らかな群間の
 \'etale monomorphism となり全射である。
 smooth スタックでは $\dim T^0=3+\dim\operatorname{Lie}\operatorname{Aut}$ なので、
 (2) の接写像は同型となる。本稿の
-\cite[\PaperRef{B}{lem:smooth-stack-etale-tangent-comparison}]{QuadricModuli2026}
+補題~\ref{lem:smooth-stack-etale-tangent-comparison}
 の Jacobian 判定を両者の smooth chart 上で適用すると、
 $\Xi$ はスキーム chart のすべての閉点で \'etale である。\'etale locus の補集合は
 有限型 chart 上の閉集合なので空である。
@@ -412,8 +413,9 @@ Noether性の帰結であり、
 効率的なmembership判定、
 あるいはrelative Serre根・AS4条件の
 明示的有限認識を構成したものではない。
-square 座標における明示判定は、別稿の定理~\ref{thm:qa-square-explicit-h2-open}
-と系~\ref{cor:qa-square-h2-twenty-polynomials}に置く。
+square 座標における明示判定は、論文D\cite{QuadricGoodModuli2026}の
+\cite[\PaperRef{D}{thm:qa-square-explicit-h2-open}]{QuadricGoodModuli2026}と
+\cite[\PaperRef{D}{cor:qa-square-h2-twenty-polynomials}]{QuadricGoodModuli2026}に置く。
 \end{corollary}
 \begin{proof}
 $U_0$は$\mathbb A^{64}$の不変開部分であり、

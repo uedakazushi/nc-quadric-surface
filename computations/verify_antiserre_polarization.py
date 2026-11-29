@@ -9,7 +9,7 @@ chart. The right Zhang twist has product sigma^(degree of right factor)
 on the left factor. Its generator weights are
     (2, 0, -2, 1, -1, 1, -1, 0, 0).
 
-The proof in papers/sections/antiserre_polarization.tex is independent of
+The proof in papers/moduli/antiserre_polarization.tex is independent of
 this certificate: the first-order commutator of central u^4 and v^4 is
 16 epsilon u^4 v^4. This script independently verifies the orbit-rank
 increase and the degree-one-center distinction at q=1 and q=2.

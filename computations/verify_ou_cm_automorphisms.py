@@ -2,7 +2,7 @@
 """Exact finite-group and Legendre checks for elliptic CM quintuple strata.
 
 Supports (but does not replace proofs of) the results in
-papers/quiver-avatar/git_comparison.tex:
+papers/good-moduli/cubic_stack_comparison.tex:
   lem:qa-ou-cm-no-extra-two-cubic-automorphisms
   lem:qa-ou-cm-level-two-deformation-coordinate
   prop:qa-ou-cm-jzero-one-cubic-a4

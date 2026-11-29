@@ -2,7 +2,7 @@
 """Exact rational checks for the noncubic Gale/Serre-root tangent model.
 
 This is a supplementary finite linear-algebra check. The general proof is
-the equivariant Grassmann tangent calculation in papers/sections/noncubic_hh_roots.tex.
+the equivariant Grassmann tangent calculation in papers/moduli/noncubic_hh_roots.tex.
 No random inputs or floating-point rank computations are used.
 """
 import sympy as s

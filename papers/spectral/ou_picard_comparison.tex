@@ -3,11 +3,11 @@
 \section{OU四重射とPicard平方根の比較}
 \label{sec:qa-ou-picard-comparison}
 
-本節では、良モジュライ稿の命題~\ref{prop:qa-ou-fourfold-s4-monodromy}
+本節では、良モジュライ稿の\cite[\PaperRef{D}{prop:qa-ou-fourfold-s4-monodromy}]{QuadricGoodModuli2026}
 で固定した $G=V\rtimes S_4^{\mathrm{coord}}$ と $H=S_4^{\mathrm{coord}}$、
-および式~\eqref{eq:qa-ou-fourfold-diagonal}の有限四重射を用いる。
-点曲線のpencil表示とruling符号は同稿の命題~\ref{prop:qa-ou-pointcurve-quadric-pencil}、
-補題~\ref{lem:qa-ou-hodge-ruling-sign}を入力とする。
+および\cite[\PaperRef{D}{eq:qa-ou-fourfold-diagonal}]{QuadricGoodModuli2026}の有限四重射を用いる。
+点曲線のpencil表示とruling符号は同稿の\cite[\PaperRef{D}{prop:qa-ou-pointcurve-quadric-pencil}]{QuadricGoodModuli2026}、
+\cite[\PaperRef{D}{lem:qa-ou-hodge-ruling-sign}]{QuadricGoodModuli2026}を入力とする。
 
 \begin{proposition}[OU四重射の自然なtwisted $V$-torsor構造]
 \label{prop:qa-ou-twisted-fourfold-torsor}
@@ -50,7 +50,8 @@ $\mathcal V\times_B Y\to Y$ を与える。
 $X$ 上でこの作用は四元集合 $V$ への自由かつ推移的な
 平行移動作用であるため、降下後もtorsorになる。
 $\mathcal V$ の線型monodromyは
-$G\to\GL(V)$ の像であり、前命題より $S_3$ である。
+$G\to\GL(V)$ の像であり、論文Dの
+\cite[\PaperRef{D}{prop:qa-ou-fourfold-s4-monodromy}]{QuadricGoodModuli2026}より $S_3$ である。
 \end{proof}
 
 \begin{proposition}[OU §5 と楕円四つ組 §4 の有限群の対]
@@ -134,7 +135,7 @@ $E_{\mathrm{raw}}:\ y^2=\prod_{i=1}^4(t-x_i)$
 四分岐点の偶数個の部分集合を全体集合との補集合で
 同一視した $V$ と一致し、
 $S_4^{\mathrm{coord}}$ が三つの非零点を置換する作用も
-式~\eqref{eq:qa-ou-projective-effective-group} と一致する。
+\cite[\PaperRef{D}{eq:qa-ou-projective-effective-group}]{QuadricGoodModuli2026} と一致する。
 従ってpotential側で座標の符号変更を固定した後の
 OU符号局所系には、この未降下のraw四分岐曲線の$E_{\mathrm{raw}}[2]$という抽象模型がある。
 しかし偶数符号変更は一般に分岐点集合
@@ -284,9 +285,9 @@ trivializeされる二つの有限被覆が同型なら
 定理~\ref{thm:qa-ou-spectral-kummer} の主張は
 OU四重射自身のspectral Kummer同型である。
 これをquintupleの点曲線のPicard根へ同定するには、
-後続の命題~\ref{prop:qa-ou-pointcurve-quadric-pencil}
+論文Dの\cite[\PaperRef{D}{prop:qa-ou-pointcurve-quadric-pencil}]{QuadricGoodModuli2026}
 による二quadric鉛筆とrulingの認識に加え、
-補題~\ref{lem:qa-ou-hodge-ruling-sign} による
+\cite[\PaperRef{D}{lem:qa-ou-hodge-ruling-sign}]{QuadricGoodModuli2026} による
 $P_+\leftrightarrow\mathcal L_2$ の符号が必要である。
 それらを合わせて定理
 ~\ref{thm:qa-ou-diagonal-picard-torsor} は
@@ -324,8 +325,9 @@ Jacobian、指定点$N$、このtorsor同型は
 全quintuple表示スタックの同値ではない。
 \end{theorem}
 \begin{proof}
-命題~\ref{prop:qa-ou-pointcurve-quadric-pencil} の
-ruling被覆と前補題より $\Theta(P_+)=N$。
+\cite[\PaperRef{D}{prop:qa-ou-pointcurve-quadric-pencil}]{QuadricGoodModuli2026} の
+ruling被覆と同稿の\cite[\PaperRef{D}{lem:qa-ou-hodge-ruling-sign}]{QuadricGoodModuli2026}より
+$\Theta(P_+)=N$。
 定理~\ref{thm:qa-ou-spectral-kummer} では $[2]Q_x=P_+$、
 従って $[-2](-\Theta(Q_x))=N$。
 $-v=v$（$v$は二捩れ）なのでtorsor作用も保つ。
@@ -399,8 +401,8 @@ $X$ の固有値の二乗が相異なるので、有限étale局所に
 固有ベクトルを選び、向きを合わせれば
 $SO(q)$-正規直交基底で$X$を対角化できる。
 この表示上のruling二重被覆とPicardの同定は
-命題~\ref{prop:qa-ou-pointcurve-quadric-pencil} と
-補題~\ref{lem:qa-ou-hodge-ruling-sign} による。
+\cite[\PaperRef{D}{prop:qa-ou-pointcurve-quadric-pencil}]{QuadricGoodModuli2026} と
+\cite[\PaperRef{D}{lem:qa-ou-hodge-ruling-sign}]{QuadricGoodModuli2026} による。
 異なる対角化の差は$SO(q)$であり、
 その作用は第一rulingを保つため
 同型がétale降下して任意の底変更と可換になる。
@@ -451,11 +453,14 @@ $S$ 上の有限 étale 群スキームの\emph{実際の同型}
  \quad\text{in }H^1_{\acute et}(S,E[2]).
  \tag{OU-vs-PR}\label{eq:qa-ou-vs-picard-h1}
 \]
-この同型$\varphi$の構成と等式の検証は未解決であり、
-OUの次数四とH2への忘却次数の同一性も含意しない。
+定理~\ref{thm:qa-ou-diagonal-picard-torsor}の対角商の滑らかな稠密開では、
+この同型と等式を構成・検証している。
+本系はその開に限定しない $S$ に対する判定条件であり、
+追加の降下データなしに全quintuple基底上の同一視を主張しない。
+また、OUの次数四とH2への忘却次数の同一性も含意しない。
 \end{corollary}
 \begin{proof}
-前命題はOU側の $\mathcal V$-torsor classを、
+命題~\ref{prop:qa-ou-twisted-fourfold-torsor}はOU側の $\mathcal V$-torsor classを、
 補題~\ref{lem:qa-picard-kummer-torsor} はPicard側の
 $E[2]$-torsor classを与える。
 群スキーム同型$\varphi$で前者の構造群を移すと、
@@ -593,7 +598,7 @@ Hodge符号を用いて証明した。
 系~\ref{cor:qa-ou-relative-regular-semisimple-potential}
 にあるが、元の一般quintupleのすべての族に
 拡張された相対群oid同値ではない。
-加えて命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+加えて\cite[\PaperRef{D}{prop:qa-ou-generic-quintuple-finite-inertia}]{QuadricGoodModuli2026}
 の残留$\mu_2^2$慣性は根の四同型類を固定するが、
 根torsorの$E[2]$構造群は根を推移的に動かす。
 節点・尖点における式~\eqref{eq:qa-picard-root-count}
@@ -628,7 +633,7 @@ $z_2$ に2-torsionを加える操作は、
 これは式~(4.13)の $(\mathbb Z/2)^4$ のうち
 $z_2$ に作用する一つの $(\mathbb Z/2)^2$ の因子である。
 
-ただし、式~\eqref{eq:qa-ou-fourfold-diagonal} の
+ただし、\cite[\PaperRef{D}{eq:qa-ou-fourfold-diagonal}]{QuadricGoodModuli2026} の
 potential GITからquintuple GITへの次数四の
 \emph{四つのsheet}がこの $z_2$ 因子のtorsorと同型であることは、
 この命題の結論ではない。
@@ -673,3 +678,60 @@ $T_N$ のtorsor classである。
 torsorの同型類の分類が$H^1$で与えられることから従う。
 \end{proof}
 
+\subsection{Square avatarと構造対象への比較}
+
+\begin{corollary}[OU potentialからsquare avatar、O-marked対象への一般次数]
+\label{cor:qa-ou-potential-square-avatar-pointed-degrees}
+論文D
+\cite[\PaperRef{D}{thm:qa-ou-rigid-potential-quintuple-generic-etale}]{QuadricGoodModuli2026}
+の正則半単純な滑らかな楕円開を、
+論文Cの二cubic開~\cite[\PaperRef{C}{eq:qa-square-two-cubic-open}]{QuiverAvatarModuli2026}
+および一般慣性同型の稠密開へ制限する。
+この開ではpotentialの幾何的四重表示が
+VdB四つ組$(E,L_0,L_1,L_2)$を与え、
+\cite[\PaperRef{C}{eq:qa-square-vdb-explicit}]{QuiverAvatarModuli2026}により
+\emph{square avatarへの相対的な対応}がある。
+全ての線束・曲線が相対的に構成される
+étale chart上では、これは基底変更と可換な
+代数スタックの射となり、
+相対的な曲線同型を通じて降下する。
+一方、対応の幾何的fiberの一般次数は
+\[
+ \boxed{
+ \begin{array}{ccc}
+ \text{有効potential表示}
+   &\xrightarrow{\;4\;}&
+  \text{順序付きsquare avatar}\\
+ &&\big\downarrow\vcenter{\rlap{$\scriptstyle 2$}}\\
+ &&\text{O-marked }\mathfrak H_2
+ \end{array}}
+ \tag{Pot-Sq-H2}\label{eq:qa-potential-square-pointed-degrees}
+\]
+であり、potentialからO-marked対象への
+一般次数は$4\cdot2=8$である。
+ここで上の$4$はpotential/quintupleの
+\emph{表示間}の一般四重射、
+下の$2$は二つのnormal foundationの忘却であり、
+$\Pic^0$の四つの平方根の選択を
+追加標識として数えた次数ではない。
+\end{corollary}
+\begin{proof}
+論文Dの
+\cite[\PaperRef{D}{thm:qa-ou-rigid-potential-quintuple-generic-etale}]{QuadricGoodModuli2026}
+による一般有限étale四重射は、
+指定された幾何quintupleの相対四重テンソルを与える。
+滑らかな正則半単純開では、系~\ref{cor:qa-ou-relative-regular-semisimple-potential}
+の点曲線と二rulingの相対構成が、
+基底変更と可換な三つの次数二線束を与える。
+それらのテンソル積と二つの完全線形系で
+\cite[\PaperRef{C}{eq:qa-square-vdb-explicit}]{QuiverAvatarModuli2026}の
+square avatarを相対的に作る。
+曲線・線束の同型を保つので基底変更と降下に
+関して自然である。
+VdBの四つ組の幾何的同型類とsquare avatarの
+全単射は\cite[\PaperRef{C}{thm:qa-elliptic-vdb-square-avatar-bijection}]{QuiverAvatarModuli2026}で得られる。
+これと論文Dの
+\cite[\PaperRef{D}{cor:qa-quintuple-h2-generic-degree-two}]{QuadricGoodModuli2026}の
+二つのfoundationの一般次数を合成すれば
+表示された幾何一般次数が従う。
+\end{proof}

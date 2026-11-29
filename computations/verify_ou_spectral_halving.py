@@ -3,7 +3,7 @@
 
 Only verifies polynomial identity and one generic separating specialization.
 The divisor proof and relative torsor identification are in
-papers/quiver-avatar/git_comparison.tex, thm:qa-ou-spectral-kummer.
+papers/spectral/ou_picard_comparison.tex, thm:qa-ou-spectral-kummer.
 
 Run: python3 computations/verify_ou_spectral_halving.py
 No third-party packages required.

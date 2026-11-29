@@ -14,9 +14,9 @@ Cloud Codexの到達目標は、五稿それぞれが[公表工程表](PUBLICATI
 |---|---|---|
 | A / I　体上分類 | 構造対象だけを保つ全pointed exact分類、cubic/noncubicの被覆、適合Serre根・AS4被覆、有限二行列判定。他稿の主定理を証明入力としない。 | [主原稿](papers/nc-quadric-surface.tex)、papers/sections/ |
 | B / II　内在的相対モジュライ | Aを入力に有限型smooth既約純次元3のArtin stack、全Isom、noncubic境界・慣性・good/coarseの区別、無標識対角障害。ruling選択と有限foundationの相対開認識も共通基礎としてここに置く。 | [相対稿](papers/nc-quadric-surface-moduli.tex)、papers/moduli/ |
-| C / III　相対AS・avatar・QP再構成 | 有限foundationと全整数の双対線束から指定AS族とheartを復元。8/10/12矢の重み付きQP、消去pair・nilpotent mass・慣性、適合pointingと比較fiber。A/Bの認識を入力に用いる。 | [再構成稿](papers/nc-quadric-surface-avatar.tex)、papers/quiver-avatar/ |
-| D / IV　良モジュライとruling | 全H2の明示適合開・共通指標の飽和・半不変式環・準射影good moduli、ruling忘却の二分岐と非平坦長さ四fiber、既存cubic GITとの比較。有限認識をBから引用する。 | papers/nc-quadric-surface-good-moduli.tex、papers/good-moduli/ |
-| E / V　spectral・Frickeと境界 | 点曲線とspectral曲線、相対射とgerbe、一般点での表現可能な持上げの不存在、H2非延長、二次自己双対TF標的へのFricke延長。A/Bのnoncubic認識とCのpointed有限Endを入力とする。 | papers/nc-quadric-surface-spectral.tex、papers/spectral/ |
+| C / III　相対AS・avatar・QP再構成 | 有限foundationと全整数の双対線束から指定AS族とheartを復元。8/10/12矢の重み付きQP、消去pair・nilpotent mass・慣性、適合pointingと比較fiber。A/Bの認識とDの有限明示開を入力に用いる。 | [再構成稿](papers/nc-quadric-surface-avatar.tex)、papers/quiver-avatar/ |
+| D / IV　良モジュライとruling | 全H2の明示適合開・共通指標の飽和・半不変式環・準射影good moduli、ruling忘却の二分岐と非平坦長さ四fiber、既存cubic GITとの比較。有限認識をBから引用する。 | [良モジュライ稿](papers/nc-quadric-surface-good-moduli.tex)、papers/good-moduli/ |
+| E / V　spectral・Frickeと境界 | 点曲線とspectral曲線、相対射とgerbe、一般点での表現可能な持上げの不存在、H2非延長、二次自己双対TF標的へのFricke延長。A/Bのnoncubic認識とCのpointed有限Endを入力とする。 | [spectral稿](papers/nc-quadric-surface-spectral.tex)、papers/spectral/ |
 
 **再編の理由。** 有限窓を共用することと公表論文を一つにすることは同じ条件ではない。Cに含まれていた再構成・商幾何・spectral境界はそれぞれ独立した問いと中心結果を持つ。Bに有限foundationの認識だけを集約し、共通入力を正確に引用することで、D/Eの価値を主定理として示す。体上分類と相対認識という元の目標は保持し、未解決の一般枠偏極方程式等を再編の必須条件にしない。
 
@@ -26,7 +26,7 @@ Cloud Codexの到達目標は、五稿それぞれが[公表工程表](PUBLICATI
 
 基礎体は標数零代数閉体。相対主張は各定理で定めた局所有限型基底・flat compact条件・指定AS最小分解型を用い、非被約底・全Isom・基底変更の範囲を明記する。square、rotated square、cubic、独立最小十本矢型と指定重み付きQPを扱い、任意のAS代数・任意QPの無条件比較を主張しない。
 
-- 全整数の双対線束を許すAS族と四周期標識付き有限型表示を区別する。Cの再構成には全整数データと必要なNoetherian・AZ条件を保持する。
+- 全整数の双対線束を許すAS族と四周期標識付き有限型表示を区別する。Cの再構成には全整数データと必要なNoetherian・AZ条件を保持する。全square-ASの認識にはDの有限明示H2開を用い、この有限開はA/Bから得られCの全次数完成を使わない。
 - raw QPの右同値、有限foundation、全次数AS完成、構造対象付きheartは別の水準。cotangent比較・CY構造の一般化は完了条件にしない。
 - 全H2のcoarse space不存在とgood moduliの存在、被約noncubic境界と幾何fiberだけのnoncubic条件、stack上の有限étale被覆と良空間上の分岐を区別する。
 - Eの点曲線・point-module schemeと、構造対象の内在的一点Hilbert関手を同一視しない。古典的二同種の公式、指定pointing、非忠実な相対射、H2への非延長、TF標的への延長を区別する。

@@ -7,7 +7,7 @@
 根を共有しない二つのsquarefree二次形式だけを扱う．
 すなわち点曲線とspectral曲線はともに滑らかである．
 avatarからのpointed対象とは，
-定理~\ref{thm:qa-point-all-noncubic-pointed}と同じ
+\cite[\PaperRef{C}{thm:qa-point-all-noncubic-pointed}]{QuiverAvatarModuli2026}と同じ
 mutation後の一番頂点を指定したAS商圏を意味する．
 この位相の指定を省略しない．
 二同種の商公式とAtkin--Lehner対合自体は古典的な楕円曲線論である．
@@ -120,7 +120,7 @@ $\mathcal W_2$である．
 \begin{proof}
 前補題を$(T,F,G)=(C_f,F,FP)$へ適用し，
 $E_{f^\vee}\simeq C_f$と二pencilの同定を得る．
-定理~\ref{thm:qa-point-all-noncubic-pointed}により，
+\cite[\PaperRef{C}{thm:qa-point-all-noncubic-pointed}]{QuiverAvatarModuli2026}により，
 このavatarの指定したpointed AS実現は
 $\mathcal H(f^\vee)$とexact同値である．
 また同定は二捩れの差も保つので
@@ -318,7 +318,7 @@ $t$の像は非零かつ非単元とする。
 $\mathfrak H_2$対象は、$\operatorname{Spec}V$上に延長できない。
 同様に、任意の付値環$V$上のnoncubic族で、
 $\chi-1$が非零かつ非単元であり、幾何generic点が
-前節のsmooth対応の定義域にあるなら、対応先は延長できない。
+定理~\ref{thm:qa-spectral-avatar-pointed-involution}のsmooth対応の定義域にあるなら、対応先は延長できない。
 \end{corollary}
 \begin{proof}
 論文Bの代数的stackを$\operatorname{Spec}V$上で扱う。
@@ -337,16 +337,30 @@ $\chi-1$は非単元なので、その逆数は$V$に属さず、
 
 \begin{remark}[$\Sigma_2$模型と相対範囲]
 \label{rem:qa-sigma2-spectral-involution-scope}
-式~\eqref{eq:qa-noncubic-sigma2-square-dictionary}によって
+\cite[\PaperRef{C}{eq:qa-noncubic-sigma2-square-dictionary}]{QuiverAvatarModuli2026}によって
 spectral $\Sigma_2$データをsquare avatarへ変換し，
 本節の指定mutation・pointingでAS商圏を作る限り，
 そのpointed同型類も上記の$\chi^\vee$である．
 これにより，spectral $\Sigma_2$の集合論的分類対応を
 元の$\mathcal H(f)$とのpointed同値と同一視できないことが分かる．
-別に指定したrotated零頂点は強い$\HH$に属さない（系~\ref{cor:qa-noncubic-avatar-vertex-h2-status}）．
+別に指定したrotated零頂点は強い$\HH$に属さない（\cite[\PaperRef{C}{cor:qa-noncubic-avatar-vertex-h2-status}]{QuiverAvatarModuli2026}）．
 smooth域の非被約基底を含む相対射は次節で構成するが，全忠実ではない．
 特に$\chi=1$の二型では，直前の系によって
 対応先そのものをH2族に延長できない．
 これは固定spectral曲線上の通常Picard線束の非延長障害とは
 別の，内在的pointed対象に対する障害である．
+\end{remark}
+
+\begin{remark}[Spectral avatarへの帰結と主張範囲]
+滑らかなspectral avatarの指定square実現に論文Cの
+\cite[\PaperRef{C}{cor:qa-noncubic-avatar-vertex-h2-status}]{QuiverAvatarModuli2026}を適用すると，
+mutation後の最小十本矢型の一番頂点 $H_1$ は
+定理~\ref{thm:qa-spectral-avatar-pointed-involution}の
+$\mathcal H(f^\vee)$を与えるが，同じ最小十本矢型の零番頂点 $H_0$，
+およびrotated型の零番頂点 $R_0$ は強い$\HH$の外にある．
+従ってこれらを別のFricke像や元の$\mathcal H(f)$と
+pointed exact同値にすることはできない．
+この帰結はnoncubic root-pair由来の非自明二捩れavatarを扱う．
+一般の$P$を持つ全標準頂点の判定は，論文Cの
+\cite[\PaperRef{C}{sec:qa-general-vertex-az}]{QuiverAvatarModuli2026}にある．
 \end{remark}

@@ -6,7 +6,7 @@
 
 対象repositoryは `uedakazushi/nc-quadric-surface`、再開の正本は最新main。Cloudのtaskまたは長時間実行の目標には次を指定する。
 
-> AGENTS.md、00_research_plan.md、PUBLICATION_ROADMAP.md、CLOUD_CODEX.mdを読み、研究価値の最大化を最優先として、五稿A–Eそれぞれについて工程表D1–D6を満たす日本語公表候補版まで研究と編集を進めて下さい。既知の誤りがなければR1から着手し、一次資料比較R2を並行して下さい。各単位で証明・反例・文献比較・原稿を実際に進め、必要な検証と通常保存を行い、実行可能な未達条件が残る限り次へ進んで下さい。課題順と公表単位は得られた証拠に応じて変更して下さい。一般枠の偏極認識などの強化課題だけで全体を止めず、必須の証明欠落を隠して完成扱いもしないで下さい。中断時は未達条件と次の命題・式・コマンドを現行資料に残して下さい。外部公表・投稿は、候補版と判断資料を整えた後の共同研究合意と区別して下さい。
+> AGENTS.md、00_research_plan.md、PUBLICATION_ROADMAP.md、CLOUD_CODEX.mdを読み、研究価値の最大化を最優先として、五稿A–Eそれぞれについて工程表D1–D6を満たす日本語公表候補版まで研究と編集を進めて下さい。既知の誤りがなければ工程表に記した最優先の未達条件から着手し、一次資料比較R3を必要に応じて並行して下さい。各単位で証明・反例・文献比較・原稿を実際に進め、必要な検証と通常保存を行い、実行可能な未達条件が残る限り次へ進んで下さい。課題順と公表単位は得られた証拠に応じて変更して下さい。一般枠の偏極認識などの強化課題だけで全体を止めず、必須の証明欠落を隠して完成扱いもしないで下さい。中断時は未達条件と次の命題・式・コマンドを現行資料に残して下さい。外部公表・投稿は、候補版と判断資料を整えた後の共同研究合意と区別して下さい。
 
 この依頼は通常の研究・編集・検証・mainへの保存を含む。新しいtaskを作成したこと、環境をPublishしたこと、他のtaskが無期限に再起動することは、repoの整備からは帰結しない。サービス側の実行上限に達した場合は、保存した現在状態から次のtaskで続ける。
 
@@ -75,16 +75,21 @@ Cloudの再利用環境を整えるときは、接続するrepoと既存の公�
 | `python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex` | 指定稿のLuaLaTeX、最終ログ、PDF・SyncTeX。目視確認は含まない。 |
 | `python3 scripts/check.py all --manuscript papers/nc-quadric-surface-moduli.tex` | 指定稿のsources、通常math suite、build。必要に応じて`--only`で計算を限定する。 |
 
-全公表対象稿の組版はそれぞれ指定する。全稿を毎回再組版する必要はないが、公表候補版のD5判定時には対象稿の確認を揃える。
+五稿の本文再編後の最初の確認は、次の順に実行する。番号表に `PROVISIONAL` がある間は、原稿間の印刷番号を検証済みとしない。
 
 ```sh
+python3 scripts/check.py doctor --strict
+python3 scripts/check.py papers
+python3 scripts/paper_references.py --update --bootstrap
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-avatar.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-good-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-spectral.tex
-python3 scripts/paper_references.py
+python3 scripts/paper_references.py --update
 ```
+
+次に上の五つの `build` をもう一度実行し、`python3 scripts/paper_references.py` で新しいauxの実番号と照合する。初回の `--bootstrap` は組版用の仮表を作るだけであり、正常な最終検査はこの仮表を受け付けない。番号がなお変わった場合は通常の `--update` と再組版を反復して一致させる。
 
 出力先は`build/`の同名PDFと`.synctex.gz`。参照未解決・文字欠落・はみ出し等は修正し、表示に影響する変更はPDFの該当頁を確認する。既知の限定的な環境警告を区別しても、ログ全体を無視しない。VS Codeの設定検査、レシピ相当コマンド、UIの実操作も別の確認である。
 

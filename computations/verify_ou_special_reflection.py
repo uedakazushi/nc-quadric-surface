@@ -2,7 +2,7 @@
 """Exact checks of OU spectral two-torsion divisors and local reflection slices.
 
 Reproduces the explicit rational examples and involution tangent matrices used in
-papers/quiver-avatar/git_comparison.tex:
+papers/good-moduli/elliptic_ruling_branch.tex:
   prop:qa-ou-spectral-torsion-divisors
   thm:qa-ou-special-reflection-coarse-branch
   thm:qa-ou-double-torsion-intersection-local-model

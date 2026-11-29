@@ -145,7 +145,7 @@ $(Q\otimes W_2)/\ker G\simeq W_3$ という標準同型により元のデータ�
  Y=\operatorname{Cone}(Q\otimes M\longrightarrow Z)[-1]
 \]
 を取れば $(\mathcal O,Y,X,M)$ を得る。
-本稿の\cite[\PaperRef{B}{prop:ruling-involution-mutation}]{QuadricModuli2026}
+本稿の命題~\ref{prop:ruling-involution-mutation}
 と同じ Hom 計算が式~\eqref{eq:qa-normal-to-square-data} を与える。
 ここでは Euler 行列だけを一致させるのではなく、cone と全ての積を同定した。
 
@@ -226,7 +226,8 @@ $f(c_1a_1)=x_2$ と定め、$g$ も同様とする。
 このテンソルの行列階数は二なので分解可能でない。
 しかし二つの像はともに $\langle x_0,x_1,x_2\rangle$ であり、
 直和写像の余核は $kx_3$ である。
-定理の同値によって、これは実際の $U_0$ 点も与える。
+定理~\ref{thm:qa-square-normal-foundation-stack-equivalence}の同値によって、
+これは実際の $U_0$ 点も与える。
 \end{proof}
 
 \begin{corollary}[内在的$H_2$のsquare表示]
@@ -289,8 +290,11 @@ $(\mathcal O,\mathcal O(0,1),\mathcal O(1,1),\mathcal O(1,2))$
 ここで明示したのは有限代数の全スタック同値と、既存の $H_2$ 開埋込の
 その表示への移送である。
 $V_\square^{\mathrm{gen}}$ の全点が $H_2$ であるとは主張しない。
-その中の真正な開部分は定理~\ref{thm:qa-square-explicit-h2-open}で認識し、
-系~\ref{cor:qa-square-h2-twenty-polynomials}で有限個の明示多項式により記述する。
+その中の$\mathfrak S_{\HH}$に対応する開部分の明示判定は、
+論文D\cite{QuadricGoodModuli2026}の
+\cite[\PaperRef{D}{thm:qa-square-explicit-h2-open}]{QuadricGoodModuli2026}と
+\cite[\PaperRef{D}{cor:qa-square-h2-twenty-polynomials}]{QuadricGoodModuli2026}に置く。
+本節の有限代数同値と内在的開の存在は、この明示判定を入力としない。
 一般の有限データで、mutation が特定の既知の Abel heart の中の短完全列となる
 ことも主張していない。有限同値はまず perfect 圏で成立し、相対 heart は
 $\mathfrak F_{\HH}$ 上で既存の $\Xi$ によって認識される。

@@ -33,7 +33,7 @@
 |---|---|---|
 | A | `thm:complete-h2-classification`、`thm:cubic-coverage`、`thm:all-admissible-inverse`、`cor:two-matrix-pointed-equivalence` | 標数零・強いH2。B–Eの主定理を用いない。平方根とAS4被覆を最終標識にしない。 |
 | B | `prop:relative-h2-stack-recognition`、`thm:global-h2-smooth-finite-type`、`thm:noncubic-intrinsic-presentation-equivalence`、`thm:unmarked-diagonal`。共通基礎として `thm:qa-global-two-ruling-etale-cover`、`thm:qa-intrinsic-h2-open-in-foundation-stack` | Aと相対変形・再構成。全Isom・非被約基底・有限型siteを明示。非準コンパクト対角は代数スタック全体の不存在を意味しない。 |
-| C | `cor:qa-relative-as-line-decorated-foundation`、`thm:qa-all-relative-square-as-heart`、`thm:qa-open-qp-canonical-as-image` | A/Bの有限認識。全整数線束・指定最小解消・相対Noetherian/AZ条件を保持。全raw QPの無条件AS同値ではない。 |
+| C | `cor:qa-relative-as-line-decorated-foundation`、`thm:qa-all-relative-square-as-heart`、`thm:qa-open-qp-canonical-as-image` | A/Bの有限認識とDの有限明示開。全整数線束・指定最小解消・相対Noetherian/AZ条件を保持。全raw QPの無条件AS同値ではない。 |
 | D | `thm:qa-square-explicit-h2-open`、`thm:qa-global-h2-quasiprojective-good-moduli`、`thm:qa-global-h2-full-semiinvariant-ring`、`prop:qa-ruling-branch-and-nonflat-fiber` | Bの相対有限窓と既知不変式・good moduli一般論。全H2の商であること、飽和、ruling射と既存OU四重射の違いを示す。 |
 | E | `thm:qa-spectral-relative-nonfaithful-map`、`thm:qa-spectral-no-stack-autoequivalence`、`cor:qa-spectral-no-extension-over-valuations`、`thm:qa-tf-balanced-quotient-recognition`、`thm:qa-global-fricke-balanced-extension` | A/Bのnoncubic認識とCの有限End/pointing。全H2良モジュライの計算は主結果の必須入力にしない。古典二同種、粗対合、stack射、境界標的を区別する。 |
 
@@ -42,7 +42,7 @@
 | 優先 | 実行する仕事 | 完了の証拠 |
 |---|---|---|
 | R1 本文の五稿化 | 共通有限recognitionをBへ、AS/QPの本体をCへ、商幾何をDへ、spectral/FrickeをEへ置く。`git_comparison`、`relative_square_foundation_stack`、`point_spectral_isogeny`、`avatar_charts`の混在を定理単位で分ける。 | 各定理・証明・例の正本が一箇所、全inputが実在し、移管元だけにあった有効な内容が欠けない。 |
-| R2 依存の方向 | 開認識はBのatlasの構成から独立した後続定理として置く。CのfiniteEnd/MCM/Brauer基礎をEから逆引用しない。D/EのOU比較と楕円解釈の証明所属を一度だけ決める。 | 証明入力表と本文が一致。案内引用を除いた主要依存がA→B、A/B→C、A/B→D、A/B/C→Eとなる。必要なD→E比較は限定して明記。 |
+| R2 依存の方向 | 開認識はBのatlasの構成から独立した後続定理として置く。Cの全square-ASはDの有限開を引用し、Dの有限開はCの全次数ASを使わない。CのfiniteEnd/MCM/Brauer基礎をEから逆引用しない。D/EのOU比較と楕円解釈の証明所属を一度だけ決める。 | 証明入力表と本文が一致。案内引用を除いた主要依存がA→B、A/B→Dの有限開、A/B/Dの有限開→C、A/B/C→Eとなる。必要なD→E比較は限定して明記。 |
 | R3 序論と一次比較 | 五稿の要旨・中心結果・既知差分・代表例・限界を整える。Dの重み付き商、EのFricke式だけを新規性としない。 | 各稿の序論から対象・射・仮定・追加部分・残る問題が分かる。文献ノートと整合する。 |
 | R4 再現・表示 | five-paper参照検査、所有label・重複/欠落検査、必要計算、五稿LuaLaTeX・SyncTeX、番号表の更新と再組版、代表頁を表示確認。 | `scripts/check.py papers`、全稿のbuild、`scripts/paper_references.py`、表示点検の実測。 |
 | R5 保存と再開 | 現行管理資料・ノートを更新し、mainと共有hubへ保存。環境・未実行範囲・残る判断を正確に記す。 | 保存commitをremoteで確認し、hubの内容を読み戻す。 |
