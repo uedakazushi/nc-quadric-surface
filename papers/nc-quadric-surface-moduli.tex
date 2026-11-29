@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v0.46（相対モジュライ原稿の現行構成）
+% 日本語 LuaLaTeX。2026-11-29 / v0.47
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc で指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -47,7 +47,7 @@
 \DeclareMathOperator{\length}{length}
 \title{構造対象付き非可換二次曲面の内在的モジュライ：\\代数性と noncubic 境界}
 \author{}
-\date{2026年11月29日\quad v0.46}
+\date{2026年11月29日\quad v0.47}
 
 \begin{document}
 \maketitle
@@ -93,6 +93,11 @@ $\HHstack$は有限型・smooth・既約・純次元三のArtinスタックで�
 対角はaffine有限表示、そのframed実現$X_{\mathrm{as}}$は
 smooth既約八十三次元スキームとなる。これは幾何点の分類だけでなく、
 有限型atlas上の実際の相対Abel族と指定pointed同型の持上げから得る。
+具体的には命題~\ref{prop:relative-h2-stack-recognition} により、
+二族の間の全 Isom は九次元の生成空間の射影枠で二次関係を保つ行列の層となる。
+降下には一次・二次の行列式線束で次数スカラーを相殺して得る一つの二次環を用いる。
+こうして atlas の relation はこの Isom 層の引戻しになる。
+一つの標識付き四項窓から構成した族にも、別の窓へ移す同値が射として含まれる。
 
 定理~\ref{thm:polarization-inertia-open} はさらに、自己同値 $g$ による
 右 Zhang twist を用いて、$\HHstack$ の慣性を三次表示スタックの開部分に同定する。
@@ -107,8 +112,11 @@ noncubic の指定正規形上でトーラス偏極を元の関係式係数か�
 canonical 条件は $\lambda+\mu=0$ となり、
 この式は九生成元の独立なスカラー再規格化に不変である
 （系~\ref{cor:noncubic-polarization-diagonal-frame}）。
-これは実際の関係式の局所族と非被約 test の判定であり、
-任意の枠や cubic 横断方向での消去は別に残る。
+二つの根対が一致すると $u,v$ の交換と $c,d$ の交換が
+$uc,vc,ud,vd$ の四直線を推移的に置換する。命題~\ref{prop:noncubic-unordered-polarization-lines}
+はこの順序を忘れた配置と $uv$ の間の反可換性から、同じトーラス偏極の
+恒等条件を任意の非被約 test 上でも検出する。
+一般の枠や cubic 横断方向での消去は別に残る。
 
 
 第二に、定理~\ref{thm:noncubic-boundary-smooth-codim-two} と
@@ -116,6 +124,10 @@ canonical 条件は $\lambda+\mu=0$ となり、
 cubic開の補集合の被約構造$\mathfrak N$がsmooth純次元一で
 余次元二の正則閉埋込みをなし、二つの非退化二元二次形式の
 表示商$[P/G]$と、非被約test上の相対groupoidとして同値であることを示す。
+境界に値を取る族の平方零変形が再び二形式で表されるかは、その二つの法成分で判定できる。
+例えば二行列式の値が $(\varepsilon,0)$ となる双対数上の族は、
+唯一の幾何 fiber が noncubic であっても表示商を経由しない
+（系~\ref{cor:noncubic-boundary-conormal-test}）。
 さらに境界のgood moduli $\mathbb A^1_\chi$、
 DM開の粗モジュライと全$\HHstack$の粗モジュライ代数空間の不存在を
 区別する（第~\ref{sec:noncubic-boundary-comparison}節）。

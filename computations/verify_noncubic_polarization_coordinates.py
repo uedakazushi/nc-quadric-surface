@@ -80,6 +80,21 @@ for equation in automorphism_equations:
     assert sp.series(equation.subs(example), eps, 0, 2).removeO() == 0
 assert sp.series(lam.subs(example), eps, 0, 2).removeO() == 1-eps
 
+# The four lines are permuted at the coincident pair. Compare both orders
+# of multiplication in the PBW basis, also for the two negative weights.
+for line in ("p0", "p1", "q0", "q1"):
+    forward = twisted[:, indices[(line, "x1")]]
+    backward = twisted[:, indices[("x1", line)]]
+    basis_vector = -backward
+    assert list(basis_vector).count(1) == 1 and basis_vector.dot(basis_vector) == 1
+    weight = weights[line]
+    assert forward + backward == (q**weight - 1) * basis_vector
+    coeff = sp.cancel((q**weight - 1) / (q - 1))
+    assert coeff in (1, -1/q)
+assert sp.factor(q + 1/q - 2) == (q - 1)**2 / q
+assert sp.series((q + 1/q - 2).subs(q, 1+eps), eps, 0, 2).removeO() == 0
+print("PASS: four unordered lines cut out (q-1); trace cuts out its square.")
+
 print("PASS: all 81 products and 25 pivot columns normalized symbolically.")
 print("PASS: all 56 relation columns equal the right Zhang transformation.")
 print("PASS: lambda=q^-1, alpha=xi/lambda, gamma=eta/lambda.")

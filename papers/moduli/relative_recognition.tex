@@ -76,24 +76,7 @@ fppf stack in groupoids となる。
 この主張は像の有限表示性・局所閉性・代数性を含まない。
 \end{proposition}
 \begin{proof}
-圏の系は category-valued stack とその基底変更比較を貼り合わせることで
-有効に降下する。Abel 性と完全性は完全な fppf 引戻しで検出され、
-finite presentation は module-object descent により降下する。
-noetherian 性も、昇鎖を忠実平坦に引き戻して検出できる。
-有限型 affine base change に対する Ind 圏の局所 noetherian 性と
-module-object 比較は、同じ descent と基底変更の随伴から得る。
-Hom の有限性は有限加群の忠実平坦降下で確認できる。
-compact generation、compact 導来部分、相対 Serre、perfect Hom および
-それらの基底変更は、定義上 fppf 局所 chart の存在条件である。
-従って、貼合せた系も同じ局所 chart を使ってこれらを満たす。
-ここで局所導来圏の descent の heart が同じであることだけから
-大域的な unbounded 導来圏の同値を結論していない。
-根と AS 被覆は初めから fppf 局所存在する性質であるので、
-根同士を重なりで同一視したり、被覆に descent datum を追加したりする必要はない。
-pointed 一射の二自己同型は前補題で消える。
-したがって一射の同型類による descent cocycle には一意な二射の lift があり、
-三重の整合性も一意性から従う。これで stack in groupoids を得る。
-
+まず二つの族を固定し、その間の射を調べる。
 前命題の $R_1$ の枠を選べば $J$ が $\operatorname{Gr}(56,81)$ の点を与える。
 全次数の Hilbert 階数から三次関係行列の階数は 176 なので、点は $X_3$ に入る。
 比較同型の変更は $R_n$ に単元の $n$ 乗を掛けるだけである。
@@ -112,6 +95,39 @@ AZ 再構成はこれを pointed exact 同値へ送る。
 反 Serre 関手からの比較との差は次数スカラーで、射影枠上では消える。
 逆の合成は軌道対象とその全ての射上で元の同値に一致し、
 AZ 表示の余核上にも一意に延長する。
+
+最後に対象の降下を示す。affine 基底 $T$ の fppf 被覆上に族と
+pointed 同値の降下データがあるとする。標識上恒等な二自己同型は
+補題~\ref{lem:relative-h2-flat-center} により自明であるから、
+重なり上の同型類の cocycle は一意な二射によって整合する。
+上で構成した射影枠と二次関係は従って $[X_3/\PGL_9](T)$ の一つの点へ降下する。
+命題~\ref{prop:antiserre-gerbe-neutral} の重み一の線束
+$L=(\det R_1)^{-11}(\det R_2)^2$ を用いると、局所環の各次数
+$R_n\otimes L^{-n}$ とその積には真の線形 cocycle がある。
+従って $T$ 上に通常の二次環 $R^{\mathrm{norm}}$ が得られる。
+$L$ を自明化した被覆上でこれはもとの環になり、二つの自明化の差は
+次数スカラーである。
+
+各 affine test でこの環の coherent tails と自由 row の像を取る。
+右 Noetherian 性は被覆上の偶数 Veronese で成立する
+（右イデアルを切断環に拡張して偶数成分を取れば元のイデアルに戻る）。
+これは忠実平坦降下する。実際、拡大イデアルの有限生成元に現れる
+有限個の元は、忠実平坦性により元のイデアルを生成する。
+各 test への基底変更でも同じ議論が使える。
+次数一生成環の tails と加群対象の基底変更の比較
+（補題~\ref{lem:qgr-module-object-basechange}）により、
+この系の引戻しは指定された通常の tensor に一致する。
+対象・射・完全列の flat descent は
+定義~\ref{def:relative-abelian-system} で用いた加群対象の降下を適用する。
+coherent 性は Noetherian 対象の有限生成性の忠実平坦降下で検出され、
+Hom の有限性と平坦基底変更も被覆上で確認できる。
+相対 Serre、平方根と同じ根の AS4 被覆は
+定義~\ref{def:relative-h2} の fppf 局所条件であり、
+もとの族の witness がそのまま使える。
+局所の pointed AZ 同値が与える重なりの射は、上で証明した
+射影行列による Isom の同定から指定されたものに等しい。
+従って得られた族はもとの降下データを実現する。
+一般の $T$ では同じ構成を affine 開で行う。
 \end{proof}
 
 \begin{corollary}[関係部分束による指定同型の無限小判定]

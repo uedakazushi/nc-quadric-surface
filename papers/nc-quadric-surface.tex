@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v1.73
+% 日本語 LuaLaTeX。2026-11-29 / v1.74
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc で指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -47,7 +47,7 @@
 \DeclareMathOperator{\length}{length}
 \title{構造対象を指定した非可換二次曲面：\\平方根と二次 AS 正則表示の忘却}
 \author{}
-\date{2026年11月29日\quad v1.73}
+\date{2026年11月29日\quad v1.74}
 
 \begin{document}
 \maketitle
@@ -113,8 +113,17 @@ Tran--Vancliff \cite[Theorem 2.7]{TranVancliff2024} は二次環上で、
 既知の cubic $\mathbb Z$-algebra の分類は
 Van den Bergh \cite{VdB2011} を入力とするが、
 構造対象と平方根の忘却の扱いは別に証明する。
-Normal helix、適合二周期の Serre 平方関係、AS4 被覆、
-最初の軌道対象の内在的認識は、この分類を支える主要な道具である。
+証明ではまず任意の適合表示から二つの MCM 型を取り出す。
+その少なくとも一つで隣接合成の階数が四なら cubic、双方で三なら noncubic である
+（定理~\ref{thm:cubic-coverage}、\ref{thm:noncubic-classification}）。
+逆に cubic 側では各許容四つ組について、四次テンソルの回転の平方根となる
+二周期を選び、その同じ二周期を標準 hull に持ち上げて全軌道環を得る
+（命題~\ref{prop:admissible-period-h2}、定理~\ref{thm:all-admissible-inverse}）。
+この偶数部分の二次関係は Van den Bergh の記述
+\cite[arXiv v3, Lemma 7.3 の証明]{VdB2011} である。
+命題~\ref{prop:first-orbit-object} が、反 Serre Hilbert 多項式と例外性から
+rank one torsion-free な最初の軌道対象を圏内で一意に定めるため、
+この既知の関係式を平方根の選択によらない二行列判定に使える。
 
 \subsection{相対モジュライ別稿との分担}
 

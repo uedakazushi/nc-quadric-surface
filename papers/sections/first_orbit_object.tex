@@ -62,11 +62,18 @@ $\Ext^2(L,M)$ の少なくとも一方は非零である。
 実際、\ref{lem:sections-monic} の証明と同じく、商圏で非零となるため
 商圏で同型となり、核は torsion-free 性によって零である。
 従って $\Hom(\OO,t^n M)\hookrightarrow\Hom(\OO,t^{n-1}L)$ を得る。
-ここで $\dim\Hom(\OO,t^n M)=\chi(\OO,t^n M)$ は $n\gg0$ で成り立つ。
-定理~\ref{thm:normal-helix} の証明末尾の自由被覆の議論を偶数項に適用すれば
-$\Ext^1(t^{-n}\OO,M)=0$ を得る。
-また $\Ext^2(t^{-n}\OO,M)=\Hom(M,t^{-n-1}\OO)^*=0$ は、
-$M$ の自由被覆と負次数切断の消滅から従う。
+ここで任意の $X\in\cC$ に対し $n\gg0$ で
+$\dim\Hom(\OO,t^n X)=\chi(\OO,t^n X)$ となることを確認する。
+命題~\ref{prop:reconstruction} により、$X$ には $s^j\OO$ の有限直和からの全射がある。
+同命題の負次数切断の消滅から $\Hom(X,t^{-n-1}\OO)=0$、従って
+Serre 双対性により $\Ext^2(t^{-n}\OO,X)=0$ である。
+その全射を $P\twoheadrightarrow X$、核を $N$ とする。
+定理~\ref{thm:normal-helix} の geometric helix の偶数項を取ると、
+$n\gg0$ では $t^{-n}\OO$ が $P$ の各直和因子より前にあるので
+$\Ext^1(t^{-n}\OO,P)=0$ である。
+よって $\Ext^1(t^{-n}\OO,X)$ は $\Ext^2(t^{-n}\OO,N)$ に埋まり、
+後者も $N$ に上の議論を適用して $n\gg0$ で消える。
+大域次元は二なので、これで求めた次元と Euler 特性の一致が従う。
 よって上の単射は $(2n+2)^2\le (2n)^2$ を与え、矛盾する。
 従って $\Hom(L,M)$ に非零射があり、同じ理由でこれは単射である。
 余核の $K_0$ 類は零である。

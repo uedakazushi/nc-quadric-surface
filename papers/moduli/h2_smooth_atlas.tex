@@ -452,16 +452,40 @@ scheme-theoretic な因数分解を与えることを使う
 この結論に、$\mathfrak N^{\mathrm{pres}}\to\mathfrak N$ の相対全忠実性や同値は用いない。
 \end{proof}
 
-\begin{remark}[非被約 test 上で境界に属する条件]
-$\mathfrak N$ は reduced induced closed substack である。
-非被約な test $T\to\mathfrak H_2$ が $\mathfrak N$ を経由することは、
-全幾何 fiber が noncubic であることだけからは従わない。
-上の smooth chart では、前者は $\det M=\det N=0$ が
-$\OO_T$ の元として実際に成立することを要求する。
-行列式が非零の冪零元となる横断的な Artin 変形は、閉 fiber が noncubic でも境界には属さない。
-また本定理は reduced boundary の正則埋込みを証明するものであり、
-それ以外の候補 functor に非被約構造を無条件に与える主張ではない。
-\end{remark}
+\begin{corollary}[平方零変形の境界への因数分解]
+\label{cor:noncubic-boundary-conormal-test}
+$T_0\hookrightarrow T$ をイデアル $I$ による平方零肥厚とする。
+族 $x:T\to\mathfrak H_2$ の制限が
+$x_0:T_0\to\mathfrak N$ を経由するとき、自然な準同型
+\[
+ \nu(x):x_0^*(\mathcal I/\mathcal I^2)\longrightarrow I,
+ \qquad \mathcal I=\mathcal I_{\mathfrak N/\mathfrak H_2}
+\]
+が定まり、$x$ が $\mathfrak N$ を経由する必要十分条件は $\nu(x)=0$ である。
+前定理の共通 chart で行列式線束を自明化すれば、その二成分は
+$x^*(\det M),x^*(\det N)\in I$ である。
+任意の境界の $k$-点で、全ての法ベクトルは
+$k[\varepsilon]/(\varepsilon^2)$ 上の実際の族で実現される。
+\end{corollary}
+\begin{proof}
+$\mathcal I$ の局所切断の引戻しは $I$ に入る。
+$I^2=0$ だからこの引戻しは $\mathcal I^2$ を消し、係数は
+$\OO_{T_0}$ を通じて作用する。これが $\nu(x)$ であり、
+閉部分への因数分解の普遍性が消滅判定を与える。
+$\mathfrak N_U=V(\det M,\det N)$ のイデアルは正則列で生成されるので、
+二つの生成元の剰余は conormal 束を自明化する。
+枠変更で各行列式は単元倍されるが、$\nu(x)$ 自体は内在的な
+イデアルの引戻しであり、任意の chart で同じ消滅判定を与える。
+
+幾何点を共通 smooth chart $U$ の $k$-点 $u\in D_U$ に持ち上げる。
+$D_U$ と $U$ はともに $k$ 上 smooth で、閉埋込みは正則であるから、
+接空間から二次元の法空間への写像は全射である。
+例えば自明化した法座標 $(1,0)$ を持つ接ベクトルを
+$\operatorname{Spec}k[\varepsilon]/(\varepsilon^2)\to U$ として表せば、
+二行列式の値は $(\varepsilon,0)$ となる。
+$U\to\mathfrak H_2$ は実際の相対族を与え、その唯一の幾何 fiber は
+noncubic であるが、$\nu(x)\ne0$ なのでこの族は境界を経由しない。
+\end{proof}
 
 \subsection{framed 実現空間と ambient 内の非開性}
 
