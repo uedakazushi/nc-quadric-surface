@@ -4,21 +4,17 @@
 
 O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/QPの比較。
 
-2026-11-29 / v1.87。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
+2026-11-29 / v1.88。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
 
 ## Cloud Codexの開始点
 
-[公表工程表](PUBLICATION_ROADMAP.md)が完成条件D1–D6と現在の判定・実行課題R1–R5の正本。[CLOUD_CODEX.md](CLOUD_CODEX.md)に起動依頼文、環境準備、検証、保存・中断時の再開手順を置く。目標は、研究価値を最大化しながら、証明と一次資料比較を備えた日本語公表候補版をmainに保存すること。現在は候補版未完成であり、環境整備・数学の完成・共同研究の公表合意を区別する。
-
-既知の誤りがなければR1の中心依存と公表単位の確定から始め、R2の文献比較を並行する。強化研究R3/R4は得られた証拠に応じて選び、独立な編集・公表準備を止めない。完了条件を満たすまで、研究・編集・検証・保存・次課題の選択を繰り返す。
+[公表工程表](PUBLICATION_ROADMAP.md) に D1–D6 の判定と根拠をまとめる。2026-11-29 の対象は A v1.74、B v0.47、C v4.73。[起動・再現手順](CLOUD_CODEX.md)は同じリポジトリのルートから使える。
 
 ## 到達点と次の課題
 
-**研究価値の最大化を最優先に、公表へ向けた研究と編集を進める。** [公表工程表](PUBLICATION_ROADMAP.md) に、中心結果の点検、価値を高める研究、原稿構成、証明・再現資産、最終稿、公表手続の各工程と達成条件を記す。課題順と論文の分割・統合は進展に応じて見直す。
+A は構造対象を保つ体上の同値を二行列で判定する。B は相対族と全同型の降下を扱い、一致根対上で四つの生成元直線を並べ替えても canonical 偏極を判定できることを示す。C は有限窓からの復元と実現可能開を通じて良モジュライを構成する。滑らかな正則半単純楕円開では二つの分岐因子が異なる二捩れ条件に対応し、一方だけを満たす一般点の慣性も区別できる。[証明と範囲](notes/research_notes.md#論文の責任範囲と検証を要する依存)・[一次資料との比較](notes/literature.md)
 
-現行成果は、A の全 pointed exact 分類、B の内在的相対モジュライと境界・標識忘却の障害、C の相対 AS/avatar/QP 比較と全 H2 の good moduli・spectral 幾何である。原稿内の証明と、今回の点検・計算・組版・新規性確認は区別する。
-
-Bには、一致根対を通る正規形上の偏極回収式を追加した。Cには、良モジュライ上の ruling 忘却の二分岐成分、特殊点の長さ4のfiber、中央開の横断A1型を追加し、序論を再構成した。次は原稿間の証明依存と一次資料との差を閉じ、枠依存の解消、分岐の大域座標と既存自己同値記述の対応、最終編集を進める。一般枠・cubic横断方向の全解決は一律の公表条件にしない。詳細な証明と未解決範囲は [研究方針](00_research_plan.md)・[研究ノート](notes/research_notes.md) を参照する。
+公表単位はこの三稿とする。共同研究者による著者・謝辞・英文化・外部公表の判断は別段階に置く。一般の関係式枠での偏極回収と全特異層の分類は発展課題である。
 
 ## 公表用原稿
 
@@ -63,7 +59,17 @@ python3 scripts/check.py all --manuscript papers/nc-quadric-surface-avatar.tex
 
 のように指定する。Aの既定原稿は papers/nc-quadric-surface.tex。出力は build/ 内の同名PDF・synctex.gz。VS Codeではリポジトリのルートを開き、LaTeX Workshopから主原稿または対応するroot指定のある分割節を組版する。macOSではMacTeXの /Library/TeX/texbin を既存設定が補う。papers/ に移動して別のlatexmk設定を誤用しない。
 
-2026-11-29に、A v1.73（79頁）、B v0.46（249頁）、C v4.72（416頁）のLuaLaTeX・SyncTeX、三稿の参照、新しい二検算と既存pencil検算を確認した。追加節・序論・書誌等の代表22頁を表示確認した。[検証範囲と環境](notes/research_notes.md#公表に向けた編集と再現)を参照する。
+公表候補版の全計算を再現するときは、Python 3.12 の仮想環境に通常依存と NumPy・Numba を入れ、assert を有効にして次を実行する。通常 suite の48本に加え、ここには接空間・二次変形・有限窓等の13本が含まれる。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt numpy==2.3.5 numba==0.68.1
+for source in computations/*.py; do
+  .venv/bin/python "$source" || exit 1
+done
+```
+
+原稿ごとの頁・表示点検・検算の範囲は[研究ノート](notes/research_notes.md#公表に向けた編集と再現)に記す。
 
 checkerのPASS/FAIL/SKIPは実行した検査の結果のみを示す。Cのビルド再現、計算・文献照合は研究ノートに記載する。Cで用いる四層分類と相対再埋め込み・並進は本文で証明する。PDF・組版中間物・環境キャッシュは追跡しない。
 
