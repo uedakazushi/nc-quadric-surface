@@ -1,0 +1,218 @@
+% !TeX root = ../nc-quadric-surface-moduli.tex
+% 2026-11-29 / v1.0
+\section{一致根対の正規形における偏極の関係式座標}
+\label{sec:noncubic-polarization-coordinates}
+
+定理~\ref{thm:polarization-inertia-open} の逆写像は、反 Serre 関手を
+回収する内在的な構成で与えられた。本節では、そのうち noncubic の
+一致根対を通る\emph{指定した正規形と次数一の枠}に制限し、
+余分な偏極を元の Grassmann 関係式の一成分から回収する。
+任意の枠や cubic に横断する変形に対する回収式は、ここでは主張しない。
+
+\begin{proposition}[正規形 slice の代数的な偏極方程式]
+\label{prop:noncubic-polarization-coordinate}
+$k$ を標数零代数閉体とし、
+\[
+ A=k[\alpha,\gamma,q,q^{-1},(1-4\alpha\gamma)^{-1}]
+       /\bigl((q^2-1)\alpha,(q^2-1)\gamma\bigr),
+ \qquad T=\operatorname{Spec}A
+\]
+と置く。$T$ 上で
+\[
+ B=A[u,v]\langle c,d\rangle/
+       (c^2-uv,\ d^2-\alpha u^2-uv-\gamma v^2)
+\]
+を取り、$R=(B^{(2)})^\iota$ の積を
+$a\circ b=a\,\iota^{\deg_R a}(b)$ とする。
+ここで $\iota$ は $u,v$ を固定し、$c,d$ の符号を変える。
+\[
+ \sigma_q(u)=qu,\quad \sigma_q(v)=q^{-1}v,
+ \quad\sigma_q(c)=c,\quad\sigma_q(d)=d
+\]
+による\emph{右} Zhang twist
+$a*_q b=\sigma_q^{\deg_R b}(a)\circ b$ の関係空間を $J_q$ とする。
+式~\eqref{eq:noncubic-nine-generators} の九つの枠と
+式~\eqref{eq:noncubic-25-pivots} の二十五の pivot を用いると、次が成り立つ。
+\begin{enumerate}
+\item $J_q$ は同じ Grassmann affine cell $\mathcal C$ 内にあり、
+$T\to X_3\cap\mathcal C$ は局所閉埋込みである。
+\item 非 pivot 語 $e_i\otimes e_j$ の係数が一となる正規化関係を
+$r_{ij}$ と書くと、そのうち二つは
+\[
+ \begin{aligned}
+ r_{p_0x_1}
+   &=p_0\otimes x_1+q^{-1}x_0\otimes p_1,\\
+ r_{q_0q_0}
+   &=q_0\otimes q_0+q^{-1}
+       (\alpha x_0\otimes x_0+x_0\otimes x_1
+                              +\gamma x_0\otimes x_2).
+ \end{aligned}
+ \tag{NC-pol}\label{eq:noncubic-polarization-relations}
+\]
+$r_{p_0x_1}$ の $x_0\otimes p_1$ 係数を $\lambda$、
+$r_{q_0q_0}$ の $x_0\otimes x_0$、$x_0\otimes x_2$ 係数を
+$\xi,\eta$ とすれば、関係式から
+\[
+ q=\lambda^{-1},\qquad
+ \alpha=\xi/\lambda,\qquad \gamma=\eta/\lambda
+ \tag{NC-rec}\label{eq:noncubic-polarization-recovery}
+\]
+と回収できる。
+\item この族における canonical 反 Serre 実現の逆像は、
+任意の非被約 test 上でも $\lambda-1=0$ という一つの関係式座標で
+scheme-theoretic に切り出される。$q+1$ が可逆な近傍では $T$ の方程式は
+\[
+ (\lambda-1)\alpha=(\lambda-1)\gamma=0
+ \tag{NC-branches}\label{eq:noncubic-polarization-algebraic-branches}
+\]
+となる。二つの被約既約成分は $\lambda=1$ と $\alpha=\gamma=0$ であり、
+canonical 成分は前者である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\sigma_q$ が $d^2=\alpha u^2+uv+\gamma v^2$ を保つ条件は
+\[
+ (q^2-1)\alpha=(q^{-2}-1)\gamma=0.
+\]
+$q$ は単元なので、これは $A$ の二つの関係に同値である。
+$c^2=uv$ は常に保たれる。従って $\sigma_q$ は $A$ 上の自己同型であり、
+$\iota$ と可換する。この検証は係数の被約性を用いない。
+二形式はともに非退化なので、定理~\ref{thm:noncubic-relative-effectivity}
+によって $T$ 上の実際の相対 noncubic $\HHstack$ 族を得る。
+系~\ref{cor:noncubic-relative-orbit-hom} の相対軌道 Hom と
+命題~\ref{prop:noncubic-antiserre-descent} の降下表示により、
+その反 Serre 環は $R$ と同定される。
+ここでは二形式の順序と $u\wedge v$ を固定しているため、
+同変降下に現れる交換符号線束と行列式線束は自明化されている。
+また $\sigma_q$ はこの順序と $u\wedge v$ を保つ。
+右 Zhang twist の全次数平坦性・二次表示・pointed tails 同値は
+命題~\ref{prop:antiserre-polarization-family} の同じ構成から従う。
+特に $J_q=(\sigma_q^{-1}\otimes1)J_1$ は $X_3$ の点を与える。
+
+九つの生成元における $\sigma_q$ の重みは、記載した順序で
+\[
+ (2,0,-2,1,-1,1,-1,0,0)
+\]
+である。二十五の pivot 積は、元の符号付き PBW 基底元に
+左因子の重みに対応する $q$ の冪を掛けたものになる。
+従って pivot minor は符号付きの $q$ の冪であり、$A$ 上可逆である。
+残る積の正規化係数は、$\alpha,\gamma,q,q^{-1}$ の多項式となる。
+
+二つの関係は実際の積から確認できる。例えば
+\[
+ \begin{aligned}
+ p_0*_q x_1&=q u^2vc,&
+ x_0*_q p_1&=-q^2u^2vc,\\
+ q_0*_q q_0&=-q u^2(\alpha u^2+uv+\gamma v^2),&
+ x_0*_q x_i&=q^2u^{4-i}v^i\quad(0\le i\le2).
+ \end{aligned}
+\]
+いずれも $\iota$ は右因子に、$\sigma_q$ は左因子に作用している。
+これで~\eqref{eq:noncubic-polarization-relations} と
+回収式~\eqref{eq:noncubic-polarization-recovery} を得る。
+
+局所閉埋込み性を全係数環にわたって確認する。
+$\mathcal C$ 上の同じ三座標を $\lambda,\xi,\eta$ とし、
+\[
+ \mathcal C^\circ
+ =D\bigl(\lambda(\lambda^2-4\xi\eta)\bigr)\subset\mathcal C
+\]
+を取る。$T$ はこの開部分に入る。
+その座標環から $A$ への準同型の像は、回収式により
+$\alpha,\gamma,q,q^{-1}$ を含む。さらに
+$(\lambda^2-4\xi\eta)^{-1}\lambda^2$ の像が
+$(1-4\alpha\gamma)^{-1}$ なので、この準同型は全射である。
+従って $T\to\mathcal C^\circ$ は閉埋込みである。
+この証明は、幾何点上の単射性だけから埋込みを結論していない。
+
+canonical 実現の条件は定理~\ref{thm:polarization-inertia-open} により、
+$\sigma_q$ が $R_1$ 上に定める射影行列が恒等となることに等しい。
+その行列は
+\[
+ \operatorname{diag}(q^2,1,q^{-2},q,q^{-1},q,q^{-1},1,1)
+\]
+である。恒等な射影行列を表すには、第二対角成分が一であることから
+全成分が一でなければならず、第四成分を見れば $q=1$ となる。
+逆も明らかである。この議論は任意の底環上で成立し、したがって
+$T\times_{X_3}X_{\mathrm{as}}=V(q-1)=V(\lambda-1)$ を得る。
+
+最後に $q+1$ が可逆なら、$(q^2-1)\alpha=(q^2-1)\gamma=0$ は
+$(q-1)\alpha=(q-1)\gamma=0$ に同値である。
+$\lambda-1=-q^{-1}(q-1)$ により
+式~\eqref{eq:noncubic-polarization-algebraic-branches} となる。
+局所化前の多項式環で
+\[
+ ((\lambda-1)\alpha,(\lambda-1)\gamma)
+       =(\lambda-1)\cap(\alpha,\gamma)
+\]
+であり、表示した二素イデアルは上の局所化後も残る。
+これが二つの被約成分と、その canonical 成分の記述を与える。
+\end{proof}
+
+\begin{corollary}[生成元のスカラー再規格化を許す認識式]
+\label{cor:noncubic-polarization-diagonal-frame}
+前命題の正規形において九つの生成元をそれぞれ任意の単元倍に
+取り換えても、二つの正規化関係から偏極を回収できる。
+$r_{x_1p_0}$ の $x_0\otimes p_1$ 係数を $\mu$ とすると、
+\[
+ q=-\lambda/\mu,\qquad
+ T\times_{X_3}X_{\mathrm{as}}=V(\lambda+\mu).
+\]
+この式は生成元の独立なスカラー再規格化に不変である。
+同値な条件は、ラベル付きの二生成元 $p_0,x_1$ が反可換、すなわち
+\[
+ p_0\otimes x_1+x_1\otimes p_0\in J_q
+\]
+となることである。
+\end{corollary}
+\begin{proof}
+指定の枠では $x_1*_q p_0=-u^2vc$ なので
+\[
+ r_{x_1p_0}=x_1\otimes p_0-q^{-2}x_0\otimes p_1,
+ \qquad \mu=-q^{-2}.
+\]
+従って $-\lambda/\mu=q$ かつ
+$\lambda+\mu=q^{-2}(q-1)$ である。
+生成元への対角変換 $g(e_i)=d_i e_i$ を関係空間の両因子へ作用させると、
+$\lambda,\mu$ はともに
+$d_{x_0}d_{p_1}/(d_{p_0}d_{x_1})$ 倍となる。
+よって比と和の消滅条件は変わらない。
+また $r_{p_0x_1}+r_{x_1p_0}$ の pivot 成分が
+$(\lambda+\mu)x_0\otimes p_1$ なので、最後の条件も同値である。
+この議論はラベル付き生成元直線を保つ枠変更に限り、
+一般の $\operatorname{PGL}_9$ 変換に対する認識式とは区別する。
+\end{proof}
+
+\begin{example}[閉 fiber では見えない偏極]
+\label{ex:noncubic-nilpotent-polarization-coordinate}
+$k[\varepsilon]/(\varepsilon^2)$ 上で
+$\alpha=\varepsilon,\gamma=0,q=1+\varepsilon$ と取る。
+これは $T$ の点であり、閉 fiber の関係式は canonical である。
+一方、回収座標は $\lambda=1-\varepsilon$ なので、
+この test 全体は canonical 部分を経由しない。
+式~\eqref{eq:noncubic-polarization-relations} は
+\[
+ r_{p_0x_1}=p_0\otimes x_1+(1-\varepsilon)x_0\otimes p_1
+\]
+となり、余分な偏極を一次の係数として直接検出する。
+\end{example}
+
+\begin{remark}[形式模型との関係と残る範囲]
+$(\alpha,\gamma,q)=(0,0,1)$ での完備局所環は
+\[
+ k[[\alpha,\gamma,s]]/(s\alpha,s\gamma),\qquad s=\lambda-1
+\]
+である。これは系~\ref{cor:coincident-polarized-inertia-branches} の
+形式慣性に現れる、noncubic 正規形とトーラス偏極の二成分を
+明示的な関係式の族で実現する。$z=\log q$ とすると
+$s=\exp(-z)-1$ は $z$ の単元倍である。
+この結果は、固定した九つの枠を失った任意の $X_3$ 点から
+正規形を選ぶ操作や、cubic に横断する二方向の回収式を与えるものではない。
+次の認識課題は、それらの方向を含む実際の affine 近傍で
+同じ回収を構成し、枠変更に対する整合性を証明することである。
+
+\path{computations/verify_noncubic_polarization_coordinates.py} は、
+全八十一積の正規化行列、二つの回収式、Zhang 関係式の変換を
+記号係数上で検算する。これは上の証明における有限行列の検算であり、
+全 $X_3$ の認識や AS 正則性の独立証明を意味しない。
+\end{remark}

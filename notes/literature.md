@@ -46,9 +46,13 @@ Van den Bergh [arXiv v3](https://arxiv.org/pdf/0807.3753v3) Theorem 5.5.10 は�
 
 ## 二対称形式pencilの不変式定理（Cの明示good moduliの入力）
 
-Bhargava–Gross–Wang, *Arithmetic invariant theory II: Pure inner forms and obstructions to the existence of orbits*, in *Representations of Reductive Groups*, Progress in Mathematics **312** (2015), pp. 139–171, §4.2, DOI [10.1007/978-3-319-23443-4_5](https://doi.org/10.1007/978-3-319-23443-4_5), [著者版PDF](https://www.math.uwaterloo.ca/~x46wang/Papers/AIT2.pdf), arXiv:1310.7689。**一次PDFの第14頁（節4.2）を確認**：SL_n が二つの対称n×n形式に作用する不変式環は、二形式のdeterminant pencilの n+1 係数で自由に生成される。本研究でn=4を用いる。SO4上の直交第一基本定理で二つの4×4行列をGram二形式へ移し、common character χ0 の重量零条件を抽出して orderedの五生成・一関係と unorderedの四生成多項式環を得る。これは**先行文献にある不変式定理**と、Cでの**新しい適用（全H2の具体的半不変式環・中央chart）**を区別するための参照である。関連証明は [CのGram pencil節](../papers/quiver-avatar/global_h2_invariant_hull.tex)。
+Bhargava–Gross–Wang, *Arithmetic invariant theory II: Pure inner forms and obstructions to the existence of orbits*, in *Representations of Reductive Groups*, Progress in Mathematics **312** (2015), pp. 139–171, §4.2, DOI [10.1007/978-3-319-23443-4_5](https://doi.org/10.1007/978-3-319-23443-4_5), [著者版PDF](https://www.math.uwaterloo.ca/~x46wang/Papers/AIT2.pdf), arXiv:1310.7689。2026-11-29に一次著者版の印字pp.13–14、§4.2の冒頭を再照合した。標数は2でなく、SL_nによる二つの対称形式の全不変式環が、determinant pencilのn+1係数で自由生成される。この環の主張と、同節Theorem 6の正則半単純fiberの単一軌道性を区別する。Cは標数零・n=4を使い、双対表現との差を逆転置で吸収する。
 
-各項目に資料確認日を記す。2026-11-25（日本時間）、v2.15。現行三論文A/B/Cに対応する一次資料比較。
+SO4の第一基本定理から二つの行列をGram二形式へ移し、共通指標χ0の釣合い条件を抽出してordered五生成一関係とunordered四生成を得る部分は [CのGram pencil節](../papers/quiver-avatar/global_h2_invariant_hull.tex) に証明がある。2026-11-29の指定範囲の点検では、この半群表示・交換作用・同一指標による飽和と一次入力の適用を確認した。全相対heart認識の再監査は含めない。
+
+[Ruling射の節](../papers/quiver-avatar/global_h2_ruling_discriminant.tex) の二次Veronese、分岐二成分、唯一の非平坦点の長さ4のfiber、中央開の横断A1型は、この環から本稿内で直接導く幾何的帰結である。古典的不変式定理の新発見とも、これらの帰結について網羅的な新規性確認が済んだとも主張しない。
+
+各項目に資料確認日を記す。2026-11-29（日本時間）、v2.16。現行三論文A/B/Cに対応する一次資料比較。
 以下で「確認」は記載箇所の本文・仮定の照合を意味し、外部論文の全証明を独立に再検証したという意味ではない。
 
 ## C v4.68の全相対比較で使う一次文献

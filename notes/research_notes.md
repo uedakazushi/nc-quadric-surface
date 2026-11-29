@@ -1,14 +1,46 @@
 # 現行研究ノート：O-marked 非可換 quadric
 
-2026-11-25 / v1.81（A v1.72、B v0.45、C v4.71）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
+2026-11-29 / v1.82（A v1.73、B v0.46、C v4.72）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
 
-## 三次表示空間での反Serre偏極の認識
+## 関係式座標での反Serre偏極の認識
 
-任意の局所有限型基底 $S$ 上の三次表示について、canonical 点とその pointed Zhang twist を含む開集合 $S_W$ がある。次数移動 $F$ と内在的 $t=S^{-1}[2]$ の差 $Ft^{-1}$ が構造対象を保つ自己同値となる。非恒等 twist の Artin 変形でも、閉 fiber の Koszul 性と三次平坦性から全次数平坦性が従う。表示環を全軌道環として回収し、構造対象の例外性で特別化した pointing を持ち上げる。これにより幾何点上の単射が非被約基底を含む開埋込みへ強まる。[定理28.12と系28.13](../papers/moduli/h2_smooth_atlas.tex)
+[慣性開の定理](../papers/moduli/h2_smooth_atlas.tex) は、canonical 点と pointed Zhang twist を含む三次表示空間の開を、構造対象を保つ自己同値の慣性と同定する。次数移動 $F$ と反Serre $t=S^{-1}[2]$ の差 $Ft^{-1}$ が偏極のずれを表し、$X_{\mathrm{as}}$ は恒等切断となる。これは全体の局所閉性の原稿証明であり、下の係数計算はこの定理を入力とする。
 
-この開上で階数24の窓の和を $T$ とすると、表示次数移動は $\mathbf R\operatorname{Hom}(T,F(T))$ で実現される。$X_{\mathrm{as}}$ は慣性の単位元の閉条件である。一致根対の canonical 点では、$H_{\mathrm{eq}}$ による商の形式座標でイデアルは $(za,zc)=(z)\cap(a,c)$。余分な偏極の一次方向は $z$ であり、境界の二方向との混合二次項が障害を与える。九生成の単項式例では二・三・四次の次元が $25,49,98$ となり、三次の階数条件だけで開近傍を全体に広げることはできない。[系30.21](../papers/moduli/noncubic_boundary_comparison.tex)・[固定点方程式と語数の検算](../computations/verify_noncubic_boundary.py)
+**具体的な到達点。** [Bの正規形座標節](../papers/moduli/noncubic_polarization_coordinates.tex) の `prop:noncubic-polarization-coordinate` と `cor:noncubic-polarization-diagonal-frame` で、$f_1=uv$, $f_2=\alpha u^2+uv+\gamma v^2$、$\sigma_q(u,v,c,d)=(qu,q^{-1}v,c,d)$ の族を扱う。基底は
 
-数学検査 `python3 scripts/check.py math` で上のイデアルの消去、単項式例の次元を確認した。既存の `verify_antiserre_polarization.py` も実行し、一致根対での非自明な twist の接方向を再確認した。三稿の相互参照と LuaLaTeX の最終ログ・SyncTeX を検査した。A v1.72 は79頁、B v0.45 は246頁、C v4.71 は410頁。Bの218–220頁と236頁は画像化して確認した。
+$$
+T=\operatorname{Spec}k[\alpha,\gamma,q^{\pm1},(1-4\alpha\gamma)^{-1}]/((q^2-1)\alpha,(q^2-1)\gamma).
+$$
+
+固定した九生成元・二十五pivotの関係式から三係数 $\lambda,\xi,\eta$ を読み、$q=\lambda^{-1}$, $\alpha=\xi/\lambda$, $\gamma=\eta/\lambda$ と回収する。局所化した Grassmann cell からの座標環準同型は全射なので、族は非被約構造を含めて局所閉埋込みである。同じpivotに対するもう一つの係数 $\mu=-q^{-2}$ を使えば、$q=-\lambda/\mu$ と canonical 条件 $\lambda+\mu=0$ は九生成元の独立なスカラー変更に不変となる。指定した二直線の反可換性としても記述できる。
+
+$q+1$ が可逆な近傍での方程式は $((\lambda-1)\alpha,(\lambda-1)\gamma)=(\lambda-1)\cap(\alpha,\gamma)$。これにより [一致類の形式二成分](../papers/moduli/noncubic_boundary_comparison.tex) を実際の関係式族で実現する。$\alpha=\varepsilon,\gamma=0,q=1+\varepsilon$（$\varepsilon^2=0$）は、閉fiberでは見えない偏極を $\lambda=1-\varepsilon$ で検出する例である。
+
+**検証の範囲。** 2026-11-29に証明を別の読解でも点検し、右Zhang規約、相対effectivityと軌道環同定への依存、座標環の全射、scheme-theoretic恒等条件、対角枠変更の式を確認した。[記号検算](../computations/verify_noncubic_polarization_coordinates.py) は全81積・25pivot（行列式は $\pm q^8$）・全56関係、回収式・双対数例を確認する。今回実行してPASS。全慣性開の定理の新たな独立証明、全次数AS正則性の認証、形式証明、包括的新規性確認ではない。
+
+**未解決と次の一手。** 一般の $\mathrm{PGL}_9$ 枠からこの正規形とラベル付き直線を回収すること、および cubic に横断する二方向を含む実際の affine 近傍での認識は残る。次はラベル付き直線を有限乗法から内在的に特徴付け、今回の対角枠不変式がどこまで降下するか調べる。三次の階数条件だけでは不十分な単項式例（次数2,3,4の次元25,49,98）は引き続き [既存節](../papers/moduli/noncubic_boundary_comparison.tex) に保持する。
+
+## Ruling忘却の良モジュライ上の分岐
+
+[Cの新しい節](../papers/quiver-avatar/global_h2_ruling_discriminant.tex) は、既存の全半不変式環から、順序付き／非順序の良モジュライの射を具体化する。二次Veroneseにより、**スキームとして** $\mathbb P(2,2,3,4)\simeq\mathbb P(1,1,2,3)$。$a=A_2,b=B_2,d=D_4,e=C_3^2,v=X_3^2-Y_3^2$ と置くと、有限次数二の射は
+
+$$
+v^2=e(e-4ad),\qquad \deg(a,b,d,e,v)=(1,1,2,3,3)
+$$
+
+で記述される。$p_d=[0:0:1:0]$ 以外で有限平坦、分岐は $e=0$ と $e-4ad=0$。$p_d$ は noncubic の $\chi=0$ で、ファイバー環は $k[\epsilon_1,\epsilon_2,\epsilon_3]/(\epsilon_i\epsilon_j)$、長さ4である。$q_*\mathcal O=\mathcal O\oplus\mathcal O(-3)$ の第二因子がこの点で可逆でないことが非平坦性の理由となる。
+
+中央開 $M_0$ での二分岐因子の交差は、noncubic 曲線 $a=e=0,d\ne0$ と、二つのcubic開に入る曲線 $d=e=0,a(b-2a)\ne0$ の非交和である。前者の $\chi\ne0$ と後者では、始域に横断 $A_1$ 型 $k[[t,x,y,z]]/(xy-z^2)$ が現れる。スタック上の有限エタールruling被覆、良モジュライ上の分岐、非被約逆像、被約境界の同型を区別する。重み付き射影スタックの同型や、全H2のcoarse moduliの存在は主張しない。
+
+**検証の範囲。** 2026-11-29に、元の不変式環のbalanced半群、ruling交換、共通指標の飽和を指定範囲で点検した。BGW §4.2 の全不変式環定理を一次資料で再照合した（[文献ノート](literature.md#二対称形式pencilの不変式定理cの明示good-moduliの入力)）。新節のVeronese、正規性、有限平坦部分、$\mu_2$不変式による長さ4のfiber、横断$A_1$の証明を別読解で確認。[新検算](../computations/verify_global_h2_ruling_discriminant.py) と [既存pencil検算](../computations/verify_global_h2_pencil_invariants.py) を実行してPASS。全相対heart認識 $\mathfrak H_2=[V_{\mathrm{cross}}/H]$ の依存証明全体の再監査や、帰結の網羅的新規性確認ではない。
+
+**今後の価値の高い問い。** 二つの分岐成分とcubic側の交差曲線を、ruling交換を実現する自己同値とその法表現で説明する。既存のOU比較との重複を先に照合し、計算済みの二重被覆を別名で再提示するだけの課題にしない。全平方根／ambient忘却の群oidは別の課題として扱う。
+
+## 公表に向けた編集と再現
+
+[工程表](../PUBLICATION_ROADMAP.md) は研究価値の最大化を固定し、工程・本数・課題順を可変とする。Cの序論は有限foundationからの再構成、表示比較と慣性、内在的good moduliの三主題に整理した。後段の相対認識定理と矛盾する旧い未完成表現を訂正し、各適用条件とcanonical像の限定を保持した。A/B/Cに生成AIの利用を明記したが、人間の確認や外部査読が完了したとは記していない。
+
+三稿の相互参照・引用キー・root指定のソース検査を実行してPASS。今回の新節を含むLuaLaTeX組版は検証中であり、完了結果を本項に置き換える。既存の正常な `.latexmkrc` と VS Code設定は保持する。
 
 ## 可換二次曲面と古典ポテンシャルの四重射
 

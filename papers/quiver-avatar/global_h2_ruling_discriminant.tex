@@ -1,0 +1,245 @@
+% !TeX root = ../nc-quadric-surface-avatar.tex
+% 2026-11-29 / v1.0. Good moduli 上の ruling 射とその分岐。
+
+\subsection{Ruling を忘れる良モジュライ射の分岐と非平坦点}
+\label{subsec:qa-global-h2-ruling-discriminant}
+
+スタック上の ruling の選択は有限エタール二重被覆であるが、
+その良モジュライ空間への像は特殊点で分岐する。
+前項の全半不変式環から、この差を方程式で記述できる。
+以下の重み付き射影空間はすべて $\operatorname{Proj}$ による
+\emph{スキーム}であり、重み付き射影スタックではない。
+
+\begin{proposition}[二次Veroneseとruling射の大域方程式]
+\label{prop:qa-ruling-veronese-double-cover}
+定理~\ref{thm:qa-global-h2-full-semiinvariant-ring} の環に対し、
+二次Veroneseの次数を半分にし、
+\[
+ a=A_2,\qquad b=B_2,\qquad d=D_4,\qquad
+ e=C_3^2,\qquad v=X_3^2-Y_3^2
+\]
+と置く。このとき次数付き環の表示は
+\[
+ R_H^{(2)}=k[a,b,d,e],\qquad
+ R_G^{(2)}=
+   \frac{k[a,b,d,e,v]}{\bigl(v^2-e(e-4ad)\bigr)},
+ \qquad \deg(a,b,d,e,v)=(1,1,2,3,3).
+ \tag{RV}\label{eq:qa-ruling-veronese-rings}
+\]
+従ってスキームとして
+\[
+ \operatorname{Proj}R_H\simeq\mathbb P(1,1,2,3),
+ \qquad
+ \overline q:\operatorname{Proj}R_G
+       \longrightarrow\mathbb P(1,1,2,3)
+\]
+という有限な次数二の射を得る。$\operatorname{Proj}R_G$ は正規であり、
+この射はその関数体における標的の正規化である。
+deck 対合は $v\mapsto-v$ である。
+
+既存の開 $M$ に制限した射を
+\[
+ q:M^{\mathrm{rul}}\longrightarrow M
+\]
+と書くと、$M^{\mathrm{rul}}=\overline q^{-1}(M)$ であり、
+$q$ はスタック上の ruling 忘却が良モジュライへ誘導する射である。
+この表示において中央開と noncubic 閉曲線は
+\[
+ M_0=D_+(\delta),\qquad
+ \delta=\bigl(d+4a(b-2a)\bigr)^2-4(b-2a)e,
+ \qquad
+ \overline N=V_+(a,e)\cap D_+(d),\quad
+ \chi=\frac{b^2}{4d}.
+ \tag{RN}\label{eq:qa-ruling-veronese-boundary}
+\]
+\end{proposition}
+\begin{proof}
+$R_H$ の奇数次数部分は $C_3R_H^{(2)}$ であり、
+偶数次数部分は $A_2,B_2,D_4,C_3^2$ で自由に生成される。
+一方、既存の表示
+$R_G=R_H\oplus X_3R_H$ において $X_3$ の次数は三である。
+従ってその偶数次数部分は
+\[
+ R_G^{(2)}=R_H^{(2)}\oplus (C_3X_3)R_H^{(2)}.
+\]
+$v=2C_3X_3-C_3^2$、$X_3Y_3=A_2D_4$ より
+\[
+ v^2=(X_3+Y_3)^2\bigl((X_3+Y_3)^2-4X_3Y_3\bigr)
+     =e(e-4ad).
+\]
+標数零で二が可逆なので、この変数変換は表示した自由階数二代数を与える。
+Veroneseを取っても $\operatorname{Proj}$ は変わらず、
+有限な次数付き拡大から有限射 $\overline q$ を得る。
+$b\ne0$ の affine chart で $e(e-4ad)$ は関数体の平方ではない。
+実際、互いに異なる既約因子 $e,e-4ad$ がともに一位の付値を持つ。
+従って関数体の拡大次数は二である。
+
+正規性も元の環で確認できる。
+$k[A_2,B_2,X_3,Y_3,D_4]/(X_3Y_3-A_2D_4)$ は整域かつ超曲面であり、
+その特異集合は $A_2=D_4=X_3=Y_3=0$ の余次元三の部分である。
+よって Serre の $R_1,S_2$ 条件を満たして正規である。
+Veronese部分環および $\operatorname{Proj}$ も正規となる。
+有限射のもとの正規性から、関数体における正規化という主張が従う。
+
+$R_H=R_G^{S_2}$ なので、$\overline q$ は ruling 交換による有限商である。
+同一指標の三式 $h_0,h_1,h_2$ が両方の $H_2$ 開を覆うことから
+$M^{\mathrm{rul}}=\overline q^{-1}(M)$ となる。
+各 invariant localization 上でスタックの忘却と同じ環準同型を与えるため、
+良モジュライへの誘導射とも一致する。
+最後の三式は
+命題~\ref{prop:qa-global-h2-central-affine-ring} の式を
+二次Veroneseに書き換えたものである。
+閉像には被約スキーム構造を用いている。
+\end{proof}
+
+\begin{proposition}[分岐の二成分と唯一の非平坦点]
+\label{prop:qa-ruling-branch-and-nonflat-fiber}
+新座標で $p_d=[0:0:1:0]$ と置く。
+これは系~\ref{cor:qa-global-h2-two-quotient-singularities} の $p_4$、
+すなわち noncubic 閉曲線の $\chi=0$ の点である。
+有限射 $q$ は $M\setminus\{p_d\}$ 上では階数二の有限平坦射であり、
+その分岐因子は
+\[
+ \bigl(V_+(e)\cup V_+(e-4ad)\bigr)
+       \cap\bigl(M\setminus\{p_d\}\bigr)
+ \tag{RB}\label{eq:qa-ruling-branch-divisors}
+\]
+という二つの被約因子の和である。
+一方、$p_d$ のスキーム論的ファイバーは
+\[
+ q^{-1}(p_d)\simeq
+ \operatorname{Spec}
+   \frac{k[\epsilon_1,\epsilon_2,\epsilon_3]}
+        {(\epsilon_i\epsilon_j:1\le i,j\le3)}
+ \tag{RF}\label{eq:qa-ruling-length-four-fiber}
+\]
+であり、長さは四である。
+特に $q$ の非平坦点の像はちょうど $p_d$ である。
+\end{proposition}
+\begin{proof}
+$\mathbb P(1,1,2,3)$ 上では
+\[
+ \overline q_*\mathcal O_{\operatorname{Proj}R_G}
+       =\mathcal O\oplus\mathcal O(-3)
+\]
+である。これは式~\eqref{eq:qa-ruling-veronese-rings} の自由次数付き加群を
+標準開で次数零に局所化することで得られる。
+$a$ または $b$ が非零の chart では $\mathcal O(1)$ が可逆であり、
+$e\ne0$ の chart では $\mathcal O(3)$ が自明になる。
+従って $p_d$ 以外で $\mathcal O(-3)$ は可逆で、射は有限平坦である。
+この範囲での二次代数の判別式は
+$4e(e-4ad)$ であるから、表示した二成分が分岐因子を与える。
+二因子は相異なり被約である。
+両成分が $M$ において空でないことは、例えば
+$[a:b:d:e]=[1:2:1:0]$ および $[1:2:1:4]$ が
+$\delta=1$ を満たすことからも確認できる。
+
+残る $d\ne0$ の標準開を計算する。
+形式的に $d=1$ とした被覆では、標的は
+$\operatorname{Spec}k[\alpha,\beta,\eta]$ に
+$\mu_2$ が三座標を同時に反転して作用する商であり、
+始域は
+\[
+ \operatorname{Spec}
+   k[\alpha,\beta,\eta,\nu]/
+       \bigl(\nu^2-\eta(\eta-4\alpha)\bigr)
+\]
+に $\mu_2$ が四座標を同時に反転して作用する商である。
+標的の $p_d$ の極大イデアルは
+\[
+ \alpha^2,\ \alpha\beta,\ \alpha\eta,
+ \ \beta^2,\ \beta\eta,\ \eta^2
+\]
+で生成される。これらを始域へ引き戻して零にすると $\nu^2=0$ も従う。
+$\mu_2$ の不変部分を取った商には
+$1,\alpha\nu,\beta\nu,\eta\nu$ が基底として残る。
+三つの正次数基底元の積はすべて零であり、一次関係はない。
+不変式を取る操作は標数零で完全なので、
+これはまさに良モジュライ間の射のスキーム論的ファイバーである。
+従って式~\eqref{eq:qa-ruling-length-four-fiber} を得る。
+一般階数二に対してファイバーの長さが四なので、この点では平坦でない。
+\end{proof}
+
+\begin{corollary}[noncubic曲線に沿う横断$A_1$特異点]
+\label{cor:qa-ruling-transverse-a1-noncubic}
+$\chi\ne0$ の noncubic 閉曲線上で、$q$ の始域は
+曲線方向に横断する $A_1$ 曲面特異点を持つ。
+より正確には、その各幾何点における形式局所環は
+\[
+ k[[t,x,y,z]]/(xy-z^2)
+\]
+に同型であり、$\overline N$ の逆像の被約部分は
+$x=y=z=0$ である。
+また非被約なスキーム論的逆像と区別すると、
+\[
+ \bigl(q^{-1}(\overline N)\bigr)_{\mathrm{red}}
+      \xrightarrow{\sim}\overline N.
+\]
+\end{corollary}
+\begin{proof}
+$\overline N$ 上では $a=e=0,d\ne0$ である。
+$\chi=b^2/(4d)\ne0$ なら $b\ne0$ なので $b=1$ の通常の affine chart を使える。
+式~\eqref{eq:qa-ruling-veronese-rings} で
+$u=e-2ad$ と置けば $v^2=u^2-4a^2d^2$ である。
+$d$ は単元なので
+\[
+ x=\frac{u-v}{2d},\qquad
+ y=\frac{u+v}{2d},\qquad z=a
+\]
+により方程式は $xy=z^2$ となる。
+曲線の局所パラメータには $d-d_0$ を使える。
+これが表示した形式局所環を与える。
+大域的にも $a=e=0$ を引き戻すと $v^2=0$ であり、
+その被約部分は $a=e=v=0$ である。
+$d\ne0$ における両側の $\operatorname{Proj}$ は
+$D_+(d)\subset\mathbb P(1,2)$ に一致するので最後の同型を得る。
+\end{proof}
+
+\begin{remark}[中央開における分岐交差の二曲線]
+\label{rem:qa-ruling-central-branch-intersection}
+$M_0$ 上で、分岐因子の閉包 $V_+(e),V_+(e-4ad)$ の交差は
+\[
+ V_+(e,ad)\cap M_0
+   =\overline N\ \amalg\ \overline C_{\mathrm{cub}},\qquad
+ \overline C_{\mathrm{cub}}
+   =V_+(d,e)\cap D_+\bigl(a(b-2a)\bigr)
+\]
+というスキームの非交和である。
+実際、$e=0$ では $\delta=(d+4a(b-2a))^2$ であり、
+$a=0$ の枝では $d$ が単元、$d=0$ の枝では $a(b-2a)$ が単元となる。
+二枝の共通点 $a=d=e=0$ は $M_0$ に入らない。
+
+第二の曲線では $a=A_2=FG_0\ne0$ なので、
+対応する square 表示では $f,g$ がともに可逆であり、
+二つの cubic 開の交わりに属する。
+ここでも $q$ の始域は曲線方向に横断する $A_1$ 特異点を持つ。
+$a=1$ の affine chart を取り、$u=e-2ad$、
+\[
+ x=\frac{u-v}{2a},\qquad y=\frac{u+v}{2a},\qquad z=d
+\]
+と置けば方程式は $xy=z^2$ となり、$b$ が曲線方向の座標である。
+これは中央開の二分岐因子の交差を記述するもので、
+全 $M^{\mathrm{rul}}$ の特異層を分類したという主張ではない。
+\end{remark}
+
+\begin{remark}[スタック上の被覆との区別]
+\label{rem:qa-ruling-good-moduli-cover-scope}
+$\mathfrak H_2^{\mathrm{rul}}\to\mathfrak H_2$ は引き続き全域で
+表現可能有限エタール次数二の射である。
+良モジュライを取る操作は、この射の平坦性やファイバーの長さを保存しない。
+noncubic 上では ruling を交換する自己同値が存在し、
+両方の境界スタックの良モジュライは同じ $\mathbb A^1_\chi$ となる
+（補題~\ref{lem:qa-noncubic-ruling-sign-pushforward-zero}）。
+上の二成分の分岐、横断 $A_1$ 型、長さ四の特殊ファイバーは、
+これを周囲の良モジュライの方程式で具体化している。
+
+元の affine cone 上の二次式の判別式 $C_3^2-4A_2D_4$ だけでは、
+$\operatorname{Proj}$ 上の分岐を尽くさない。
+奇数次数の $C_3$ を二次Veroneseへ移すと、
+追加の成分 $e=C_3^2=0$ が現れる。
+ここでの $\mathbb P(2,2,3,4)\simeq\mathbb P(1,1,2,3)$ は
+スキームの同型であって、慣性を持つ二つの重み付き射影スタックの同型ではない。
+また全 $H_2$ の coarse moduli space を構成したという主張でもない。
+以上は本稿の全半不変式環からの幾何的帰結であり、
+既知の不変式定理自体や、これらの帰結の包括的新規性を主張しない。
+\end{remark}

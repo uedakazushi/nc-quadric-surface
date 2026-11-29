@@ -287,6 +287,7 @@ def math_checks() -> int:
     if not ok:
         return summary("math", [], [detail])
     scripts = ("verify_quadric.py", "verify_pencil_tangent.py", "verify_reducible_quadruples.py", "verify_five_window_terminal.py", "verify_stack_symmetries.py", "verify_noncubic_antiserre_pivots.py",
+               "verify_noncubic_polarization_coordinates.py",
                "verify_quiver_avatar_charts.py", "verify_quadric_first_order_roots.py",
                "verify_noncubic_gale_root.py", "verify_noncubic_central_hull.py",
                "verify_lagrangian_recognition.py", "verify_clifford_pbw.py",
@@ -300,6 +301,8 @@ def math_checks() -> int:
                "verify_square_h2_open.py",
                "verify_relative_as_avatar_boundaries.py",
                "verify_square_h2_semiinvariants.py",
+               "verify_global_h2_pencil_invariants.py",
+               "verify_global_h2_ruling_discriminant.py",
                "verify_q12_mass_shear.py",
                "verify_q12_diagonal_euler.py",
                "verify_q12_bimodule_diagonal.py",
