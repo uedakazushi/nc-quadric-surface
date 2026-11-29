@@ -47,6 +47,7 @@ python3 scripts/check.py math
 latexmk papers/nc-quadric-surface.tex
 latexmk papers/nc-quadric-surface-moduli.tex
 latexmk papers/nc-quadric-surface-avatar.tex
+python3 scripts/paper_references.py
 ```
 
 bootstrapの0は依存が利用可能な状態を表し、導入失敗は1、不足は2。`doctor --strict`の不足も2となる。準備処理や機械検査だけで数学的な完成を判定しない。既存環境の診断だけなら`doctor`を使い、必要なTeX等の導入は [Cloud手順](CLOUD_CODEX.md) を参照する。
@@ -58,6 +59,8 @@ python3 scripts/check.py all --manuscript papers/nc-quadric-surface-avatar.tex
 ```
 
 のように指定する。Aの既定原稿は papers/nc-quadric-surface.tex。出力は build/ 内の同名PDF・synctex.gz。VS Codeではリポジトリのルートを開き、LaTeX Workshopから主原稿または対応するroot指定のある分割節を組版する。macOSではMacTeXの /Library/TeX/texbin を既存設定が補う。papers/ に移動して別のlatexmk設定を誤用しない。
+
+別稿の定理・式は、TeX ソースでは安定ラベルを保持し、PDF では相手稿で実際に印刷される「命題」「系」「式」などの番号で示す。番号表を同梱しているため各稿は単独で組版できる。三稿を組版した後、上の最終コマンドで組版結果と照合する。定理番号を変更した場合は `python3 scripts/paper_references.py --update` で番号表を更新し、再組版して照合する。
 
 公表候補版の全計算を再現するときは、Python 3.12 の仮想環境に通常依存と NumPy・Numba を入れ、assert を有効にして次を実行する。通常 suite の48本に加え、ここには接空間・二次変形・有限窓等の13本が含まれる。
 

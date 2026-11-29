@@ -1,6 +1,6 @@
 # Cloud Codexで公表候補版まで進める
 
-2026-11-29 / v0.29。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
+2026-11-29 / v0.30。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
 
 ## 起動時の依頼文
 
@@ -81,6 +81,7 @@ Cloudの再利用環境を整えるときは、接続するrepoと既存の公�
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-avatar.tex
+python3 scripts/paper_references.py
 ```
 
 出力先は`build/`の同名PDFと`.synctex.gz`。参照未解決・文字欠落・はみ出し等は修正し、表示に影響する変更はPDFの該当頁を確認する。既知の限定的な環境警告を区別しても、ログ全体を無視しない。VS Codeの設定検査、レシピ相当コマンド、UIの実操作も別の確認である。
