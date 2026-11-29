@@ -478,25 +478,39 @@ def cross_paper_labels() -> int:
             for label in re.findall(r"\\label\{([^}]+)\}", text)
         }
 
+    keys_by_paper = {"A": "QuadricIntrinsic2026", "B": "QuadricModuli2026", "C": "QuiverAvatarModuli2026"}
+    paper_ref = re.compile(r"\\PaperRef\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+    cite_with_locator = re.compile(r"\\cite\s*\[([^\]]*)\]\s*\{([^{}]*)\}")
     count = 0
+    unique = set()
     for origin, sources in sources_by_key.items():
         for path, text in sources.items():
-            for label, target in re.findall(
-                r"\\cite\[\s*\\texttt\{([^}]+)\}\s*\]\{(QuadricIntrinsic2026|QuadricModuli2026|QuiverAvatarModuli2026)\}",
-                text,
-            ):
-                if target == origin:
-                    failures.append(f"{path.relative_to(ROOT)}: self-citation for {label}")
-                elif label not in labels_by_key[target]:
-                    failures.append(f"{path.relative_to(ROOT)}: cited label {label} absent in {target}")
+            display = path.relative_to(ROOT)
+            for paper, label in paper_ref.findall(text):
+                key = keys_by_paper.get(paper)
+                if key is None:
+                    failures.append(f"{display}: unknown target paper {paper} for {label}")
+                elif key == origin:
+                    failures.append(f"{display}: self-citation for {label}")
+                elif label not in labels_by_key[key]:
+                    failures.append(f"{display}: cited label {label} absent in {paper}")
+                unique.add((paper, label))
                 count += 1
+            for locator, cited_keys in cite_with_locator.findall(text):
+                keys = {k.strip() for k in cited_keys.split(",")}
+                for paper, label in paper_ref.findall(locator):
+                    if keys_by_paper.get(paper) not in keys:
+                        failures.append(f"{display}: reference to {paper}/{label} cites {cited_keys}")
+                if keys.intersection(roots):
+                    for label in re.findall(r"\\texttt\{([^}]+)\}", locator):
+                        failures.append(f"{display}: use a numbered PaperRef for {label}")
 
     print(
         "Cross-paper scope: "
         f"A={len(sources_by_key['QuadricIntrinsic2026'])} TeX files, "
         f"B={len(sources_by_key['QuadricModuli2026'])} TeX files, "
         f"C={len(sources_by_key['QuiverAvatarModuli2026'])} TeX files, "
-        f"{count} explicit named cross-paper citation uses."
+        f"{count} explicit named cross-paper references to {len(unique)} distinct targets."
     )
     return summary("cross-paper labels", failures, [])
 
