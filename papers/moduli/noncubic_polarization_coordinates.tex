@@ -183,6 +183,58 @@ $(\lambda+\mu)x_0\otimes p_1$ なので、最後の条件も同値である。
 一般の $\operatorname{PGL}_9$ 変換に対する認識式とは区別する。
 \end{proof}
 
+\begin{proposition}[一致根対上の四直線と偏極の降下]
+\label{prop:noncubic-unordered-polarization-lines}
+$T$ の閉部分 $\alpha=\gamma=0$ を $T_0=\operatorname{Spec} k[q^{\pm1}]$ とする。
+$H_{\mathrm{eq}}$ を式~\eqref{eq:noncubic-coincident-full-stabilizer} の一致類の
+pointed 慣性とする。これは $T_0$ のトーラス偏極に共役で作用する。
+基準枠で $L=kx_1=k uv$ とし、次の四直線の集合を取る。
+\[
+ \mathcal P=\{kuc,kvc,kud,kvd\}\subset\mathbb P(R_1).
+\]
+$L$ と順序を忘れた $\mathcal P$ はこの作用で保存され、
+$H_{\mathrm{eq}}$ は四直線の上を推移的に作用する。
+従って積から同型に自然に $kuc$ だけを選ぶことは、一致点ですでに不可能である。
+一方、$T_0$ 上で任意の $P\in\mathcal P$ に対し
+\[
+ P\otimes L\longrightarrow R_2,\qquad y\otimes x\longmapsto
+             y*_q x+x*_q y
+\]
+の零スキームは $V(q-1)$ である。
+四写像の同時消滅は商スタック $[T_0/H_{\mathrm{eq}}]$ 上へ降下し、
+任意の底変更後もこの族の canonical 偏極を切り出す。
+\end{proposition}
+\begin{proof}
+一致類では $u,v$ に $O(uv)$ が、$c,d$ に符号付き置換群 $D_8$ が作用する。
+共通スカラーによる剛体化は射影直線の配置を変えない。
+$u,v$ の交換と $c,d$ の交換で $uc$ の軌道は表示した四直線全体となる。
+前者は $\sigma_q$ を $\sigma_{q^{-1}}$ に共役し、後者と対角変換は
+$\sigma_q$ と可換する。いずれも $\iota$ と可換するため、これは twist した積にも作用する。
+とくに $q=1$ で前者は乗法を保ちながら $kuc$ を $kvc$ に移す。
+
+$x=uv$、$y=uc,vc,ud,vd$ とし、$y$ の $u,v$ の因子が $u$ なら
+$w=1$、$v$ なら $w=-1$ と置く。右 twist の定義から
+\[
+ y*_q x=q^w\,xy,\qquad x*_q y=-xy .
+\]
+ここで右辺の $xy$ は $B$ での積であり、
+各 $xy$ は PBW 基底の一元である。従って各写像の係数イデアルは
+$(q^w-1)=(q-1)$ である。この等式はすべての底変更で保たれる。
+線束の局所枠を変えても係数イデアルは変わらず、四直線の置換でも
+同一のイデアルが得られる。商への忠実平坦降下と
+命題~\ref{prop:noncubic-polarization-coordinate} の恒等切断の判定から結論を得る。
+\end{proof}
+
+この商におけるスカラー不変式と反可換条件の違いは一次変形に現れる。
+実際、$k[q^{\pm1}]^{H_{\mathrm{eq}}}=k[q+q^{-1}]$ である。
+指数を逆転する作用の不変 Laurent 多項式は
+$q^n+q^{-n}$ の漸化式からこの環に入る。
+粗いパラメータ $t=q+q^{-1}$ の $t=2$ の逆像は
+$t-2=q^{-1}(q-1)^2$ により二重になる。
+たとえば $q=1+\epsilon$、$\epsilon^2=0$ では $t=2$ だが、
+上の四写像は係数 $\pm\epsilon$ で偏極を検出する。
+ここで用いた降下の対象は一致根対上のトーラス偏極の族である。
+
 \begin{example}[閉 fiber では見えない偏極]
 \label{ex:noncubic-nilpotent-polarization-coordinate}
 $k[\varepsilon]/(\varepsilon^2)$ 上で
