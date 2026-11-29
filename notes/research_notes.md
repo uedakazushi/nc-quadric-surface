@@ -1,6 +1,6 @@
 # 現行研究ノート：O-marked 非可換 quadric
 
-2026-11-29 / v1.83（A v1.73、B v0.46、C v4.72）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
+2026-11-29 / v1.84（A v1.73、B v0.46、C v4.72）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
 
 ## 関係式座標での反Serre偏極の認識
 
@@ -18,7 +18,7 @@ $q+1$ が可逆な近傍での方程式は $((\lambda-1)\alpha,(\lambda-1)\gamma
 
 **検証の範囲。** 2026-11-29に証明を別の読解でも点検し、右Zhang規約、相対effectivityと軌道環同定への依存、座標環の全射、scheme-theoretic恒等条件、対角枠変更の式を確認した。[記号検算](../computations/verify_noncubic_polarization_coordinates.py) は全81積・25pivot（行列式は $\pm q^8$）・全56関係、回収式・双対数例を確認する。今回実行してPASS。全慣性開の定理の新たな独立証明、全次数AS正則性の認証、形式証明、包括的新規性確認ではない。
 
-**未解決と次の一手。** 一般の $\mathrm{PGL}_9$ 枠からこの正規形とラベル付き直線を回収すること、および cubic に横断する二方向を含む実際の affine 近傍での認識は残る。次はラベル付き直線を有限乗法から内在的に特徴付け、今回の対角枠不変式がどこまで降下するか調べる。三次の階数条件だけでは不十分な単項式例（次数2,3,4の次元25,49,98）は引き続き [既存節](../papers/moduli/noncubic_boundary_comparison.tex) に保持する。
+**未解決と次の一手。** 一般の $\mathrm{PGL}_9$ 枠からこの正規形とラベル付き直線を回収すること、および cubic に横断する二方向を含む実際の affine 近傍での認識は残る。次は指定直線の慣性軌道と有限乗法による特徴付けを調べ、順序付き直線そのものを選べるか、有限配置として扱う必要があるかを判定する。既存の一致点の自己同型 $u\leftrightarrow v$ と $c\leftrightarrow d$ は $kp_0$ をそれぞれ $kp_1$、$kq_0$ へ移すため、個別のラベルを無条件に内在化する問題として始めない。四直線の配置または対応する部分空間の回収を候補にし、全慣性作用の確認後に対角枠不変式の降下範囲を調べる。三次の階数条件だけでは不十分な単項式例（次数2,3,4の次元25,49,98）は引き続き [慣性開の節](../papers/moduli/h2_smooth_atlas.tex) に保持する。
 
 ## Ruling忘却の良モジュライ上の分岐
 
@@ -34,11 +34,17 @@ $$
 
 **検証の範囲。** 2026-11-29に、元の不変式環のbalanced半群、ruling交換、共通指標の飽和を指定範囲で点検した。BGW §4.2 の全不変式環定理を一次資料で再照合した（[文献ノート](literature.md#二対称形式pencilの不変式定理cの明示good-moduliの入力)）。新節のVeronese、正規性、有限平坦部分、$\mu_2$不変式による長さ4のfiber、横断$A_1$の証明を別読解で確認。[新検算](../computations/verify_global_h2_ruling_discriminant.py) と [既存pencil検算](../computations/verify_global_h2_pencil_invariants.py) を実行してPASS。全相対heart認識 $\mathfrak H_2=[V_{\mathrm{cross}}/H]$ の依存証明全体の再監査や、帰結の網羅的新規性確認ではない。
 
-**今後の価値の高い問い。** 二つの分岐成分とcubic側の交差曲線を、ruling交換を実現する自己同値とその法表現で説明する。既存のOU比較との重複を先に照合し、計算済みの二重被覆を別名で再提示するだけの課題にしない。全平方根／ambient忘却の群oidは別の課題として扱う。
+**今後の価値の高い問い。** cubic側の二捩れ条件・一般分岐の慣性と反射・二捩れ交点の慣性と横断$A_1$型は、[既存のOU比較](../papers/quiver-avatar/git_comparison.tex) の `prop:qa-ou-spectral-torsion-divisors`、`thm:qa-ou-special-reflection-coarse-branch`、`thm:qa-ou-double-torsion-intersection-local-model` で原稿上証明済みである。新しい大域座標との辞書を明示し、残る候補として $\chi=0$ のnoncubic点の実際の安定化群の法表現と長さ4のfiberを結ぶ。既知の二重被覆を別名で再提示するだけの課題にしない。全平方根／ambient忘却の群oidは別の課題として扱う。
+
+**辞書を作る際の注意。** [大域不変式の節](../papers/quiver-avatar/global_h2_invariant_hull.tex) の $f=1$ chartで、$e_j=e_j(JT^{\mathsf t}JT)$、$d_T=\det T$ とすると、最初に確認すべき引戻し式は $a=d_T,\ b=e_2,\ d=e_1e_3,\ e=(e_3+d_Te_1)^2$ および $e-4ad=(e_3-d_Te_1)^2$ である。一方、OU比較のspectral命題は対角potentialの $x_i^2$ の基本対称式にも $e_j$ を用いる。二つの記号の一致を同じ不変量の証明とせず、potentialからの四重射とcubic行列の対応を通して確認する。これらはR4の具体的な着手式であり、二捩れ成分との辞書を完成したという記録ではない。
 
 ## 公表に向けた編集と再現
 
 [工程表](../PUBLICATION_ROADMAP.md) は研究価値の最大化を固定し、工程・本数・課題順を可変とする。Cの序論は有限foundationからの再構成、表示比較と慣性、内在的good moduliの三主題に整理した。後段の相対認識定理と矛盾する旧い未完成表現を訂正し、各適用条件とcanonical像の限定を保持した。A/B/Cに生成AIの利用を明記したが、人間の確認や外部査読が完了したとは記していない。
+
+**自走の完成判定と環境。** 工程表D1–D6を日本語公表候補版の完成条件、R1–R5を着手先の正本とし、[Cloud手引き](../CLOUD_CODEX.md)に継続・中断・保存と検証をまとめた。2026-11-29の実行環境整備では、SymPy 1.14.0・mpmath 1.3.0を固定し、新しい隔離venvでの導入、既存依存の通信なし再利用、導入失敗/不足の非成功終了、`doctor --strict`、計算の選択実行、assert無効化の検出を確認した。標準ライブラリだけの `python3 -S scripts/check.py papers` も三稿でPASS。新しい検証入口から偏極・ruling・pencilの指定検算を実行した。既知のnameref警告は一致する限定blockだけ可視のWARNとし、未解決参照・欠字・はみ出し・その他の警告はFAILを維持する。素のTeX検索設定では必要ファイルが不足しstrict診断は2であり、清潔なCloud環境でのapt導入・全稿組版、Cloud環境のPublish、task起動は未実行。以下の既存組版確認と今回の実行基盤の検証を区別する。
+
+旧い未解決表・未入手資料の記述は現行定理と既存の一次照合記録に合わせた。全Q_fnd点の実現と実現可能開の相対比較、慣性による形式近傍と一般枠での陽な係数認識、文献本文の確認と公開取得先の確認を分ける。この状態整合は新しい全面証明監査や新規性の確定を意味しない。
 
 2026-11-29に `python3 scripts/check.py papers` で三稿のソース・引用キー・root指定と156箇所の名前付き原稿間参照を確認した。新しい二検算と既存pencil検算を実行してPASS。既存の全計算suiteを今回再実行したとは扱わない。
 
@@ -143,37 +149,37 @@ B v0.43 の公表前内部監査（2026-11-25）。標数零の代数閉体上�
 
 **非最小QPのdg微分を明示したJacobian/H⁰Π₃比較。** 分裂完全な三項双加群解消$P_2\to P_1\to P_0$を双対化・$[2]$ shiftすると，関係双対$P_2^\vee$がcohomological次数0，矢双対$P_1^\vee$が-1，頂点双対$P_0^\vee$が-2となる。関係束の局所枠$r_\alpha$と逆向き矢$r_\alpha^*$を選び，canonical cyclic contraction$\mathcal W_{\rm rel}=\sum_\alpha(r_\alpha r_\alpha^*)_{\rm cyc}$を作ると，degree -1の矢双対$v^*$の微分は$\partial_v\mathcal W_{\rm rel}$。従って$H^0T_\Lambda(\Theta_\Lambda)=T_\Lambda(R_{\rm fin}^\vee)/(\partial_v\mathcal W_{\rm rel})$であり，$\Lambda=F/(r_\alpha)$を展開するとordinary Jacobian両側idealによる商となる。関係枠の変更は双対枠と相殺し，分裂完全な解消の基底変更と整合する。nonminimalなmass矢があってもこの$H^0$計算は成立するが，Kellerの最小関係版定理を無条件に引用しない。これは**原稿に直接証明を追加し，次数・ideal・base-changeの推論を今回読取り確認した状態**であり，全right-equivalence groupoidとrelation liftのcoherent降下・AZ/Noether/heartの包括的独立監査は残る。[C3のJacobian比較](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)。
 
-**残余長関係liftのcoherent right-equivalence（一般係数で証明済み）。** 二つの短関係$r_a=q'+\mu u,\ r_b=q+\lambda x$の三段合成は$K=(W\otimes r_a)\oplus(r_b\otimes U)$という階数4直和因子を作る。残余長関係の二つのliftの差を$\alpha(r_i)=w_i r_a+r_bu_i$と書くと，relation potential$\sum_i t_ir_i+vr_a+yr_b$の変化は$\sum_i t_iw_i r_a+\sum_i t_ir_bu_i$。後半を巡回回転すると$\sum_i u_it_i r_b$なので，重み保存の三角right-equivalence$v\mapsto v+\sum_i t_iw_i,\ y\mapsto y+\sum_i u_it_i$で正確に吸収できる。元の矢・$t_i$は固定され，逆変換は符号反転，合成は加法的である。関係枠GL変換と双対の逆転置を組み合わせると重なりのcocycleは厳密に成立し，nilpotent massを含む任意の非被約基底で成り立つ。これは**同じ有限foundationのrelation liftの変更**に関する結果であり，異なるruling間のmutationを単一raw QP right-equivalenceとして構成したことを意味しない。[C3のshear補題](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)。局所liftの自由度は解決したが，massゲージ・頂点scalars・二ruling mutationを同時に含む全Isomとcoherent stack貼合せの独立監査，AZ/左右NoetherとC4組版は未完了。
+**残余長関係liftのcoherent right-equivalence（一般係数で証明済み）。** 二つの短関係$r_a=q'+\mu u,\ r_b=q+\lambda x$の三段合成は$K=(W\otimes r_a)\oplus(r_b\otimes U)$という階数4直和因子を作る。残余長関係の二つのliftの差を$\alpha(r_i)=w_i r_a+r_bu_i$と書くと，relation potential$\sum_i t_ir_i+vr_a+yr_b$の変化は$\sum_i t_iw_i r_a+\sum_i t_ir_bu_i$。後半を巡回回転すると$\sum_i u_it_i r_b$なので，重み保存の三角right-equivalence$v\mapsto v+\sum_i t_iw_i,\ y\mapsto y+\sum_i u_it_i$で正確に吸収できる。元の矢・$t_i$は固定され，逆変換は符号反転，合成は加法的である。関係枠GL変換と双対の逆転置を組み合わせると重なりのcocycleは厳密に成立し，nilpotent massを含む任意の非被約基底で成り立つ。これは**同じ有限foundationのrelation liftの変更**に関する結果であり，異なるruling間のmutationを単一raw QP right-equivalenceとして構成したことを意味しない。[C3のshear補題](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)。局所liftに加え、指定実現可能開の全Isom・同じheartへの降下と左右Noether性には現行Cに証明がある（`cor:qa-all-square-isom-pointed-heart-descent`）。これら全証明の包括的な独立監査とは区別する。現在の組版確認は[冒頭](#公表に向けた編集と再現)を参照。
 
-**massゲージとlift shearの半直積・頂点scalarの中心性（新しく原稿上証明）。** 長関係の局所liftのshearを$\phi_\alpha$とし、$L_y=\sum_i u_it_i$、$L_v=\sum_i t_iw_i$と置く。massゲージ$g_{t,s}$について$a=1+\lambda t$、$b=1+\mu s$とすると、$g\phi_\alpha g^{-1}$は$y\mapsto y+aL_y$、$v\mapsto v+bL_v$であり、rank8加法的lift変更群には$(w_i,u_i)\mapsto(bw_i,au_i)$と作用する。shear後の標準potentialは$p^\alpha=p+\lambda L_y$、$(p')^\alpha=p'+\mu L_v$を持ち、$\phi_\alpha g\phi_\alpha^{-1}$は変更後のpotentialを保つmassゲージに一致する。標数零の双対数$R=k[\varepsilon]/(\varepsilon^2)$、$\lambda=\varepsilon$、$t=1$、$L_y\bmod\varepsilon\ne0$の場合、交換子は$y\mapsto y+\varepsilon L_y$で非自明。特殊fiberでは可換なので、幾何点の群から相対可換性を推論できない。頂点scalarのトーラス$\mathbb G_m^4/\mathbb G_m$は道の始終点比で作用するため全頂点固定right-equivalenceと厳密に可換し、局所二段剛体化の順序は可換。shearは異なる局所liftの間の変換であって固定potentialの慣性そのものではない。これらは$S_2$-ruling mutationの全coherenceやgerbe大域自明性を自動的に与えない。証明は論文Cの prop:qa-q12-mass-shear-compatibility、ex:qa-q12-mass-shear-first-order-commutator、lem:qa-q12-vertex-scalars-central。検算コードcomputations/verify_q12_mass_shear.pyを通常math suiteへ登録した。独立の局所Python記号計算はcyclic potential、shear、共役、target係数、双対数の五群でPASS。GitHub上に保存した同コードのbyte同一再実行、現行C全稿組版、C3/C4全証明の包括的監査は未実施。
+**massゲージとlift shearの半直積・頂点scalarの中心性（新しく原稿上証明）。** 長関係の局所liftのshearを$\phi_\alpha$とし、$L_y=\sum_i u_it_i$、$L_v=\sum_i t_iw_i$と置く。massゲージ$g_{t,s}$について$a=1+\lambda t$、$b=1+\mu s$とすると、$g\phi_\alpha g^{-1}$は$y\mapsto y+aL_y$、$v\mapsto v+bL_v$であり、rank8加法的lift変更群には$(w_i,u_i)\mapsto(bw_i,au_i)$と作用する。shear後の標準potentialは$p^\alpha=p+\lambda L_y$、$(p')^\alpha=p'+\mu L_v$を持ち、$\phi_\alpha g\phi_\alpha^{-1}$は変更後のpotentialを保つmassゲージに一致する。標数零の双対数$R=k[\varepsilon]/(\varepsilon^2)$、$\lambda=\varepsilon$、$t=1$、$L_y\bmod\varepsilon\ne0$の場合、交換子は$y\mapsto y+\varepsilon L_y$で非自明。特殊fiberでは可換なので、幾何点の群から相対可換性を推論できない。頂点scalarのトーラス$\mathbb G_m^4/\mathbb G_m$は道の始終点比で作用するため全頂点固定right-equivalenceと厳密に可換し、局所二段剛体化の順序は可換。shearは異なる局所liftの間の変換であって固定potentialの慣性そのものではない。これらは$S_2$-ruling mutationの全coherenceやgerbe大域自明性を自動的に与えない。証明は論文Cの prop:qa-q12-mass-shear-compatibility、ex:qa-q12-mass-shear-first-order-commutator、lem:qa-q12-vertex-scalars-central。検算コードcomputations/verify_q12_mass_shear.pyを通常math suiteへ登録した。独立の局所Python記号計算はcyclic potential、shear、共役、target係数、双対数の五群でPASS。この局所計算の実施時にはGitHub保存コードのbyte同一再実行は含めていない。C3/C4全証明の包括的監査とは区別し、現行三稿の組版確認は[冒頭](#公表に向けた編集と再現)を参照。
 
 **mass kernelの線束値降下とstrict square $S_2$（原稿上証明）。** 短関係$r=q+\lambda x$に対し、一般の局所再標識$x'=dx+h,\ r'=cr$（$c,d$単元、$h$は隣接矢の二段道）では$q'=cq-(c\lambda/d)h,\ \lambda'=(c/d)\lambda$となる。massゲージは$x\mapsto x+tr$なので$t'=(d/c)t$、従って$a=1+\lambda t$はframe不変。線束$\mathscr L=\operatorname{Hom}(\mathscr X,\mathscr R)$、$\lambda\in\Gamma(\mathscr L^\vee)$により$\mathcal U_{\lambda,\mathscr L}=\{t\in\mathbb V(\mathscr L):1+\langle\lambda,t\rangle\ne0\}$という大域滑らかなgroup schemeが**QP表示stack上**に定義される。$\lambda\ne0$上は標準$\Gm$、$\lambda=0$上は$\mathbb V(\mathscr L)$。冪零massの打切り対数も$\mathscr L$値多項式として降下するため、加法群の大域的なline-bundle twistを保持する。これらの線束がfinite foundation側に降下するとは主張しない。別にsquare表示のstrict対合$(A,B,C,D,W;f,g)\leftrightarrow(B,A,D,C,W;g,f)$は頂点scalar核$K_\square$を保ち、$\sigma^2=\mathrm{id}$。二段剛体化後のQP商はsquare開スタックと同値なので、strict作用はcoherentなweak $S_2$作用へ運ばれ、unit/counitの三角恒等式で2-cocycleが閉じる。raw QPの単一right-equivalenceとしてのswapは主張しない。証明位置：[C3の線束値massとstrict square $S_2$](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)。独立記号検算：一般再frame式、群法則、nilpotent log、squareのscalar核交換をPASS。GitHubの現行スクリプトを直接実行したとは主張しない。残る監査は全Isomから相対heartへのcoherent降下、反Serre/AZ・左右NoetherとC4公表前検証である。
 
-**normal helixの全次数perfect-fiber監査。** 論文Aのthm:normal-helixを直接確認し、幾何四周期helixで$E_{j+4n}\simeq t^nE_j$、$n\ge1$なら$j+4n\ge i$による全前向き$\operatorname{Ext}^{q>0}(E_i,t^nE_j)=0$、$n=0$はstrong exceptional、負のExtはheartから零と確認した。有限双加群対角解消から$P_n=\Theta_\Lambda^{\otimes_\Lambda^{\mathbf L}n}$は固定した各$n$で基底perfect。全幾何fiberの次数零集中に局所自由模型の可縮対消去を適用し、非被約底でも$H^0(P_n)$の局所自由性・任意非平坦基底変更を得た。Cのlem:qa-q12-all-degree-perfect-fiberに証明。Euler行列$G$で$N=(G^{-1}G^{\mathsf t})^{-1}-I$が$N^3=0$なので階数$64n^2+64n+24$、SymPyで全$n$式と$n=0,\ldots,5$の$(24,152,408,792,1304,1944)$を検算PASS。これらは各次数のflatnessであり、全次数を合わせた環の左右Noether性やpointed heartを数値だけで認証しない。相対AZの二重presentation・非先頭構造対象の仮定・有限End/Hom条件は修正し原稿に証明した。次は全fppf Isomと相対heart貼合せの独立監査、C4全稿組版。
+**normal helixの全次数perfect-fiber監査。** 論文Aのthm:normal-helixを直接確認し、幾何四周期helixで$E_{j+4n}\simeq t^nE_j$、$n\ge1$なら$j+4n\ge i$による全前向き$\operatorname{Ext}^{q>0}(E_i,t^nE_j)=0$、$n=0$はstrong exceptional、負のExtはheartから零と確認した。有限双加群対角解消から$P_n=\Theta_\Lambda^{\otimes_\Lambda^{\mathbf L}n}$は固定した各$n$で基底perfect。全幾何fiberの次数零集中に局所自由模型の可縮対消去を適用し、非被約底でも$H^0(P_n)$の局所自由性・任意非平坦基底変更を得た。Cのlem:qa-q12-all-degree-perfect-fiberに証明。Euler行列$G$で$N=(G^{-1}G^{\mathsf t})^{-1}-I$が$N^3=0$なので階数$64n^2+64n+24$、SymPyで全$n$式と$n=0,\ldots,5$の$(24,152,408,792,1304,1944)$を検算PASS。これらは各次数のflatnessであり、全次数を合わせた環の左右Noether性やpointed heartを数値だけで認証しない。相対AZの二重presentation・非先頭構造対象の仮定・有限End/Hom条件は修正し原稿に証明した。全Isomと相対heart貼合せの証明位置は `cor:qa-all-square-isom-pointed-heart-descent`。上の数値検算だけをその監査とは扱わず、現行組版の確認範囲は[冒頭](#公表に向けた編集と再現)を参照。
 
 **反対normalの強い$H_2$ pointing障害と、相対評価coneによる左Noetherの修復。** Squareの反対対合$(A,B,C,D;f,g)\mapsto(D,C,B,A;g\tau,f\tau)$は全四交差$H_2$開を保つ。しかし反対normalの零番は一重rank3で強いpointingにならない：$f=I_4,\ g=\left(\begin{smallmatrix}1&0&0&1\\0&1&-1&0\\0&1&1&0\\-1&-1&-1&-1\end{smallmatrix}\right)$では元の$\operatorname{rk}g=3,\det M_f=-1,\det M_g=16$だが逆順反対normalの逆squareは交差rank1で$H_2$外。[反例](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)，[整数／有理検算](../computations/verify_square_h2_open.py)。これは左Noetherの反例ではなく，零番pointingからAZへ直接進む旧推論の障害。**修復の相対heart比較を直接監査：** $F:=\operatorname{Cone}(\operatorname{Hom}(E_0,E_1)\otimes E_0\to E_1)[-1]$を先に相対perfect圏で構成する。全square-helix幾何fiberの評価完全列により$F_{\bar s}\simeq H_{\bar s}$，$H=t^{-1}Z_1$。両者は相対perfectな例外対象なので$L=\mathbf RHom(F,H)$は可逆層，評価で$L\otimes F\simeq H$となる。反対squareの相対perfect反同値$\mathbb D$をこの\emph{実際の相対cone}に適用すれば$\mathbb DF=\operatorname{Cone}(Q_2\to\operatorname{Hom}(Q_2,Q_3)^\vee\otimes Q_3)=:Z_2^\vee$。従って$K=\mathbb D(t^{-1}Z_1)\simeq Z_2^\vee\otimes L^\vee$であり，反対squareの相対$H_2$ heartに属する基底平坦compact対象である。$t^\vee$のheart完全性で$\mathbb DZ_1\simeq(t^\vee)^{-1}K$も同じheartに属す。これで$Y=(\mathbb DZ_1,Q_0,Q_1,Q_3)$は全非被約底で同じheartのfull strong四項となり，適合構造対象$Q_0$は第二項。**原稿上の証明先：** [相対評価cone・線束値比較](../papers/quiver-avatar/relative_rotated_mutated_tails.tex)の `lem:qa-dual-normal-relative-evaluation-cone` と[C3左Noether](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)の `lem:qa-q12-opposite-normal-dual-heart-az`。幾何fiberで評価列が短完全であることと，基底上でその短完全性を確認したことを混同しない。構成はperfectなcone・双対・線束tensorを使い，任意基底変更と可換する。**頂点可逆層のfppf貼合せを別途確認：** $E_i'=E_i\otimes M_i$では$V'=V\otimes M_1M_0^{-1}$，$F'=F\otimes M_1$，$Z_1'=Z_1\otimes M_1$，$H'=H\otimes M_1$なので$L'=\mathbf RHom(F',H')\simeq L$は不変。一方$Q_2'=Q_2\otimes M_1^{-1}$，$Q_3'=Q_3\otimes M_0^{-1}$，$K',Z_2^{\vee\prime}$は共に$M_1^{-1}$で捩れる。これらの標準縮約は二回の線束変更の合成と両立するため，fppf三重重なりのcocycleは閉じる。[降下系](../papers/quiver-avatar/relative_rotated_mutated_tails.tex) `cor:qa-dual-normal-vertex-line-descent`。ただし任意の非頂点QP/right-equivalenceやgerbeの大域自明化を含めない。**AZ・左Noether：** 修正済みの命題`prop:qa-relative-flat-foundation-az`では任意位置の$E_a=\mathcal O$でよい。二段の$\mathcal O$-軌道presentationで$\operatorname{Ext}^1(t^{-n}E_i,K)\hookrightarrow\operatorname{Ext}^2(t^{-n}E_i,L')\hookrightarrow\operatorname{Ext}^3(t^{-n}E_i,L'')=0$を得てAZ2。Noetherian基底上の有限$\End(T)$・$\Hom(T,K)$を別補題で確認し，$C(\Lambda^{\rm op})$右Noether$\Rightarrow C(\Lambda)$左Noetherを示す。**独立古典模型：** $\PP^1\times\PP^1$では$Y=(\OO(0,-1),\OO,\OO(1,0),\OO(1,1))$で第二項が構造対象；全$n\ge0$の階数$64n^2+64n+24$と高次Ext消滅を[現行GitHub blob SHAが同一の検算コード](../computations/verify_q12_diagonal_euler.py)で直接PASS（blob `8b5d72e6ce31792a665781b4ca560207d9b4a99d`）。これらは形式証明・全C数学監査・組版の代わりではない。**有限square全Isomのcoherentな相対heart比較。** 任意の四頂点固定finite square同型は全Hom束・二積・単位を保ち，相対Morita同値としてevaluation/coevaluationを移すため，$F,H,Z_1$のcone・Serre周期・$L=\mathbf RHom(F,H)$を自然に同定する。Perfect反同値も自然に移るので$K\simeq Z_2^\vee\otimes L^\vee$が全有限square Isomと基底変更に2自然的であり，合成のcocycleはHom/tensor/評価/Serreの普遍的自然性で閉じる（[C3に統合した命題](../papers/quiver-avatar/relative_rotated_mutated_tails.tex) prop:qa-dual-normal-all-square-isom-naturality）。QP massゲージは$x\mapsto x+t r_b,\ u\mapsto u+s r_a$で有限商では$r_a=r_b=0$，長関係lift shearは戻り矢だけを変えるので有限foundationに恒等を誘導する。従って両群の（一般に非可換な）作用はfinite foundationに引き戻したheart比較を恒等2-isomorphismで保つ。頂点scalarsのtwistは既存の線束重み系で整合する。**範囲:** これは同じ$H_2$ heartに由来するfinite square/normal groupoidでの全Isom自然性であり，raw QPから別rulingへの単一right-equivalenceや$H_2$外の全AS/QP自己同型を分類したものではない。
 
-**全finite square Isomから相対heartへの降下の精密条件。** 有限squareの全頂点固定同型が与えるperfect Morita同値は零番構造対象$E_0$を$E'_0$へ送る。頂点の可逆層変更を含めれば像は$E'_0\otimes M_0$で、$M_0$を自明化せずに厳密なpointingを主張しない。相対Serreの自然性により反Serre$t$と可換なので、AZ生成族$\{t^{-n}E_0\}$と逆側の生成族は双方ともheartに入る。既存の生成族による非正性判定を両向きに用い、compact Moritaのcolimit保存Ind延長が$t$-exactと従う。自然変換もcompact生成性から一意に延長され、heartへの制限で合成・基底変更の2-cocycleを保つ。massゲージ・残余関係lift shearは有限foundationに恒等を誘導し、線束の重みは先行の評価cone比較に従う。剛体化後のruling交換はstrict square側から移送した2作用であり、未剛体化raw QPのright-equivalenceではない。証明は [全Isomのheart降下系](../papers/quiver-avatar/relative_rotated_mutated_tails.tex) `cor:qa-all-square-isom-pointed-heart-descent`、C3の同じheart貼合せに参照を追加。**状態：原稿上の証明と今回の指定範囲の論理点検。** 独立第三者査読・全C証明の包括監査・形式証明・C最新版の組版は別。
+**全finite square Isomから相対heartへの降下の精密条件。** 有限squareの全頂点固定同型が与えるperfect Morita同値は零番構造対象$E_0$を$E'_0$へ送る。頂点の可逆層変更を含めれば像は$E'_0\otimes M_0$で、$M_0$を自明化せずに厳密なpointingを主張しない。相対Serreの自然性により反Serre$t$と可換なので、AZ生成族$\{t^{-n}E_0\}$と逆側の生成族は双方ともheartに入る。既存の生成族による非正性判定を両向きに用い、compact Moritaのcolimit保存Ind延長が$t$-exactと従う。自然変換もcompact生成性から一意に延長され、heartへの制限で合成・基底変更の2-cocycleを保つ。massゲージ・残余関係lift shearは有限foundationに恒等を誘導し、線束の重みは先行の評価cone比較に従う。剛体化後のruling交換はstrict square側から移送した2作用であり、未剛体化raw QPのright-equivalenceではない。証明は [全Isomのheart降下系](../papers/quiver-avatar/relative_rotated_mutated_tails.tex) `cor:qa-all-square-isom-pointed-heart-descent`、C3の同じheart貼合せに参照を追加。**状態：原稿上の証明と今回の指定範囲の論理点検。** 独立第三者査読・全C証明の包括監査・形式証明は別であり、C最新版の組版確認は[冒頭](#公表に向けた編集と再現)を参照。
 
-**非平坦基底変更における零次比較（C4で依存を精密化）。** `cubic_qp_foundation_groupoid.tex` の `lem:qa-q12-hzero-nonflat-base-change` では、相対分裂完全な三項対角解消の双対を次数$-2,-1,0$に置いた非正・基底K-flatなtensor dg模型を使う。任意の係数環変更$R\to R'$で$\Pi_3(\Lambda)\otimes_R^{\mathbf L}R'\simeq\Pi_3(\Lambda\otimes_RR')$、truncation三角とderived tensorの右$t$-exact性により$H^0\Pi_3(\Lambda)\otimes_RR'\simeq H^0\Pi_3(\Lambda\otimes_RR')$が積に自然に成立する。これは$H^{<0}$や各次数の平坦性を意味しない。`relative_rotated_mutated_tails.tex` の `lem:qa-h2-heart-underived-base-change` では、各基底で$t$-exactな相対Morita同値が導来引戻しに整合する場合、通常のheart引戻しを$H^0\mathbf Lb^*$で表すことで全Isom・二回基底変更とcoherentに比較する。$R=k[\varepsilon]/(\varepsilon^2)\to k$の$k$の周期自由解消で$\operatorname{Tor}^R_i(k,k)=k$が全$i\ge0$となるため、導来引戻し自体の$t$-exact性は**偽**。この具体例の$\varepsilon$行列は有理数上の厳密2×2線形代数でも検算したが、無限周期性は自由解消の代数的証明による。**状態：原稿上の証明、指定範囲の手計算・一次文献の適用仮定照合。** 全Cの包括独立監査・現行PDF組版は未実施。
+**非平坦基底変更における零次比較（C4で依存を精密化）。** `cubic_qp_foundation_groupoid.tex` の `lem:qa-q12-hzero-nonflat-base-change` では、相対分裂完全な三項対角解消の双対を次数$-2,-1,0$に置いた非正・基底K-flatなtensor dg模型を使う。任意の係数環変更$R\to R'$で$\Pi_3(\Lambda)\otimes_R^{\mathbf L}R'\simeq\Pi_3(\Lambda\otimes_RR')$、truncation三角とderived tensorの右$t$-exact性により$H^0\Pi_3(\Lambda)\otimes_RR'\simeq H^0\Pi_3(\Lambda\otimes_RR')$が積に自然に成立する。これは$H^{<0}$や各次数の平坦性を意味しない。`relative_rotated_mutated_tails.tex` の `lem:qa-h2-heart-underived-base-change` では、各基底で$t$-exactな相対Morita同値が導来引戻しに整合する場合、通常のheart引戻しを$H^0\mathbf Lb^*$で表すことで全Isom・二回基底変更とcoherentに比較する。$R=k[\varepsilon]/(\varepsilon^2)\to k$の$k$の周期自由解消で$\operatorname{Tor}^R_i(k,k)=k$が全$i\ge0$となるため、導来引戻し自体の$t$-exact性は**偽**。この具体例の$\varepsilon$行列は有理数上の厳密2×2線形代数でも検算したが、無限周期性は自由解消の代数的証明による。**状態：原稿上の証明、指定範囲の手計算・一次文献の適用仮定照合。** 全Cの包括独立監査を意味しない。現行PDFの生成・表示確認は[冒頭](#公表に向けた編集と再現)を参照。
 
-**全$H_2$実現可能開でのSerre dg完成の形式性（原稿上証明）。** 相対短対角解消から$\Theta_\Lambda=\mathbf RHom_{\Lambda^e}(\Lambda,\Lambda^e)[2]$の非正・基底flatなstrict dg模型を選ぶ。既証明の[全tensor次数perfect-fiber補題](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `lem:qa-q12-all-degree-perfect-fiber`により、各$n\ge0$で$P_n=\Theta_\Lambda^{\otimes_\Lambda^{\mathbf L}n}$はcohomological次数零に集中し$H^0(P_n)$は有限局所自由。ordinary $\Pi_3(\Lambda)=\bigoplus_{n\ge0}P_n$のcohomologyは直和と可換するから、$H^{q\ne0}\Pi_3=0$。非正dg代数から$H^0$への標準射は準同型であり、既証明のordinary relation Jacobian同型を合成して$\Pi_3(\Lambda)\xrightarrow\simeq\operatorname{Jac}(Q_{12},\mathcal W)$を得る。全finite foundation Isom、mass/shearの有限商恒等像、非平坦基底変更にcoherent。局所dg加群の導来圏とperfect部分も同値となる。**以前の$H^{-1}$基底変更系はこの全消滅の弱い帰結であり、$H^{-1}$の平坦性や負次数消滅を未解決とはしない。** 証明：[Cのdg形式性定理](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `thm:qa-q12-h2-serre-dg-formality`。古典normal四項$(\mathcal O,\mathcal O(0,1),\mathcal O(1,1),\mathcal O(1,2))$では16組のライン束差によるKünneth高次Ext消滅（$n=0$全組、$n\ge1$の二方向の最小差$(1,0)$）と全次数階数$64n^2+64n+24$を今回独立の整数計算でも確認。標準的dg truncationを用いる論理的帰結であり、新規性は未確認。**残る課題：** 全Cの包括的独立監査、別定義のraw Ginzburg dg模型と非最小関係による準同型、$H_2$外のAS/avatar/QP stackとの比較、C4全稿組版。
+**全$H_2$実現可能開でのSerre dg完成の形式性（原稿上証明）。** 相対短対角解消から$\Theta_\Lambda=\mathbf RHom_{\Lambda^e}(\Lambda,\Lambda^e)[2]$の非正・基底flatなstrict dg模型を選ぶ。既証明の[全tensor次数perfect-fiber補題](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `lem:qa-q12-all-degree-perfect-fiber`により、各$n\ge0$で$P_n=\Theta_\Lambda^{\otimes_\Lambda^{\mathbf L}n}$はcohomological次数零に集中し$H^0(P_n)$は有限局所自由。ordinary $\Pi_3(\Lambda)=\bigoplus_{n\ge0}P_n$のcohomologyは直和と可換するから、$H^{q\ne0}\Pi_3=0$。非正dg代数から$H^0$への標準射は準同型であり、既証明のordinary relation Jacobian同型を合成して$\Pi_3(\Lambda)\xrightarrow\simeq\operatorname{Jac}(Q_{12},\mathcal W)$を得る。全finite foundation Isom、mass/shearの有限商恒等像、非平坦基底変更にcoherent。局所dg加群の導来圏とperfect部分も同値となる。**以前の$H^{-1}$基底変更系はこの全消滅の弱い帰結であり、$H^{-1}$の平坦性や負次数消滅を未解決とはしない。** 証明：[Cのdg形式性定理](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `thm:qa-q12-h2-serre-dg-formality`。古典normal四項$(\mathcal O,\mathcal O(0,1),\mathcal O(1,1),\mathcal O(1,2))$では16組のライン束差によるKünneth高次Ext消滅（$n=0$全組、$n\ge1$の二方向の最小差$(1,0)$）と全次数階数$64n^2+64n+24$を今回独立の整数計算でも確認。標準的dg truncationを用いる論理的帰結であり、新規性は未確認。**比較の範囲：** raw Ginzburg模型との比較は下記 `thm:qa-q12-cotangent-keller-pseudonatural` の指定cotangent表示groupoidで原稿上証明済み。任意raw表示への拡張や$H_2$外の全AS/avatar/QP stackとの同値を主張せず、それらを公表の必須課題にしない。全Cの包括的独立監査とは区別し、現行組版は[冒頭](#公表に向けた編集と再現)を参照。
 
 **相対exact 3-Calabi--Yau性（原稿上証明・Keller一次定理の独立適用監査）。** $\Lambda$は任意の非被約局所Noetherian基底$R$上有限局所自由で、その相対分裂完全な三項対角双加群解消から$\Lambda\in\operatorname{Perf}(\Lambda\otimes_R\Lambda^{\rm op})$。Keller (2011) Thm4.8と2018 erratum Thm1.1は最初に任意の**可換**$R$を基礎環と定め、相対cofibrantかつ相対smoothな入力についてundeformed完成のcanonical exact 3-CYを保証する。よって**全非退化二mass有限開の$\Pi_3(\Lambda)$がR相対exact 3-CY**。$H_2$実現可能開では$\Pi_3(\Lambda)\xrightarrow\simeq J$の相対dg形式性を用いてordinary JacobianもR相対exact 3-CY。非平坦基底変更後にも同じcanonical構成を使えるが、$HN_3$全体の底変更同型や未剛体化全QP stack上の高次降下は別。**primitiveの自然性：** Keller2018 erratum pp.2–3のCasimirは双加群解消$P_\bullet$の$\mathrm{id}_{P_\bullet}$に対応し、reduced $HC_2$の元$c$、$B_{\rm Connes}(c)=\eta\in HN_3$を与える。全finite foundation Isomが恒等を保存するため$c,\eta$は自然で、非平坦基底変更後も同じ構成に一致する。mass/shear kernelは有限商で恒等なので、既証明のcotangent Morita比較のmixed complex上でcoherentに単位作用。これは全QP stackのnegative cyclic class高次降下とは区別する。[証明](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `prop:qa-q12-exact-cy-primitive-isom-inertia`。証明：[Cの相対定理](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `thm:qa-q12-relative-exact-three-cy`。旧幾何fiberの系`cor:qa-q12-h2-geometric-exact-three-cy`はこの特殊化。Kellerの原理自体の新規性は主張せず、本研究の非被約有限foundation・Jacへの適用の新規性は未確認。
 
 **非最小二massの二項準自由dg解消・非完備Ginzburg Morita（原稿上証明）。** 有向四頂点のrank8有限矢$U,V,W,u,x$にrank4の次数$-1$関係矢$r_a:0\to2, r_b:1\to3$と残余二本$0\to3$を加える。二本の関係矢は互いに道として合成不可で、準自由$\mathscr F=T_{D_0}(V_{\rm fin}\oplus R_{\rm fin}[1])$はcohomological次数$0,-1$のみ。次数零の自由道rank32、次数$-1$の関係道rank8（短関係2、三段合成4、残余長関係2）。$d:\mathscr F^{-1}\to\mathscr F^0$は$(0,2)$・$(1,3)$のprimitive短関係と$(0,3)$の6R直和因子からsplit単射。$H^0\mathscr F=\Lambda$ rank24、$H^{<0}\mathscr F=0$は任意非平坦基底変更と可換。局所frame上でKeller (2011) Proposition6.8はこの任意二項dg箙を許すので、$\Pi_3(\Lambda)$と**非完備**$\Gamma_3(Q_{12},\mathcal W)$はderived Morita equivalent（非最小・冪零massを含む全非退化二mass有限開）。H2開では上のdg形式性と合成し、$D(\Gamma_3)\simeq D(\operatorname{Jac})$も局所的に得る。Keller Theorem6.10の最小関係・ordinary ideal訂正を無条件引用した結果ではない。**適用範囲：** 局所導来Morita同値であり、DGAsのstrict準同型や局所Ginzburg dg自体の負cohom消滅を結論しない。**独立有限監査：** 8通常矢・4関係矢の有向道を列挙し次数0/−1の数が32/8・以下の次数が0となることを確認。さらに$q=q'=I_2$と二残余関係$W_0V_1U_0,W_1V_0U_1$の12×6関係行列で、三段8基底の最初の六行のminorが$1$、四mass型$(0,0),(0,1),(1,0),(1,1)$すべてrank6と厳密計算。幾何fiber例での検算であり普遍split証明は6R条件による。[命題・系](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `prop:qa-q12-semifree-ginzburg-morita`・`cor:qa-q12-h2-ginzburg-jacobian-morita`。
 
-**関係idealの二項dg模型・mass kernelの明示ホモトピー（原稿上証明）。** $F=T_D(V_{\rm fin})$の関係ideal$I$は$(0,2),(1,3),(0,3)$にだけ成分を持ち$I^2=0$。$F$はrank32、$I$はrank8の直和因子で、準自由dg模型はintrinsicに$\mathscr F\cong F\oplus I[1]$（$d(i[1])=i$）となる。$(F,I)$全同型はstrictに持ち上がり、$\Lambda=F/I$上恒等な任意の自己同型$\varphi$について$J=I\oplus I[1]$はsquare-zero dg ideal、$\delta=\varphi^\sharp-\mathrm{id}$は像が$J$に入る次数零導分である。$h(f)=\delta(f)[1],h(i[1])=0$は次数$-1$導分で$dh+hd=\delta$。さらに$R[z,dz]$上の$\varphi_z=\mathrm{id}+z\delta$に$dz\,h$を加えると、端点が$id,\varphi^\sharp$のdg代数ホモトピーになる。すべての標数零の非被約基底で自然、massゲージは$\varphi(x)-x=t r_b,\ \varphi(u)-u=s r_a$により含まれる。Morita像での**合成に関するcoherent単位**はstrict商$\mathscr F\to\Lambda$によるので、個々の線形ホモトピーを群のstrict 2-cocycleと同一視しない。relation-lift shearは$(F,I)$不変。相対2自然比較の成立範囲は下記のcotangent表示groupoidの定理を参照する。 [証明](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `prop:qa-q12-dg-ideal-presentation-strict-naturality`・`prop:qa-q12-mass-dg-polynomial-nullhomotopy`。**検算：** 明示模型のrank28非自明自由道／rank8関係道で$BH=G_F-I,\ HB=G_I-I$と$G_FB=BG_I$を$\mathbb Z[\lambda,\mu,t,s]$の恒等式として、同等のローカルSymPyコードを実行PASSした。保存した[計算コード](../computations/verify_q12_presentation_dg.py)のbyte一致再実行、全C組版・独立査読は未実施。
+**関係idealの二項dg模型・mass kernelの明示ホモトピー（原稿上証明）。** $F=T_D(V_{\rm fin})$の関係ideal$I$は$(0,2),(1,3),(0,3)$にだけ成分を持ち$I^2=0$。$F$はrank32、$I$はrank8の直和因子で、準自由dg模型はintrinsicに$\mathscr F\cong F\oplus I[1]$（$d(i[1])=i$）となる。$(F,I)$全同型はstrictに持ち上がり、$\Lambda=F/I$上恒等な任意の自己同型$\varphi$について$J=I\oplus I[1]$はsquare-zero dg ideal、$\delta=\varphi^\sharp-\mathrm{id}$は像が$J$に入る次数零導分である。$h(f)=\delta(f)[1],h(i[1])=0$は次数$-1$導分で$dh+hd=\delta$。さらに$R[z,dz]$上の$\varphi_z=\mathrm{id}+z\delta$に$dz\,h$を加えると、端点が$id,\varphi^\sharp$のdg代数ホモトピーになる。すべての標数零の非被約基底で自然、massゲージは$\varphi(x)-x=t r_b,\ \varphi(u)-u=s r_a$により含まれる。Morita像での**合成に関するcoherent単位**はstrict商$\mathscr F\to\Lambda$によるので、個々の線形ホモトピーを群のstrict 2-cocycleと同一視しない。relation-lift shearは$(F,I)$不変。相対2自然比較の成立範囲は下記のcotangent表示groupoidの定理を参照する。 [証明](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `prop:qa-q12-dg-ideal-presentation-strict-naturality`・`prop:qa-q12-mass-dg-polynomial-nullhomotopy`。**検算：** 明示模型のrank28非自明自由道／rank8関係道で$BH=G_F-I,\ HB=G_I-I$と$G_FB=BG_I$を$\mathbb Z[\lambda,\mu,t,s]$の恒等式として、同等のローカルSymPyコードを実行PASSした。この局所計算は保存した[計算コード](../computations/verify_q12_presentation_dg.py)のbyte一致再実行や独立査読を意味しない。現行組版は[冒頭](#公表に向けた編集と再現)を参照。
 
 **raw mass右同値の多項式A1経路の必要十分条件（原稿上証明）。** 固定頂点の二mass massゲージ$g_{t,s}$、$a=1+\lambda t$、$b=1+\mu s$が定義されるとする。raw右同値全体（mass部分群外の経路も許す）で$\mathrm{id}\rightsquigarrow g_{t,s}$を$R[z]$上の多項式right-equivalenceとして結ぶ必要十分条件は、$\lambda t$と$\mu s$がともに冪零であること。$x:1\to3$と$u:0\to2$はいずれも唯一の一次矢で、右同値族の一次係数$A(z),B(z)\in R[z]^\times$は端点で$1,1+\lambda t$および$1,1+\mu s$になる。単元多項式の非定数係数は全素イデアルで零なので冪零、従って端点差も冪零。逆に両端点差が冪零なら$1+z\lambda t$、$1+z\mu s$の逆元が有限幾何級数で、mass群法則の$g_{zt,zs}$がraw右同値の経路になる。faithfully flat拡大では非冪零な元を冪零にできない。$k$上$(\lambda,t)=(1,1)$は$x$の係数2で経路なし、$k[\varepsilon]/\varepsilon^2$上$(\lambda,t)=(\varepsilon,1)$は経路あり。finite dgの$\mathrm{id}+z\delta$は途中で自己同型でないことを許すので矛盾せず、**Keller局所Moritaのraw right-equivalence自然性を単純なA1経路で証明する方法には本質的な障害**がある。証明は[Cの命題](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `prop:qa-q12-raw-mass-a1-path-obstruction`。双対数と可逆cubicの例の有限検算はローカルSymPyでPASS。現行[Q12再現コード](../computations/verify_q12_presentation_dg.py)はdg自己準同型補間とraw right-equivalence経路を区別する。
 
 **非完備Ginzburg dgの全多項式右同値のstrict持上げ（原稿上証明）。** Keller–Yang, *Derived equivalences from mutations of quivers with potential*, Lemma 2.9（[著者PDF](https://webusers.imj-prg.fr/~bernhard.keller/publ/KellerYangDerEqQuivMut.pdf)、印字p.6）を一次原文・画像で照合した。原典は**完備**Ginzburg dgの定理だが、二massのmassゲージ・relation-lift shear・frame変更は$\varphi,\varphi^{-1}$が有限の道多項式なので、Keller–Yangの逆写像$\psi(b)=\sum_p c_{p,b}p$の非可換Fox公式$\widetilde\varphi(a^*)=\sum_{b,p,j:p_j=a}c_{p,b}\,\varphi(p_{j+1}\cdots p_m)b^*\varphi(p_1\cdots p_{j-1})$は非完備でも有限和になる。$\widetilde\varphi(a)=\varphi(a),\widetilde\varphi(\omega_i)=\omega_i'$を加えるとcyclic derivativeとCasimirのchain ruleで**strict dg同型**、合成・単位・任意非平坦基底変更のcocycleもstrictに閉じる。前回の純線形frame（逆転置）命題はこの特例として現行C内に保持。massの一方に対して$\varphi(x)=ax+tq,\varphi(y)=a^{-1}(y-tp)$なら、圧縮四記号$W=yq+px+\lambda yx$で$\widetilde\varphi(x^*)=a^{-1}x^*,\widetilde\varphi(y^*)=ay^*,\widetilde\varphi(q^*)=q^*-ta^{-1}x^*,\widetilde\varphi(p^*)=p^*+ty^*$となる。非可換SymPy実行で巡回potential不変性、4逆矢微分、degree−2の$\sum[a,a^*]$恒等式をPASS。[再現コード](../computations/verify_q12_ginzburg_fox.py)は圧縮モデル用であり、全十二矢の証明は原稿のFox chain rule。**cotangent表示groupoid上では次の定理で2自然性を原稿上証明し、任意raw QP全群oidへの無条件な拡張は未主張。** `thm:qa-q12-cotangent-keller-pseudonatural`。元からのraw A1経路の冪零必要十分条件は依然成立し、strict dg同型があることと矛盾しない。
 
-**cotangent表示groupoidの2自然Keller比較（原稿上証明）。** 二項準自由dg解消$\mathscr F=T_D(V^0\oplus V^{-1})$に対し、Keller (2011) Proposition 3.7の普遍非可換微分双加群解消をperfect双対化すると、Proposition 6.6の$\Pi_3(\mathscr F)$のCasimir dg模型（非完備Ginzburg）となる。半自由dg同型$\theta$のFox chain mapを逆双対化すれば、Keller–Yang Lemma2.9のstrict Ginzburg右同値持上げを再現する。特に$\rho_a,\rho_b,\rho_i$を次数$-1$の関係生成元、$r_i=h_i+x\ell_i+m_i u$を長関係、$p=\sum\ell_iT_i,\ p'=\sum T_im_i$とすると、massゲージは$\rho_a\mapsto b\rho_a,\rho_b\mapsto a\rho_b,\rho_i\mapsto\rho_i+t\rho_b\ell_i+s m_i\rho_a$に持ち上がり、逆双対が$y\mapsto a^{-1}(y-tp),v\mapsto b^{-1}(v-sp')$を与える。関係lift変更$r_i'=r_i+w_i r_a+r_bu_i$でも$\rho_i^{\rm old}\mapsto\rho_i^{\rm new}-w_i\rho_a^{\rm new}-\rho_b^{\rm new}u_i$の逆双対が既知のshearを与える。合成・mass/shear半直積はstrictなdg関係写像から従う。Keller Proposition4.2は$\Pi_3(\mathscr F)\to\Pi_3(\Lambda)$のMorita自然性を与え、**$\Gamma_3\simeq_{\rm Mor}\Pi_3(\Lambda)$のzigzagはcotangent presentation groupoid上で2自然**。$H_2$実現可能開では$\Pi_3\to\operatorname{Jac}$の形式性を合成して$D(\Gamma_3)\simeq D(\operatorname{Jac})$も同じgroupoidで2自然。mass/shearの有限商像は単位であり，Morita値の降下に余分な慣性は残らない。**適用範囲：** 2自然比較は指定cotangent表示groupoid上で成立し、ruling間の単一right-equivalenceは含まない。証明：[主定理](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `thm:qa-q12-cotangent-keller-pseudonatural` と[H2系](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `cor:qa-q12-h2-ky-keller-morita-pseudonatural`。記号監査：[rank4関係逆双対と半直積の検算コード](../computations/verify_q12_cotangent_morita.py)。同等の局所SymPyコードでは5群の多項式／有理式同一性がPASS。GitHub上のコードbyte一致再実行と全Cの組版・独立数学監査は未実施。
+**cotangent表示groupoidの2自然Keller比較（原稿上証明）。** 二項準自由dg解消$\mathscr F=T_D(V^0\oplus V^{-1})$に対し、Keller (2011) Proposition 3.7の普遍非可換微分双加群解消をperfect双対化すると、Proposition 6.6の$\Pi_3(\mathscr F)$のCasimir dg模型（非完備Ginzburg）となる。半自由dg同型$\theta$のFox chain mapを逆双対化すれば、Keller–Yang Lemma2.9のstrict Ginzburg右同値持上げを再現する。特に$\rho_a,\rho_b,\rho_i$を次数$-1$の関係生成元、$r_i=h_i+x\ell_i+m_i u$を長関係、$p=\sum\ell_iT_i,\ p'=\sum T_im_i$とすると、massゲージは$\rho_a\mapsto b\rho_a,\rho_b\mapsto a\rho_b,\rho_i\mapsto\rho_i+t\rho_b\ell_i+s m_i\rho_a$に持ち上がり、逆双対が$y\mapsto a^{-1}(y-tp),v\mapsto b^{-1}(v-sp')$を与える。関係lift変更$r_i'=r_i+w_i r_a+r_bu_i$でも$\rho_i^{\rm old}\mapsto\rho_i^{\rm new}-w_i\rho_a^{\rm new}-\rho_b^{\rm new}u_i$の逆双対が既知のshearを与える。合成・mass/shear半直積はstrictなdg関係写像から従う。Keller Proposition4.2は$\Pi_3(\mathscr F)\to\Pi_3(\Lambda)$のMorita自然性を与え、**$\Gamma_3\simeq_{\rm Mor}\Pi_3(\Lambda)$のzigzagはcotangent presentation groupoid上で2自然**。$H_2$実現可能開では$\Pi_3\to\operatorname{Jac}$の形式性を合成して$D(\Gamma_3)\simeq D(\operatorname{Jac})$も同じgroupoidで2自然。mass/shearの有限商像は単位であり，Morita値の降下に余分な慣性は残らない。**適用範囲：** 2自然比較は指定cotangent表示groupoid上で成立し、ruling間の単一right-equivalenceは含まない。証明：[主定理](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `thm:qa-q12-cotangent-keller-pseudonatural` と[H2系](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex) `cor:qa-q12-h2-ky-keller-morita-pseudonatural`。記号監査：[rank4関係逆双対と半直積の検算コード](../computations/verify_q12_cotangent_morita.py)。同等の局所SymPyコードでは5群の多項式／有理式同一性がPASS。この局所検算はGitHub上のコードbyte一致再実行や全Cの独立数学監査を意味しない。現行組版は[冒頭](#公表に向けた編集と再現)を参照。
 
 **普遍Tor障害の適用範囲。** 非正複体一般にはtruncation三角から$\operatorname{Tor}_2(H^0C,R')\to H^{-1}C\otimes_R R'\to H^{-1}(C\otimes_R^{\mathbf L}R')\to\operatorname{Tor}_1(H^0C,R')\to0$が従い、双対数$R=k[\varepsilon]/(\varepsilon^2)$、$C=k[0]$で負一次の基底変更は失敗する。これは一般の導来tensorの障害であり、$H_2$開の$\Pi_3$では全次数消滅により障害が現れない。
 
-**C4全43 TeXの現行ソース静的監査（2026-11-23）。** GitHub最新mainの`papers/nc-quadric-surface-avatar.tex`とそこから直接inputされる42分割節を全て取得し、同一パーサでラベル868・相互参照947・引用キー使用数241を数えた。未変更40ファイルの合計はラベル711・参照661・引用202、変更済みの主原稿/C3/相対rotated heart 3ファイルはラベル157・参照286・引用39。旧43ファイルの参照全解決とGit blob同一性の検証を引き継ぎ、新50ラベルと旧40ファイルの衝突なし・新参照32種類のうち変更3ファイルの定義30、残2は`relative_avatar_heart_comparison.tex`で直接定義確認。現行91 bibキーに未定義引用なし、各ファイルのTeX begin/end不均衡なし、42のinputパスに重複なし。以前の235引用と今回の241件の差の原因は未確定（抽出規則の違いが考えられる）。今回は最新ソースを**同一規則で抽出した241件**を現行値とする。**未実行：** `python3 scripts/check.py papers`、`latexmk`/LuaLaTeX全稿、PDF/SyncTeX表示、全数学的独立監査・形式証明。接続経路のGitHubソースを静的に読んだのであり、ローカルcheckoutはDNS制約で不可。
+**C4の43 TeXに対する指定ソース静的監査（2026-11-23）。** GitHub最新mainの`papers/nc-quadric-surface-avatar.tex`とそこから直接inputされる42分割節を全て取得し、同一パーサでラベル868・相互参照947・引用キー使用数241を数えた。未変更40ファイルの合計はラベル711・参照661・引用202、変更済みの主原稿/C3/相対rotated heart 3ファイルはラベル157・参照286・引用39。旧43ファイルの参照全解決とGit blob同一性の検証を引き継ぎ、新50ラベルと旧40ファイルの衝突なし・新参照32種類のうち変更3ファイルの定義30、残2は`relative_avatar_heart_comparison.tex`で直接定義確認。現行91 bibキーに未定義引用なし、各ファイルのTeX begin/end不均衡なし、42のinputパスに重複なし。以前の235引用と今回の241件の差の原因は未確定（抽出規則の違いが考えられる）。この指定静的監査では**同一規則で抽出した241件**を数えた。全数学的独立監査・形式証明は含まない。現行ソースチェッカー・全稿組版・PDF/SyncTeXの確認範囲は[冒頭](#公表に向けた編集と再現)を参照。
 
 **内在的H2上のSerreとpointed heart。** 既存の有限square↔normal foundation相対同値と全H2の明示開を使い、normal full strong `T=⊕E_i` を実際の相対heart内に取る。 `Θ_Λ^{⊗^L n}≃RHom(T,tⁿT)` のforward Ext消滅とperfect-fiber判定により、全 `n≥0` で `Jac(Q12,W)_n≅Hom(T,tⁿT)` と基底変更を得る。Euler行列 `G=[[1,2,4,6],[0,1,2,4],[0,0,1,2],[0,0,0,1]]` の `(G^{-1}Gᵗ)^{-n}` から全階数 `64n²+64n+24`。相対AZ ample・opposite square dualizationから左右Noetherと `(qgr Jac,πe0Jac,(1))≃(C,O,t)` を得る。対応は**H2実現可能開**であり、一般のraw QPには拡張しない。
 
@@ -183,13 +189,13 @@ B v0.43 の公表前内部監査（2026-11-25）。標数零の代数閉体上�
 
 **冪零massでの慣性群の加法化。** $\lambda^N=0$かつ基底が$\mathbb Q$代数なら$\mathcal U_\lambda=\operatorname{Spec}R[t,(1+\lambda t)^{-1}]$は$z=\sum_{j=1}^N(-1)^{j-1}\lambda^{j-1}t^j/j$で$\mathbb G_a$に同型（逆は$t=\sum_{j=1}^N\lambda^{j-1}z^j/j!$）。$\lambda=\epsilon,\epsilon^2=0$では$z=t-\epsilon t^2/2$。二massがともに冪零なら局所ゲージは$\mathbb G_a^2$となる。これは全mass軸のGm/Ga遷移やgerbeの大域自明化を主張しない。証明は[C3のnilpotent log補題](../papers/quiver-avatar/cubic_qp_foundation_groupoid.tex)。一般係数での相対対角分裂・ordinary idealは一般補題で原稿上証明済み。双対dg模型とcyclic derivativeの明示式もC原稿上追加した。次は関係lift・同型層のcoherent降下、左右Noether/同じheart・ruling mutationをさらに監査する。
 
-**数値検算。** 数値Eulerの16頂点対で総階数(68,52,8)→24、normal Serreの全次数式 `64n²+64n+24` はSymPyの整数・記号計算で独立検算した。[再現コード](../computations/verify_q12_diagonal_euler.py) の現行GitHub blob SHA `8b5d72e6ce31792a665781b4ca560207d9b4a99d` と同一byteのファイルを読み戻してPython 3で直接再実行した。16頂点対Euler・Serreの全$n$記号式・古典dual normalの非先頭構造対象$Q_0$とKünneth高次Ext消滅の三検査は全てPASS。これは他の検算スクリプトの同一byte実行を意味しない。数値は対角複体の完全性やfppf同値の形式証明ではない。Keller ordinary idealと相対対角の全基底変更・normal反対代数からの左Noetherは現行Cの証明を入口に監査済み。次は全IsomとS2/coherent heartを独立監査し、C4の一次文献比較・LuaLaTeX全稿組版・PDF表示を実行する。H2外の一般AS/avatar表示の分類の追加可能性は独立に評価する。
+**数値検算。** 数値Eulerの16頂点対で総階数(68,52,8)→24、normal Serreの全次数式 `64n²+64n+24` はSymPyの整数・記号計算で独立検算した。[再現コード](../computations/verify_q12_diagonal_euler.py) の現行GitHub blob SHA `8b5d72e6ce31792a665781b4ca560207d9b4a99d` と同一byteのファイルを読み戻してPython 3で直接再実行した。16頂点対Euler・Serreの全$n$記号式・古典dual normalの非先頭構造対象$Q_0$とKünneth高次Ext消滅の三検査は全てPASS。これは他の検算スクリプトの同一byte実行を意味しない。数値は対角複体の完全性やfppf同値の形式証明ではない。Keller ordinary idealと相対対角の全基底変更・normal反対代数からの左Noetherは現行Cの証明を入口に監査済み。全IsomとS2/coherent heartは現行Cの指定範囲に証明があり、この数値検算とは別の入力である。現在の一次文献照合は `literature.md`、組版・PDF表示は[冒頭](#公表に向けた編集と再現)を参照。H2外の一般AS/avatar表示への拡張は公表の必須課題ではない。
 
 ## 全H2のGram pencil不変式環と明示good moduli
 
 **現行結論（論文Cの定理）。** 二つのGram二次形式 \(S_f=fJf^{\rm t},S_g=gJg^{\rm t}\) の四次pencilの係数を \(F^2,I_1,I_2,I_3,G_0^2\) とし、\(A_2=FG_0,B_2=I_2,X_3=FI_3,Y_3=G_0I_1,D_4=I_1I_3,C_3=X_3+Y_3\) とする。順序付きの半不変式環は \(k[A_2,B_2,X_3,Y_3,D_4]/(X_3Y_3-A_2D_4)\)、非順序は \(k[A_2,B_2,C_3,D_4]\)（重み2,2,3,4）。非順序good moduliは重み付き射影三空間の明示開である。\(L_2=B_2-2A_2,\ \Delta_8=(D_4+4A_2L_2)^2-4L_2C_3^2\) と置けば \(\Delta_8=256P_fP_g\)、中央affine chartは \(D_+(\Delta_8)\)、座標環は重み零局所化。noncubic閉曲線は\(A_2=C_3=0,\ D_4\ne0,\ \chi=B_2^2/(4D_4)\)。特異点は\(p_3=[0:0:1:0]\)の\(1/3(1,1,2)\)と\(p_4=[0:0:0:1]\)の\(1/2(1,1,1)\)だけ。**全証明**は [CのGram pencil節](../papers/quiver-avatar/global_h2_invariant_hull.tex) へ移した。一般の二対称形式pencilの不変式定理はBhargava–Gross–Wang §4.2の既知結果であり、本研究では線形化・ruling交換・H2開・noncubic境界への適用を証明した。包括的新規性は未確認。
 
-**検証・次の核心。** SymPyで四行列の稠密標本と階数三の標本、binary二形式正規形で交差多項式と\(\Delta_8\)、\(\chi\)を厳密算術で検算した。再現コードは `computations/verify_global_h2_pencil_invariants.py`。**GitHub上の同ファイルをGit blob SHA `85c78e1b7eaac07a05b5a8708ee9bc0e1f15dc34` と照合したローカルコピーで実行し、境界記号式・有理数4組（rank3を含む）・Hilbert係数が全てPASS**。これは不変式環の有限生成・相対群oidを形式証明したものではない。C2の大域good moduliの環・中央chart・二特異点の記述は原稿上到達した。**現行優先はC3の独立監査とC4の文献・組版・公表準備である。** 全H2実現可能開の二mass相対QP/foundation、ordinary Jacobian/Serre、二段剛体化とruling mutationはC3原稿上の証明に到達した。外側の全AS/avatar/QP stackとH2の無条件同値を主張せず、一次資料の仮定・一般非被約底・Noether性・coherent descentを検証する。
+**検証・次の核心。** SymPyで四行列の稠密標本と階数三の標本、binary二形式正規形で交差多項式と\(\Delta_8\)、\(\chi\)を厳密算術で検算した。再現コードは `computations/verify_global_h2_pencil_invariants.py`。**GitHub上の同ファイルをGit blob SHA `85c78e1b7eaac07a05b5a8708ee9bc0e1f15dc34` と照合したローカルコピーで実行し、境界記号式・有理数4組（rank3を含む）・Hilbert係数が全てPASS**。これは不変式環の有限生成・相対群oidを形式証明したものではない。C2の大域good moduliの環・中央chart・二特異点の記述は原稿上到達した。**現行優先は[工程表](../PUBLICATION_ROADMAP.md)を正本とし、偏極の明示認識・分岐の幾何的意味・主定理への依存の点検を研究価値に応じて選ぶ。** 全H2実現可能開の二mass相対QP/foundation、ordinary Jacobian/Serre、二段剛体化とruling mutationはC3原稿上の証明に到達した。外側の全AS/avatar/QP stackとH2の無条件同値を主張せず、一次資料の仮定・一般非被約底・Noether性・coherent descentを検証する。
 
 ## 全H2の三半不変式と良モジュライ
 
@@ -209,7 +215,7 @@ B v0.43 の公表前内部監査（2026-11-25）。標数零の代数閉体上�
 
 **貼合せの再現。** `python3 computations/verify_cubic_inversion_global_maps.py`。重み付き対合、逆Gramの相似、rank-one随伴tensorの全記号式、固定scheme、二重射、除外直線、ζf指標の21項目を厳密検算する。ρf/gの降下はχ0と異なる指標の環を同一視せず、Alper Theorem6.6の普遍性を使う。
 
-**次の課題。** 半不変環全体の生成元・関係式、中央affine補完および局所特異性は上のGram pencil節で決定した。これを入力として、最小8/10/12本矢QPのright-equivalenceの慣性と実際の相対AS群oidを比較する。
+**現在の比較範囲。** 半不変環全体の生成元・関係式、中央affine補完および局所特異性は上のGram pencil節で決定した。H2実現可能開の二mass QP/foundationと相対heartの比較もCに証明がある。最小8/10/12本矢の型を横断するときは非最小表示とscheme壁を使い、任意raw QP族の分類を含めない。
 
 ## 全H2開の四交差条件と二十式
 
@@ -243,7 +249,7 @@ B v0.43 の公表前内部監査（2026-11-25）。標数零の代数閉体上�
 
 **再開に必要な規約。** B=C(Λ)、A_{4q+j,4p+i}=e_jB_{q−p}e_i、Pack(M)_ne_i=M_{i−4n}。Λの二段階積の核Rはrank4で、最長道長二の短対角解消から通常のJacobian表示を直接得る。Keller Theorem6.10のordinary relation ideal生成に関する訂正も満たす。全整数の頂点線束変更ではA′_{ba}=L_b A_{ba} L_a⁻¹、単純解消の最左係数はL_i L_{i−4}⁻¹である。canonical族と任意の別AS族を線束無視で同一視しない。
 
-**次の課題。** rank16↔rank24の相対stack同値、全H2開の20式判定、determinant境界の横断性と非順序商の正規化は確立した。半不変式によるaffine開被覆と大域good moduliを構成したので、既存GITの具体的不変式と境界像を比較する。
+**現在の到達範囲。** rank16↔rank24の相対stack同値、全H2開の20式判定、determinant境界の横断性と非順序商の正規化に加え、既存GIT開との同型と境界像も `global_h2_cubic_git_comparison.tex`・`global_good_moduli_boundary_images.tex` で原稿上証明済み。新しい大域分岐方程式との座標辞書を次の限定課題とする。
 
 ## 相対行列式開と同じheartの全標準頂点
 
@@ -318,7 +324,7 @@ B v0.43 の公表前内部監査（2026-11-25）。標数零の代数閉体上�
 
 全halving schemeは $[2]^{-1}(P)=\operatorname{Spec}K[X,Z]/(X^2-t^r,Z^2-1-2X)$、$Y=XZ$。一根共有では二つの $\operatorname{Spec}K(\sqrt t)$、一致では四つの $\operatorname{Spec}K$。一根共有のKummer classは指定基底で $(t,1)$。全交換はこの四点torsorと $\{\pm1\}$ の積。一致では全四translation補正が元模型の同型に延長し、共有根では未修正模型の成分数が異なる。最小正則模型では定義体上の全補正が延長し、成分cycleに四分の一回転で作用する。
 
-今回の範囲では直接証明と相互読取りを完了したが、包括的新規性・形式証明・外部査読を完了したとはしない。noncubic由来の全四位相は上節で判定した。全標準頂点の体上判定は上節で閉じた。次は全square AS heartと既知文献に対する貢献範囲の絞り込みを扱う。
+今回の範囲では直接証明と相互読取りを完了したが、包括的新規性・形式証明・外部査読を完了したとはしない。noncubic由来の全四位相は上節で判定した。全標準頂点の体上判定は上節で閉じた。指定相対square AS heartは `thm:qa-all-relative-square-as-heart` で原稿上証明済み。既知文献に対する貢献範囲の絞り込みは別に必要である。
 
 ## Fricke境界の共通正則模型と二次線束
 
@@ -563,7 +569,7 @@ D(g_1,g_2)=-2D,\quad \operatorname{Res}(g_1,g_2)=J.
 
 **実行済み検証。** C v4.64は日本語LuaLaTeXで319ページのPDFとSyncTeXを生成し、新定理とQP判定のページを表示して確認した。A/B/Cのsource checkerと論文間参照検査はPASS。CのPDFリンク先重複はhyperrefに通しIDを使わせて解消した。既存の版面幅警告、独立数学監査および包括的文献照合は残る。二massの計算コードには未閉括弧が一箇所あり、修正後に当該コードの全検算を再実行した。
 
-**原稿上証明済み。** 成分局所自由な指定相対AS族は、最小矢の階数が跳んでも、有限対角と右頂点単純の非最小相対射影解消を持つ。四頂点窓を有限区間のVerdier商でつなぎ、全整数代数を初期有限foundationと線束 $L_i=\operatorname{Ext}^3_A(S_{i+4},P_i)$ から自然に復元する。窓制限の自己同型核はfppf層として整数添字の $\mathbb G_m$ の積。周期標識忘却の2-fiberは、四つずらしたAS族へのIsom層で、有限foundationのIsomと双対線束のIsomの積に分かれる。$\mathbb P^1$ 上で古典的square fiberを保つ大域周期化不能例を得た。双対数上の最小矢係数は非perfectでもこの復元を適用できる。残る課題は幾何avatarの相対heart、QP適合軌跡、比較射の全域とそのH2内外のファイバー。[ASの証明](../papers/quiver-avatar/as10_mutation_classification.tex)。
+**原稿上証明済み。** 成分局所自由な指定相対AS族は、最小矢の階数が跳んでも、有限対角と右頂点単純の非最小相対射影解消を持つ。四頂点窓を有限区間のVerdier商でつなぎ、全整数代数を初期有限foundationと線束 $L_i=\operatorname{Ext}^3_A(S_{i+4},P_i)$ から自然に復元する。窓制限の自己同型核はfppf層として整数添字の $\mathbb G_m$ の積。周期標識忘却の2-fiberは、四つずらしたAS族へのIsom層で、有限foundationのIsomと双対線束のIsomの積に分かれる。$\mathbb P^1$ 上で古典的square fiberを保つ大域周期化不能例を得た。双対数上の最小矢係数は非perfectでもこの復元を適用できる。指定相対AS族のheartとH2標識のファイバーは `thm:qa-all-relative-square-as-heart`、`thm:qa-all-as-relative-h2-pointing-fibers`、`cor:qa-avatar-pointing-by-quiver` に証明がある。これを任意のraw QP族の無条件な比較へ拡張しない。[ASの証明](../papers/quiver-avatar/as10_mutation_classification.tex)。
 
 **原稿上証明済み。** 指定重み付きraw QPの全Isomを係数比較で表示した。適合性は成分余核のminor、単純間bar Tor、双対分解の三条件で全次数を判定する。有限打切りは未証明。一組だけ可逆なmassを消したraw商は残る十矢の商と $B\mathbb G_m$ の積。$W=\epsilon yx$ のraw慣性は非平坦で、実際のAS窓の比較核がsmoothであるという既存結果とは適用範囲が異なる。[QPの証明](../papers/quiver-avatar/qp_presentations.tex)。
 
@@ -1069,12 +1075,12 @@ $[-2]a_X=N$の相対半点。詳しくはCの
 cor:qa-ou-relative-regular-semisimple-potential。
 potentialを選ぶ前の一般quintupleの全相対groupoid比較までは含めない。
 
-**現行の未解決課題。** この同型は滑らかな対角稠密開で
+**この比較の射程。** この同型は滑らかな対角稠密開で
 Jacobian・指定点・torsorについて確立したものであり、
 potentialを選ばない一般quintupleの全相対族、粗GIT全域のuniversal曲線、
 中心スカラー剛体化後の慣性・微分・pointed fiber、
 nodal・cuspidal境界への延長を主張しない。
-次はpotentialを選ばない一般quintupleへの相対groupoid降下と慣性・接写像を調べる。
+potentialを選ばないgeometric quintupleからH2への相対忘却・一般慣性・一般接写像自体は `thm:qa-geometric-cubic-relative-forgetting` と `thm:qa-quintuple-h2-generic-etale` に証明がある。これを上のspectral torsor同型の無条件な全域拡張と同一視しない。
 
 **Picardの半点とnodal境界障害。**
 Bのlem:picard-halvesでは根空間
@@ -1245,12 +1251,7 @@ rem:qa-ou-trace-zero-extra-stabilizer。
 再現資産computations/verify_ou_special_reflection.py。
 実施した独立検算は有理数上のquartic/Weierstrass恒等式・
 j・二反射行列・有限抽象群計算で、全相対スタック証明の形式検証ではない。
-**残る課題**はj=0,1728、noncubic境界、相対ruling mutationの全降下、
-global coarse/good moduliの存在。局所粗同型を大域に延長したと主張しない。
-
-**次の核心：** 特殊cubicのη−δ∈E[2]・δ∈E[2]・
-j=0,1728等のruling交換固定点と慣性増大を調べる。
-滑らかな二捩れ座の局所粗分岐は確定。次はj=0,1728の楕円追加自己同型とnoncubic境界でのfiber・正規形・有限性、相対ruling mutationの延長を監査する。
+**現行の到達範囲。** j=0,1728の二cubic開と一cubic例外は下記のCM結果、noncubic境界はBの相対表示、大域ruling降下はCの有限étale二重被覆で原稿上証明済み。全H2にはgood moduliが存在する一方、幾何同型類を分類するcoarse algebraic spaceは存在しない。局所粗同型だけを大域へ延長した結論ではない。次の限定課題は、既存の二捩れ・慣性の記述を大域分岐座標に結び、χ=0境界点の法表現と長さ4のfiberを照合することである。
 
 **複素乗法点の二cubic開と一cubic例外（Cで証明）。**
 滑らかな許容楕円四つ組の差η,δがδ≠0、η∉{0,δ,2δ}を満たすなら、
@@ -1301,7 +1302,7 @@ cor:qa-ou-one-cubic-fiber-and-nonfinitenessが証明正本。
 有限群・Legendre恒等式の検算資産：
 computations/verify_ou_cm_automorphisms.py。
 この例は*一cubic境界*の現象であり、全H2のnoncubic locusの分類ではない。
-Artin形式変形の二normal foundation持上げとmutation交換は解決。次はこれを有限型非被約基底に代数化し、full noncubic境界とのgroupoid比較を完成すること。
+Artin形式変形の二normal foundation持上げに加え、大域有限étale ruling被覆と実現可能foundation開の相対同定は `thm:qa-global-two-ruling-etale-cover`、`thm:qa-intrinsic-h2-open-in-foundation-stack` で原稿上証明済み。全foundation点のH2実現を主張するものではない。
 
 **全H2の二normal ruling有限étale選択被覆とfinite foundation開（Cに証明）。**
 Bの全H2 smooth atlas U→H2は各成分でfull flat normal foundation
@@ -1526,10 +1527,10 @@ Gm⁴の中心スカラーは頂点共役としてpointed恒等となり、
 剛体化後の一般開の慣性・微分・pointed fiber、および滑らかな二捩れ特殊座の局所粗型は決定した。非線型geometric以外の境界の全相対比較は未完成。
 
 **再開する数学的核心。**
-全H2のnormal ruling選択被覆とfinite foundation表現開への開埋込はCに証明を記載した。次は相対Isom/K剛体化/Artin効果性を独立に監査し、実現可能開Wを計算可能な有限条件で決める。一般のpointed忘却は表示スタック→H2でsmooth相対次元0、
+全H2のnormal ruling選択被覆とfinite foundation表現開への開埋込はCに証明を記載した。実現可能開の四交差条件による有限判定も `thm:qa-square-explicit-h2-open` で原稿上証明済み。これらの依存に関する独立監査の範囲は各検証記述と区別する。一般のpointed忘却は表示スタック→H2でsmooth相対次元0、
 正則半単純開で有限étale次数2・慣性μ₂²同型・KS同型となる。
 さらに稠密開のcanonical S₂ deck商を取れば内在H2そのものに同値。
-片側・交点の二捩れ特殊座での局所慣性と粗分岐に加え、j特殊値の二cubic開でのCM障害除去と一cubic境界fiber一点・A4例外を解決。点曲線側のnoncubic相対復元とsmooth spectralのgerbe比較は証明済みであり、自然なspectral射の境界標的・全fiberは証明済みであり、次は一般avatar族のpointed認識と全AS/QPの比較を調べる。粗分岐とstack的étale性の区別を保つ。
+片側・交点の二捩れ特殊座での局所慣性と粗分岐に加え、j特殊値の二cubic開でのCM障害除去と一cubic境界fiber一点・A4例外を解決。点曲線側のnoncubic相対復元とsmooth spectralのgerbe比較は証明済みであり、自然なspectral射の境界標的・全fiberは証明済みであり、指定avatar・相対AS族のpointed認識も現行Cに証明があり、任意raw QPへの無条件な拡張は対象外である。粗分岐とstack的étale性の区別を保つ。
 `lem:elliptic-two-reflections` と
 `cor:two-intrinsic-foundations` の相対化が最も具体的な手掛かり。
 Bの相対同値と効果性に関する点検範囲は[相対理論の監査](#論文bの内在的相対理論の点検)に記載する。
@@ -1596,11 +1597,10 @@ computations/verify_noncubic_boundary.py に統合した。
 今回独立に実行したのは各四つの群作用の多項式恒等式、
 Jacobianの非零minorとHilbert数値の確認までである。
 
-**次の数学的課題。** AHR共通étale近傍上のgood moduli射を、
-$\mathfrak H_2$のZariski開へ降下できる条件を検討する。
-同時に一般cubicのOkawa–Ueda GIT表示から内在H2への
-根・四窓・rulingを忘れる射の相対fiberを、
-境界と慣性を保って比較する。
+**大域結果との関係。** 全H2のgood moduliはCの飽和半不変式開から構成済みであり、
+AHR共通étale近傍だけをZariski降下したものではない。
+一般cubicのruling忘却・境界・慣性の比較はCに証明がある。
+全平方根やambientまで付加した忘却の相対fiberは別の課題として区別する。
 相対形式対で使うBの依存証明の点検範囲は研究方針に示す。
 
 ## noncubic 被約境界の相対商・慣性・good/coarse 比較
@@ -1678,7 +1678,7 @@ cohomological affinenessにより反証する。
 
 **次に点検すること。**
 一致類の全慣性とAHR形式局所模型の仮定・不変式は本ノート冒頭へ統合した。
-次は局所good moduliのZariski降下と一般cubic GIT表示との比較を研究する。
+全H2のgood moduliは共通半不変式の飽和開から別に構成し、cubic GIT開との比較も `global_h2_cubic_git_comparison.tex` に証明がある。局所AHR近傍だけからZariski降下を推論しない。
 各稿の組版・内部監査の到達範囲は研究方針を参照。
 
 ## 指定 Artin 同型の持上げとsmooth atlas・framed実現
@@ -1737,11 +1737,11 @@ smooth atlasのArtin持上げ→smooth性を共通補題へ統合した。
 B相対認識節末尾の全Artin・framed結果の誤ったAへの引用を、
 B内部の正しい定理・系へ訂正した。
 変更対象4節のTeX環境バランスと補題引用の静的点検はPASS。
-31分割節の一括GitHub取得検査は接続側の操作数上限で未実施、
-全checkerとLuaLaTeX組版、全数学的証明の独立監査も未完了。
+この指定検査を全数学的証明の独立監査とは扱わない。
+現行checkerとLuaLaTeX組版は[冒頭](#公表に向けた編集と再現)を参照。
 noncubic境界の相対groupoid・慣性・good/coarse moduliは
 本ノート冒頭の現行整理に統合した。
-次は一致根対の形式局所AHR線型化と全非連結慣性を検証する。
+一致根対の形式局所AHR線型化と全非連結慣性も、Bの `thm:noncubic-coincident-formal-pair` と `prop:noncubic-coincident-full-normal-representation` に証明がある。
 
 ## 同じ Serre 根の中央 AS4 被覆：有限条件から全次数へ
 
@@ -1802,7 +1802,7 @@ $B[g]$へ帰着する。これらはBの証明本文を相互依存まで監査�
 内在的$\mathfrak H_2$の全公理を満たす段階で、
 境界横断Artin持上げ、指定pointed同型のlift、
 smooth finite-type atlasとX_asの降下を再検証する。
-公開前の三稿sourceチェッカー・LuaLaTeX組版も未実施である。
+現行三稿のsourceチェッカー・LuaLaTeX組版の確認範囲は[冒頭](#公表に向けた編集と再現)を参照。
 
 ## cubic二開と$I$進完備化による普遍Noetherian貼合せ
 
@@ -2271,27 +2271,27 @@ A=k\langle x,y,z\rangle/(xz+zx+y^2)
 
 ## スタック構成の現状
 
-証明の所在は `papers/moduli/noncubic_stack.tex` と `papers/moduli/foundation_stack.tex`。表示と相対内在的moduliの区別を維持する。
+基礎的な表示の証明は `papers/moduli/noncubic_stack.tex` と `papers/moduli/foundation_stack.tex`。その後の相対認識はBの `relative_recognition.tex`・`h2_smooth_atlas.tex`、実現可能foundation開の同定はCの `git_comparison.tex`・`square_explicit_h2_open.tex` を参照する。以下は現行証明の到達範囲であり、今回の全面的な独立証明監査を意味しない。
 
-| 結果 | 確立した範囲 | 残る比較 |
+| 結果 | 確立した範囲 | 適用範囲・残る比較 |
 | --- | --- | --- |
 | noncubic `[P/G]` | 被約境界Nとの相対同値を証明。smooth finite type Artin、dim1、全pointed慣性を保持 | 全fiberがnoncubicである非被約族がNに因数分解するとは限らない |
 | 根配置への射 | 順序付き局所表示上μ2² gerbe。S2は二因子を交換 | μ2²は真の自己同値であり除かない |
-| χによるgood moduliとDM粗モジュライ | N→A¹はgood。N^DM→A¹は任意底変更と両立するcoarseだがgoodでない。Nと全H2のcoarse algebraic spaceは存在しない | 共通étale近傍のgood moduliを全H2へ降下できるかは未確定 |
+| χによるgood moduliとDM粗モジュライ | N→A¹はgood。N^DM→A¹は任意底変更と両立するcoarseだがgoodでない。Nと全H2のcoarse algebraic spaceは存在しない | 全H2のgood moduliはCの共通半不変式の飽和開から別途構成済み。AHR近傍だけからZariski降下を推論しない |
 | 表示族の局所AS被覆 | étale局所の交換対合、全次数有限自由、中央正則切断とZhang twist。相対Serre・全相対認識も成立 | 被約境界との相対比較はNpres≃Nで確立 |
-| foundation `F=[A64/(G/K)]`、K≅Gm³ | smooth finite type、dim3。全H2のfoundationが入る。HH≥3=0、dimHH²−dimHH¹=3 | 内在的H2実現部分の有限表示、相対Serre/AZ条件 |
-| rulingとfoundationの二択 | rank-one TF exceptionalと反Serre Hilbert多項式で二rulingを内在認識。normal helixで作るfoundationが二つ | 任意の内在的族における相対存在・底変更・降下 |
-| 相対ruling交換とQ_fnd | F0上の二短完全列交換がcoherentなS2作用。Q_fnd=[F0/S2]はsmooth finite type、dim3。F0→Q_fndはrepresentableな有限étale二重被覆 | 内在的H2族のruling被覆との相対同定 |
-| 全H2(k)のgroupoid | H2(k)→Q_fnd(k)は全充満。全幾何点のpointed慣性も一致 | 任意基底上の相対全忠実性・本質的全射性 |
-| cubic geometric開部分 | `[Gr(2,8)_geo/(PGL2)^3]`、smooth finite type、dim3。相対認識と全cubic smooth開部分は成立 | noncubic境界を含む一様認識 |
-| 実現集合Yの成分 | cubic非空開C⊂Y⊂underlying(Q_fnd)。誘導位相でYは既約かつ連結、各成分数1 | 内在的相対moduliの位相との一致 |
-| 全noncubic点へのcubic特殊化 | xと可換Qのcubic foundation点yを結ぶ線の開部分。0以外の全幾何fiberはcubic、0はx | 相対heart・根・AZ・AS被覆を備える強いH2族への昇格 |
-| 相対smooth proper dg族 | rank24有限自由代数Λ。正規化relativebar分解が次数3で止まり、対角とe0Λがperfect | 相対的なexact heartの認識 |
-| 反Serre慣性 | Aut_gr(R)/Gm_degree≅Aut_pt、pointed二自己同型は自明 | 族の全忠実性 |
-| degree gerbeの中立化 | R1 rank9,R2 rank25、detR1^−11 detR2²の重み1。Gr(56,81)全体で中立 | 相対実現locus X_as、下降環とcanonical Serre環の同定 |
-| noncubicの選択不要な相対反Serre環 | `B_{2n}⊗(det W)^−n`、`a⋆b=aιⁿ(b)`。σ²=ιなので任意の非被約底変更と両立して剛体化商[P/G]へ降下。各次数rank(2n+1)² | この降下を任意の内在的H2族の再構成と混同しない |
+| foundation `F=[A64/(G/K)]`、K≅Gm³ | smooth finite type、dim3。全H2のfoundationが入る。HH≥3=0、dimHH²−dimHH¹=3 | 実現可能開F_Hの相対同定と四交差条件による有限表示はCで証明済み。全F0の実現は主張しない |
+| rulingとfoundationの二択 | rank-one TF exceptionalと反Serre Hilbert多項式で二rulingを内在認識。normal helixで作るfoundationが二つ | thm:qa-global-two-ruling-etale-cover が相対存在・底変更・降下を証明 |
+| 相対ruling交換とQ_fnd | F0上の二短完全列交換がcoherentなS2作用。Q_fnd=[F0/S2]はsmooth finite type、dim3。F0→Q_fndはrepresentableな有限étale二重被覆 | thm:qa-intrinsic-h2-open-in-foundation-stack によりH2≅[F_H/S2]。F_HはF0の明示開 |
+| 全H2(k)のgroupoid | H2(k)→Q_fnd(k)は全充満。全幾何点のpointed慣性も一致 | 体上の命題単独からは従わないが、実現可能開上の相対同値は上のXiとthm:qa-square-explicit-h2-openで証明済み |
+| cubic geometric開部分 | `[Gr(2,8)_geo/(PGL2)^3]`、smooth finite type、dim3。相対認識と全cubic smooth開部分は成立 | cubic/noncubicを含む一様認識はCの四交差条件による明示開で成立 |
+| 実現集合Yの成分 | cubic非空開C⊂Y⊂underlying(Q_fnd)。誘導位相でYは既約かつ連結、各成分数1 | Xiによる実現可能開との相対同定、およびBの実際のatlasによる既約性は証明済み |
+| 全noncubic点へのcubic特殊化 | xと可換Qのcubic foundation点yを結ぶ線の開部分。0以外の全幾何fiberはcubic、0はx | 線族が実現可能foundation開を通ることとXiにより相対H2として認識する。特定の根の持上げは別 |
+| 相対smooth proper dg族 | rank24有限自由代数Λ。正規化relativebar分解が次数3で止まり、対角とe0Λがperfect | 実現可能開ではB/Cの相対認識を適用する。任意のsmooth proper dg族のheart認識を主張しない |
+| 反Serre慣性 | Aut_gr(R)/Gm_degree≅Aut_pt、pointed二自己同型は自明 | prop:relative-h2-stack-recognition が相対全忠実性を証明 |
+| degree gerbeの中立化 | R1 rank9,R2 rank25、detR1^−11 detR2²の重み1。Gr(56,81)全体で中立 | X_asは83次元smoothかつ局所閉、慣性開の恒等切断と同定。一般枠・cubic横断方向の明示係数認識は残る |
+| noncubicの選択不要な相対反Serre環 | 順序付き表示の下降環は `B_{2n}⊗(det W)^−n`。交換も含むcanonical環はさらにruling符号線束 `ε^n` を掛ける。各次数rank(2n+1)²、任意非被約底変更と整合 | prop:noncubic-antiserre-descent と同節のcanonical同変構造の注意。順序を固定した式で交換符号を省略しない |
 | noncubicの中心Clifford表示 | `h=cd+dc` 中央、`C=A[u,v,h]`（重み1,1,2）、`B=C⊕Cc⊕Cd⊕Ccd`。任意noetherian底でB,R左右noetherian | 相対heartの全対象の完全性は別 |
-| noncubicの相対Serre | Clifford trace（cd係数）で`Hom_C(B,C(-4))=B_ι(-2)`。weighted P(1,1,2)上のperfect B対象には`S=(-)_ι(-2)[2]`、局所平方根`(-)_σ(1)` | 全coherent heart上の双対性・相対AZ・AS被覆の認識 |
+| noncubicの相対Serre | Clifford trace（cd係数）で`Hom_C(B,C(-4))=B_ι(-2)`。weighted P(1,1,2)上のperfect B対象には`S=(-)_ι(-2)[2]`、局所平方根`(-)_σ(1)` | 表示族の相対effectivity・AZ・AS認識はthm:noncubic-relative-effectivity。特異基底上の任意coherent対象の有限Ext次元を主張しない |
 | 二次Veroneseと相対平坦族 | 任意の二次環BのB^(2)はT(B₂)/(ker(B₂²→B₄))、自己同型twist後も二次。Noetherian底でR_n局所自由かつ全幾何fiberが二次なら族も二次 | 一般事実はPolishchuk–Positselski既知。本研究の相対直接証明はlem:relative-quadratic-veroneseとlem:relative-quadratic-from-fibers |
 | 全H2の内在的反Serre環 | R=⊕Hom(O,tⁿO)は全て九生成元・rank56の二次関係だけで表示。cubic/noncubic chart、cubic→noncubic特殊化も全次数で二次提示が基底変更する | cor:h2-intrinsic-antiserre-quadratic, cor:cubic-relative-full-quadratic-presentation, cor:noncubic-relative-full-quadratic-presentation, cor:line-full-quadratic-degeneration |
 | noncubic の固定Grassmannセル | u²,uv,v²,uc,vc,ud,vd,cd,dcの9基底。積25列がB₄の交互語PBW基底に符号付き一対一。minor±1。p₀⋆p₀=−u²f₁とq₀⋆q₀=−u²f₂から6係数を回収。A6→固定Gr cellは閉埋込み、非退化Pは局所閉 | prop:noncubic-grassmann-explicit-cell。フレーム付き表示空間の命題でありPGL9群商の閉埋込みではない |
@@ -2301,36 +2301,36 @@ A=k\langle x,y,z\rangle/(xz+zx+y^2)
 | noncubicの Koszul 性と一次全次数平坦性 | 二重平方環の二次 Gröbner（PBW）表示からBはKoszul、偶数VeroneseとZhang twistのRもKoszul。三次の重なりの一次整合はKoszulの次数0 Hochschild 2-cocycle条件に一致し、双対数上の二次関係変形が三次平坦なら全次数平坦 | prop:noncubic-antiserre-koszul, lem:koszul-first-order-degree-three。一般Artin族への拡張は cor:h2-geometric-family-koszul で確立 |
 | noncubicの内部次数0 Hochschild 次元 | 非交差、一根共有、一致根対でHH¹_0=1,1,2、HH²_0=3,3,5。C¹=81、C²=1400、C³=16072、rank(d¹)=80,80,79、rank(d²)=1317,1317,1316 | thm:noncubic-hh01-hh2。foundation代数のHH≥3消滅とは異なる |
 | 横断2/2/3方向の二次持上げ | 三次Hilbert locusの横断部分の各基底ベクトルと二基底の全ての和について、Schur補行列の二次障害を打ち消す有理数補正を計算し整数行列で正確に検査。全横断方向がk[t]/(t³)上で三次成分平坦な2-jetを持つ | prop:noncubic-transverse-second-order。全次数の二次flatnessとflat Abel実現は確立。固定jetの表示偏極を保つ高次延長は未検証。underlying pointed Abel変形は全Artin認識でH2に属するが、その偏極がcanonical反Serreであることとは区別 |
-| noncubicのLie接方向と三次Hilbert条件 | disjoint, shared, equalの三点でPGL9軌道+六係数のrank81（軌道80/80/79、交点5/5/4）。三次関係L:V⊗J→(V²/J)⊗Vはrank176、kernel328/cokernel49。法101の全16072線形条件rank1317/1317/1316。標数零で接次元=83/83/84（有理核の全整数検証）、三次条件の接空間を群+係数81方向で割った次元は正確に2/2/3（実際の相対H2変形かは未証明） | prop:noncubic-third-degree-tangent。局所SymPy/NumPy/Numba exact演算を実行。全次数平坦性は相対Koszul節により確立。内在H2の接空間とは未同定 |
+| noncubicのLie接方向と三次Hilbert条件 | disjoint, shared, equalの三点でPGL9軌道+六係数のrank81（軌道80/80/79、交点5/5/4）。三次関係L:V⊗J→(V²/J)⊗Vはrank176、kernel328/cokernel49。法101の全16072線形条件rank1317/1317/1316。標数零で接次元=83/83/84（有理核の全整数検証）、三次条件の接空間を群+係数81方向で割った次元は正確に2/2/3 | prop:noncubic-third-degree-tangent。有限計算自体はcanonical偏極を認証しない。全次数平坦性・underlying pointed変形のArtin認識はBで確立し、偏極の差はthm:polarization-inertia-openが記録する |
 | 関係式像の構成可能性と既約閉包 | 2つの有限型chartの像の和はH2の全幾何関係像。Chevalleyで構成可能。cubic枠束像の被約閉包Z₂はPGL9不変既約有限型、全noncubicは反Serre二次族による特殊化で[Z₂/PGL9]に入る | prop:h2-constructible-relations-and-irreducible-closure。Z₂の全点がH2とは未証明。smoothスキームとして表現される内在的部分層X_asとは別 |
-| noncubicの相対heart・相対orbit | `R`の`qgr R`を構造対象付きnoetherian Abel heartとして任意のNoetherian基底上に定義。étale局所に`qgr B^σ≃qgr R`。weighted P(1,1,2)上`RHom(B,tⁿB)=B₂ₙ[0]`が全n・底変更に整合（`cor:noncubic-relative-orbit-hom`, `prop:noncubic-relative-heart-veronese`） | 任意の内在的noncubic族のこの相対heartへの帰着、全flat coherent対象の相対双対・AZ/AS等 |
-| cubicの相対反Serre環 | smooth proper foundationの逆Serre双加群から`RHom(e₀Λ,tⁿe₀Λ)`。cubic開では全nでrank(2n+1)²局所自由 | 任意のH2族からの相対foundation抽出 |
-| 共通Grassmann射と実際の特殊化 | cubic開Cとnoncubic表示[P/G]の双方から`[Gr(56,81)/PGL9]`へ射。各noncubic点へのfoundation直線族も全次数平坦な反Serre環の族を与える | 両chartの相対的な貼合せとfull内在H2との同値 |
+| noncubicの相対heart・相対orbit | `R`の`qgr R`を構造対象付きnoetherian Abel heartとして任意のNoetherian基底上に定義。étale局所に`qgr B^σ≃qgr R`。weighted P(1,1,2)上`RHom(B,tⁿB)=B₂ₙ[0]`が全n・底変更に整合（`cor:noncubic-relative-orbit-hom`, `prop:noncubic-relative-heart-veronese`） | 相対effectivityとNpres≅Nは成立。ただし全fiberがnoncubicである非被約族が被約Nへ因数分解するとは限らない |
+| cubicの相対反Serre環 | smooth proper foundationの逆Serre双加群から`RHom(e₀Λ,tⁿe₀Λ)`。cubic開では全nでrank(2n+1)²局所自由 | 内在的二ruling被覆と相対foundation抽出はCで成立 |
+| 共通Grassmann射と実際の特殊化 | cubic開Cとnoncubic表示[P/G]の双方から`[Gr(56,81)/PGL9]`へ射。各noncubic点へのfoundation直線族も全次数平坦な反Serre環の族を与える | Bの実際のatlasとCの実現可能foundation開の相対同定で成立。型を局所定数にした非交和とは区別 |
 | 選んだSerre根の一次変形障害 | 持上げにはHH²類の保存が必要。Q上でs_*u=−uとなる適合根と非零変形を構成 | 別の根の存在や相対H2条件の開性は判定しない |
 
 **修正定義で厳密に得られる stack。** 反Serre関係のG=Gr(56,81)から次数3を作る自然写像 L3:U⊗J→((U⊗U)/J)⊗U は504→225であり、rank176ならR3は49次元局所自由。この正確rankの局所閉部分X3は非被約基底まで含む真正な有限型スキームで、PGL9商はArtin。GL9版が生成元と関係の相対モジュライ、PGL9版が共通次数スカラーのrigidification。普遍Rを無理にPGL torsorから取り出すBrauer障害はdet(R1)^-11 det(R2)^2の重み一の線で消え、R_nをその-n乗で捩って降下する。これらは全次数のflatness、Serre平方根・AZ・AS被覆を**課していない**。対照的に既存のcubic chart Cとnoncubic chart Npresの非交和は全幾何点慣性を再現するが、型を局所定数にしており、見かけの成分数が二になる。これは自然なH2相対スタックの既約性の反例ではない。
 
-**接複体による非同値の検出。** coincidence f1=f2=uv ではX3の普通の一次接次元84・PGL9接軌道79なので、[X3/PGL9]の接複体のH0は5次元。一方Q_fndは滑らか次元3・慣性Lie1なのでH0=4。よって少なくともこの点の形式近傍は同値でない。したがって X3 の余分な方向を排除する、または内在的H2として理解する条件が必要。これが現在の最も短い差分証明である。
+**接複体による非同値の検出。** coincidence f1=f2=uv ではX3の普通の一次接次元84・PGL9接軌道79なので、[X3/PGL9]の接複体のH0は5次元。一方Q_fndは滑らか次元3・慣性Lie1なのでH0=4。よって少なくともこの点の形式近傍は同値でない。この差は `thm:polarization-inertia-open` で次数移動とcanonical反Serreの差として説明され、X_asは恒等切断となる。一般枠でその条件を元の関係式係数から明示する課題と、形式近傍の存在定理を区別する。
 
 **Koszul の低次変形と二次障害。** Rのquadratic Koszul bimodule complexで内部次数0のHochschild cochainはC¹=Hom(V,R₁)、C²=Hom(J,R₂)、C³=Hom(K₃,R₃)、K₃=(V⊗J)∩(J⊗V)である。三次Hilbert条件の線形化がd²であり、degree-3 flatな双対数上の二次関係は全次数flatなgraded algebra first-order deformationを与える。三基準点のd²核83,83,84とd¹像80,80,79からHH²_0=(3,3,5)を得る。HH¹_0はEuler導分を含み=(1,1,2)。これは有限foundation代数の高次HH消滅を言い換えたものではない。
 
-**横断方向の二次持上げ。** L₀の176×176単位行列式小行列Aを取り、L(t)=L₀+tL₁(φ)+t²(L₁(ψ)+L₂(φ))をSchur補行列で展開する。K₀をkernel、Q₃をcokernel基底射影として、Q(φ)=Q₃(L₂(φ)K₀−L₁(φ)i_CA^{-1}(L₁(φ)K₀)|_I)を計算する。全三点で横断基底(2,2,3本)と相異なる二基底の和(1,1,3本)に対しd²ψ=−Q(φ)の有理補正を構成し、整数行列積で厳密に確認した。一致根対では分母2の補正も現れる。Qが二次式であるため、これらの零性から全横断線形結合への補正が構成できる。ただし結論はあくまで **R₃のrank49条件のk[t]/(t³)-平坦性**であり、全次数の二次平坦性、HH³の消滅、正式な相対H2族と混同しない。
+**横断方向の二次持上げ。** L₀の176×176単位行列式小行列Aを取り、L(t)=L₀+tL₁(φ)+t²(L₁(ψ)+L₂(φ))をSchur補行列で展開する。K₀をkernel、Q₃をcokernel基底射影として、Q(φ)=Q₃(L₂(φ)K₀−L₁(φ)i_CA^{-1}(L₁(φ)K₀)|_I)を計算する。全三点で横断基底(2,2,3本)と相異なる二基底の和(1,1,3本)に対しd²ψ=−Q(φ)の有理補正を構成し、整数行列積で厳密に確認した。一致根対では分母2の補正も現れる。Qが二次式であるため、これらの零性から全横断線形結合への補正が構成できる。この有限計算自体の結論は **R₃のrank49条件のk[t]/(t³)-平坦性**である。全次数平坦性は別の `cor:noncubic-second-order-all-degrees`、underlying pointed変形のH2認識は全Artin認識から得る。選んだ表示の次数移動がcanonical反Serreかどうか、同じ偏極を保つ高次延長、HH³消滅をこの有限計算から推論しない。
 
-**三次関係階数の接空間。** 基準 $\dim V=9,\dim J=56,\dim R_2=25,\dim R_3=49$ に対して $L_J:V\otimes J\to (V^{\otimes2}/J)\otimes V$ のrankが176となる。このrank≤176のdeterminantal locusの接ベクトルは $\phi\in\operatorname{Hom}(J,R_2)$ で $\ker L_J\to\operatorname{coker}L_J$ の線形化が零となるもの。56×9=504、25×9=225、kernel328、cokernel49で、条件行列は16072×1400である。固定pivotで $J$ の affine 座標を取り、法101で三根配置ごとに全行を簡約した階数は1317,1317,1316。整数係数のminorは標数零でも非零なので、まず標数零の接次元は≤83,83,84。さらに法101核基底から83,83,84本の有理ベクトルを復元し、整数係数の線形化行列で全ベクトルの零性を厳密に確認したため、標数零でも接次元は**正確に**83,83,84である。全次数Hilbert平坦性は相対Koszul原理により成立する。内在的H2を満たすかどうかは、適合平方根・被覆の存在をなお確認する必要がある。PGL9と六係数の接像は、群Gの軌道による上界と法101でのrank81の下界から標数零で正確に81。群商スタックの次元1と、Grassmann内にあるframed接像81を混同しない。次数4の一次平坦性は今回のKoszul一次変形原理から従うので別計算不要。次は根・AS被覆の持上げと一般有限型族への認識を検査する。
+**三次関係階数の接空間。** 基準 $\dim V=9,\dim J=56,\dim R_2=25,\dim R_3=49$ に対して $L_J:V\otimes J\to (V^{\otimes2}/J)\otimes V$ のrankが176となる。このrank≤176のdeterminantal locusの接ベクトルは $\phi\in\operatorname{Hom}(J,R_2)$ で $\ker L_J\to\operatorname{coker}L_J$ の線形化が零となるもの。56×9=504、25×9=225、kernel328、cokernel49で、条件行列は16072×1400である。固定pivotで $J$ の affine 座標を取り、法101で三根配置ごとに全行を簡約した階数は1317,1317,1316。整数係数のminorは標数零でも非零なので、まず標数零の接次元は≤83,83,84。さらに法101核基底から83,83,84本の有理ベクトルを復元し、整数係数の線形化行列で全ベクトルの零性を厳密に確認したため、標数零でも接次元は**正確に**83,83,84である。全次数Hilbert平坦性は相対Koszul原理により成立する。underlying pointed変形のH2認識は別の全Artin認識定理による。元の次数移動がcanonical反Serreかは別条件である。PGL9と六係数の接像は、群Gの軌道による上界と法101でのrank81の下界から標数零で正確に81。群商スタックの次元1と、Grassmann内にあるframed接像81を混同しない。次数4の一次平坦性は今回のKoszul一次変形原理から従うので別計算不要。根・AS被覆と有限型族の認識はBのeffectivity・atlasに証明がある。現在の明示課題は、一般枠とcubic横断方向を含む関係式からcanonical偏極を抽出することである。
 
 **具体的な25 pivot と完全二次提示。** 二重平方環の交互語PBW基底から $\mathcal R_1$ の九基底 $x_0=u^2,x_1=uv,x_2=v^2,p_0=uc,p_1=vc,q_0=ud,q_1=vd,z=cd,z'=dc$ を取る。$\mathcal R_2=B_4$ の交互語長0,1,2,3,4の基底数は順に5,8,6,4,2。主原稿式(NC-25)の積25個はそれらと符号付きで一致するためminorは±1であり、六係数は$p_0\star p_0=-u^2f_1,q_0\star q_0=-u^2f_2$から復元できる。これは全パラメータの多項式恒等式であり、判別式の非消滅はH2実現部分を選ぶためだけに必要。二次Veronese一般定理の既知性はPolishchuk–Positselski, Chapter 3 Prop.2.2に帰属する（原著の定理文は公開閲覧資料で照合し、相対版は本文で直接証明）。この結果によりGrassmann射がRの**全次数**を規定することは確立したが、Grassmannian上の任意の点に対応するRがH2を実現するとは限らない。
 
-**Z₂ の構成。** cubicの既約開$U_{\mathrm{cub}}\subset\mathbb A^{64}$のrank9反Serre一次束のframe bundleをGr(56,81)へ写し、その像の被約閉包をZ₂とする。frame bundleはGL9が幾何学的既約なので既約で、Z₂も既約。PGL9不変で、[Z₂/PGL9]は有限型Artin。全noncubic点は既存の直線退化をrank9 frameが自明なtrait上でGrassmannianへ持上げることで閉包に入る。ChevalleyによりH2全幾何点の関係像は2 chartの構成可能な和になる。Z₂は**代数的包絡**であり、内在的\mathfrak H₂ではない。次に必要なのは非被約底上での相対実現locusの構成である。
+**Z₂ の構成。** cubicの既約開$U_{\mathrm{cub}}\subset\mathbb A^{64}$のrank9反Serre一次束のframe bundleをGr(56,81)へ写し、その像の被約閉包をZ₂とする。frame bundleはGL9が幾何学的既約なので既約で、Z₂も既約。PGL9不変で、[Z₂/PGL9]は有限型Artin。全noncubic点は既存の直線退化をrank9 frameが自明なtrait上でGrassmannianへ持上げることで閉包に入る。ChevalleyによりH2全幾何点の関係像は2 chartの構成可能な和になる。Z₂は**代数的包絡**であり、内在的\mathfrak H₂ではない。非被約底上の相対実現部分層X_asはBのsmooth性・慣性開の定理で構成済みであり、Z₂全体との同一視は主張しない。
 
-**非cubicの相対heartまで得られた範囲。** 普遍`R`から`(qgr R,πR)`を任意の可換noetherian底の表示に定義でき、`σ`のétale局所選択の下で`(qgr B^σ,πB^σ)`に対応する。weighted projective stack上の中心Clifford orderからperfect Serre公式を得て、相対orbit Hom`RHom(\widetilde B,tⁿ\widetilde B)=B₂ₙ[0]`をweighted Čech計算で確定した。これは表示族の相対heart・Serre orbitの具体構成であって、任意の相対内在的`H2`族をこのchartへ導く`ess. surjectivity`、全flat coherent対象の相対Serre双対やLowen–Van den Bergh平坦性と相対AZ/AS被覆まではまだ含めない。
+**非cubicの相対heartまで得られた範囲。** 普遍`R`から`(qgr R,πR)`を任意の可換noetherian底の表示に定義でき、`σ`のétale局所選択の下で`(qgr B^σ,πB^σ)`に対応する。weighted projective stack上の中心Clifford orderからperfect Serre公式を得て、相対orbit Hom`RHom(\widetilde B,tⁿ\widetilde B)=B₂ₙ[0]`をweighted Čech計算で確定した。この表示族の構成に加え、`thm:noncubic-relative-effectivity` が相対H2認識を、`thm:noncubic-intrinsic-presentation-equivalence` が被約境界への相対本質的全射性を与える。全幾何fiberがnoncubicである非被約族の被約境界への因数分解や、特異基底上の任意coherent対象の有限Ext次元は主張しない。
 
 **具体的な反Serre族の構成。** noncubic普遍表示では`ι(c)=−c,ι(d)=−d,ι|W=id`、`σ²=ι`であるため、選んだZhang twist`B^σ`の偶数部分は選択に依存せず`(B^(2))^ι`となる。次数ごとのD-gerbe重量`2n`を`(det W)^−n`で相殺すると、全次数の普遍環が[P/G]へ降下する（`prop:noncubic-antiserre-descent`）。次数1・2がrank9・rank25で積が全射だから、二次関係はrank56の部分束となる（`prop:noncubic-antiserre-grassmann`）。中心Clifford表示`B=C⊕Cc⊕Cd⊕Ccd`の完全性はHilbert級数と主項で検証し、`C^(4)`が反Serre環の中心に入るのでNoetherian性も従う（`lem:noncubic-relative-clifford-center`、`prop:noncubic-relative-noetherian`）。Clifford trace`tr(cd)=1,tr(dc)=−1`の積行列式は−1で、`tr(ab)=tr(bι(a))`から相対Serre双加群と局所平方根の公式を得る（`prop:noncubic-relative-serre-on-perfect`）。
 
-**cubicと特殊化の反Serre環。** 相対inverse-Serre `t=S^−1[2]`をfoundationのsmooth proper perfect族上で定義すると、全ての`V_n=RHom(O,tⁿO)`はperfectで任意底変更する。cubic開では幾何点のExt消滅によりrank`(2n+1)²`のベクトル束となり、`[Gr(56,81)/PGL9]`への射を与える（`lem:foundation-relative-antiserre-perfect`、`prop:cubic-relative-antiserre-grassmann`）。前回構成した各noncubic点へのfoundation直線族では、全幾何ファイバーがH2なので`V_n`は**特殊点を含む族全体**でベクトル束となる（`prop:line-degeneration-antiserre-algebras`）。つまり実際の全次数平坦な反Serre環族の特殊化が得られるが、相対heart・根・AS被覆まで認めた内在的H2族との同定はまだない。
+**cubicと特殊化の反Serre環。** 相対inverse-Serre `t=S^−1[2]`をfoundationのsmooth proper perfect族上で定義すると、全ての`V_n=RHom(O,tⁿO)`はperfectで任意底変更する。cubic開では幾何点のExt消滅によりrank`(2n+1)²`のベクトル束となり、`[Gr(56,81)/PGL9]`への射を与える（`lem:foundation-relative-antiserre-perfect`、`prop:cubic-relative-antiserre-grassmann`）。前回構成した各noncubic点へのfoundation直線族では、全幾何ファイバーがH2なので`V_n`は**特殊点を含む族全体**でベクトル束となる（`prop:line-degeneration-antiserre-algebras`）。全次数平坦性はこの命題の結論であり、実現可能foundation開上の相対H2認識は別の `thm:qa-intrinsic-h2-open-in-foundation-stack` と `thm:qa-square-explicit-h2-open` による。選んだ個々の根が持ち上がることとは区別する。
 
 **相対ruling交換の具体形。** `U0` は `G:Q⊗W2→W3` が全射、`α_F:W1→P*⊗W2` が部分束包含となる開部分で、`F0=[U0/(G/K)]`。`R=ker G`、`C=coker α_F` を取り、`(W1,W2,W3;P,Q)` を `(R,W2,C;Q*,P*)` へ移す。新しい二写像は包含の縮約と商写像である。二つの短完全列を交換する構成なので、任意底変更と整合し、二回交換の自然同型はS2の整合条件を満たす。mutationによる新foundationと一致する。これらは `prop:relative-ruling-involution` と `prop:ruling-involution-mutation` で証明済みであり、未解決のcoherence条件として残さない。
 
-**幾何点の慣性を保つこと。** `cor:h2-point-groupoid-foundation` は、pointed exact同値が内在的二foundationを置換すること、頂点を保つEnd代数同型の比較スカラーがKであること、標準dg/Morita同値とheartの内在性を用いて全充満性を示す。Q_fndの各点に余分なS2自己同値を一律に付けるのではなく、交換成分は実際のruling交換自己同値が存在するときだけ非空となる。これは体上の全groupoidの実現であり、全Q_fnd点のH2実現や任意基底上の比較を意味しない。
+**幾何点の慣性を保つこと。** `cor:h2-point-groupoid-foundation` は、pointed exact同値が内在的二foundationを置換すること、頂点を保つEnd代数同型の比較スカラーがKであること、標準dg/Morita同値とheartの内在性を用いて全充満性を示す。Q_fndの各点に余分なS2自己同値を一律に付けるのではなく、交換成分は実際のruling交換自己同値が存在するときだけ非空となる。この命題自体は体上の全groupoidの実現である。実現可能開F_H上の任意基底の相対比較はCのXiに別証明があり、全Q_fnd点のH2実現は主張しない。
 
 **cubicのgeometric開条件。** Fが可逆なら `W2=P⊗W1`、`R=ker G⊂Q⊗P⊗W1` は二次元である。包含から得る四重テンソルについて、隣接する二因子の任意の非零線型形式による縮約が非零となる条件が `Gr(2,8)_geo` を定める。悪い縮約のincidenceは射影束からのproper像なので、その補集合は底変更と整合する開部分である。Fの可逆性とGの全射性だけでは不十分であり、`e0000+e1111` が反例となる。表示と証明は `prop:cubic-foundation-open` を参照する。
 
@@ -2344,7 +2344,7 @@ A=k\langle x,y,z\rangle/(xz+zx+y^2)
 
 **変形理論と選んだ根の障害。** foundationのHH³消滅とDe Deken–Lowenのabelian/thread変形比較は、相対H2条件を追加する前の局所入力である。固定した変形類uへの自己同値Φの持上げ障害は、核の左右のHochschild作用を同定すると `u−Φ_*u` となる（Lowen2008 Theorems 1.1, 4.8, Corollary 4.9、Toda2009 arXiv v3 Proposition 5.6, Lemma 5.8）。可換Q上で `f(z,w)=(-z,w)`、`s=(−⊗O(1,1))∘f*`、`π=∂z∧∂w` とすれば、sは適合根だが `s_*[π]=−[π]`。`a⋆b=ab+(ε/2)π(da,db)` が与える固定abelian一次変形へ、このsはR線形dg/Morita自己同値として持ち上がらない。線束tensorのHH²作用が恒等なのは、このQではH¹(T)=H²(O)=0で局所bivector成分だけが残るためである。
 
-この例は**選んだ根**の障害であり、別の根の存在を排除しない。構成したabelian一次変形自体は可換点の全Artin認識によりH2に属し、標準根を選べる。持ち上がらないのはここで指定した別の根である。従って相対H2 locusの非開性やformal smoothnessの否定は結論しない。実現集合の誘導位相ではcubicからnoncubicへの特殊化があり、両者は別の連結成分ではない。全H2の有限型smooth性・既約性・境界の余次元二は別の実際のatlasで成立した。Q_fnd内の相対実現部分との比較・降下、および内在的位相との比較である。
+この例は**選んだ根**の障害であり、別の根の存在を排除しない。構成したabelian一次変形自体は可換点の全Artin認識によりH2に属し、標準根を選べる。持ち上がらないのはここで指定した別の根である。従って相対H2 locusの非開性やformal smoothnessの否定は結論しない。実現集合の誘導位相ではcubicからnoncubicへの特殊化があり、両者は別の連結成分ではない。全H2の有限型smooth性・既約性・境界の余次元二は別の実際のatlasで成立した。Q_fnd内の相対実現部分との比較・降下もCのXiと四交差条件による明示開で確立した。
 
 群関係・χ・noncubic局所対合の再現資産は `computations/verify_stack_symmetries.py`。現在の独立読取り・計算・組版の実施範囲は末尾の検証節に集約する。
 
@@ -2382,7 +2382,7 @@ A=k\langle x,y,z\rangle/(xz+zx+y^2)
 | 滑らかな楕円型Sklyanin対象はH2に属する | k=C、τ無限位数、z+τ∉E[2]。`BSW2010`, `RRZ2014`, `SVdB2013`, `MU2021` | 全切断環・Serre根・exceptionality・AZ・Gabriel–Krull条件の証明。`prop:sklyanin-h2` |
 | z=τの対象はcoh(Q)とexact同値でない | `SVdB2013` §10.5の単純対象Fとχ(F,F)=2 | 既知の構成を適用。`prop:sklyanin-genuinely-noncommutative` |
 
-これらの基礎結果の独立した新規性を確定したものではなく、形式証明器も使用していない。全H2対象の被覆と同値類分類は主定理に統合した。全幾何点groupoidと全pointed慣性はQ_fndへの全充満な実現で捉えた。実現集合Yの誘導位相での既約成分・連結成分は各1と証明した。一方、内在的fppf stackと全忠実な関係射は構成済み。全H2の有限型代数性・純次元三・既約性と、被約noncubic境界のsmooth性・純次元一・余次元二を、実際の族とsmooth atlasから証明した。noncubic境界の相対表示はNpres≃Nで確立し、全体のfoundation表示との相対groupoid比較は別に残る。
+これらの基礎結果の独立した新規性を確定したものではなく、形式証明器も使用していない。全H2対象の被覆と同値類分類は主定理に統合した。全幾何点groupoidと全pointed慣性はQ_fndへの全充満な実現で捉えた。実現集合Yの誘導位相での既約成分・連結成分は各1と証明した。一方、内在的fppf stackと全忠実な関係射は構成済み。全H2の有限型代数性・純次元三・既約性と、被約noncubic境界のsmooth性・純次元一・余次元二を、実際の族とsmooth atlasから証明した。noncubic境界の相対表示はNpres≃Nで確立し、全体の実現可能foundation開との相対groupoid比較もCの `thm:qa-intrinsic-h2-open-in-foundation-stack` と `thm:qa-square-explicit-h2-open` で確立した。
 
 ## Quadratic envelope の障害
 
@@ -2504,7 +2504,7 @@ Sklyanin pencilの持上げ変更 ∂ の単射性は `lem:pencil-lift-injective
 
 χ=1の一根共有から一致への特殊化は、穿孔直線上でfppf局所定値である。任意代数空間への射がその二点を識別できないことは、étaleなscheme chartを使って直接証明した。Alper2009 §2のquasi-separated規約を任意の代数空間へ無条件に広げない。DM開の慣性がproperでないことは、uv,(u−v)(u−t²v)のDVR族で、generic自己同型の行列式が−t⁴となりPGL4上に延長できない例で証明した。粗モジュライはKeel–Moriからではなく、二つのchartと有限商 [A¹/μ2] の普遍性で構成する。任意底変更後も不変式環は基底環に等しい。非good性はPからcodim2の一致部分を除いた非affine開とHartogsを用いる。
 
-一致類の連結慣性のHH²重みは±2,0,0。交代形式を正確に保つトーラスであることを確認したため、法束の同定にconformalな指標補正はない。有限成分も含む作用と、H2・被約境界の形式対は `prop:noncubic-coincident-full-normal-representation` と `thm:noncubic-coincident-formal-pair` で確立した。ruling交換を閉点の行列作用だけで済ませず、相対mutationにより全Artin変形上で同定する。AHRが与えるのは共通étale商近傍であり、その局所計算だけから大域化はしない。全H2のgood moduliはCの明示GIT開で別に構成した。ambient X3の偏極まで含む形式近傍の同定も別に残る。
+一致類の連結慣性のHH²重みは±2,0,0。交代形式を正確に保つトーラスであることを確認したため、法束の同定にconformalな指標補正はない。有限成分も含む作用と、H2・被約境界の形式対は `prop:noncubic-coincident-full-normal-representation` と `thm:noncubic-coincident-formal-pair` で確立した。ruling交換を閉点の行列作用だけで済ませず、相対mutationにより全Artin変形上で同定する。AHRが与えるのは共通étale商近傍であり、その局所計算だけから大域化はしない。全H2のgood moduliはCの明示GIT開で別に構成した。ambient $X_3$ の偏極付き形式近傍は `cor:coincident-polarized-inertia-branches`、指定noncubic sliceの関係式座標は `prop:noncubic-polarization-coordinate` で原稿上証明済み。一般のPGL9枠とcubic横断方向を含む実際の近傍での明示認識は残る。
 
 ## 一致根対の局所偏極構造：次の認識問題
 
@@ -2526,24 +2526,24 @@ X_asはsmooth83次元、対応するX3の接次元は84である。余分な方�
 
 ## 論文の責任範囲と検証を要する依存
 
-Aの主論文 `papers/nc-quadric-surface.tex` は体上の強いH2の構成・完全分類・pointed exact同値判定を中心とし、20の分類分割節を読み込む。Bの `papers/nc-quadric-surface-moduli.tex` は相対定義・変形・有限型効果性・Noetherian性・Serre根・境界の群商と慣性・good/coarse moduli・楕円型忘却の証明本文を31分割節に保持する。Cはquiver/QP/avatarの表示と相対適合性の未解決範囲を扱う。
+Aの主論文 `papers/nc-quadric-surface.tex` は体上の強いH2の構成・完全分類・pointed exact同値判定を中心とする。Bの `papers/nc-quadric-surface-moduli.tex` は相対定義・変形・有限型効果性・Noetherian性・Serre根・境界の群商と慣性・good/coarse moduli・楕円型忘却を扱う。Cの `papers/nc-quadric-surface-avatar.tex` は指定quiver/QP/avatarの相対比較、有限foundation表示、全H2の明示good moduliとspectral比較を扱い、各実現可能開と指定表示groupoidの範囲に証明を置く。Cを一括して相対適合性未解決の原稿とは扱わない。公表単位は研究価値と依存関係に応じて再検討する。
 
 **依存の核心。** BがAの体上分類・normal helix・有限同値判定を使うのはよい。BからAへの残余ラベル参照17種類はAの現行20節に実在することを確認した。Aから外した相対節はBの同名節（相対定義は分割された二節）に定理ラベルと証明数を照合し、未使用の重複sourceを現行一式から外してある。数値・例・計算的証拠と全体の相対認識・代数性の証明を混同しない。
 
 ## 検証範囲と再現手順
 
-**現行C v4.21の確認範囲（2026-11-23、日本時間）。** 今回は二traitのRees graph・全blowup chart・交互収縮・最小性・自由符号商、自然な順序付きFricke像の二次線束延長、一致型の模型同型・四捩れ補正、構造層の高次順像とPerf引戻しを分担し、統合内容を相互読取りした。Stacksのblowup・有限自由作用の商・形式関数定理を一次本文で照合した。`verify_spectral_boundary_models.py` は12項目の厳密計算PASS。全halving式・pencil多重次数・全群作用と平方根overlapも含む。大域降下、二収縮のPerf像、全有限分岐後の平方根障害、全halving torsorの証明も相互読取りした。さらに代数的target chart・flat good-moduli性・DM開の非完全直像、およびspinorの反Serre生成障害と全四位相を独立読取りした。Alper刊行版の定義・fpqc降下を一次確認した。 全point schemeのscheme論的計算・任意底の普遍族・孤立二点の順序被覆、頂点idealの必要十分判定、全AS型の標準頂点分類を二名が独立に読取りした。Aのcubic逆構成は適用範囲と結論を再確認し、内部証明全体を再監査したとはしない。RSS2020のLemma6.6とProposition6.10の証明を一次照合した。 相対行列式開・普遍Cartier壁・非被約底の反例、rank16から24へのcone・K内部共役降下・E3の同じheartでの認識を独立読取りし、Stacks 0B91・07Z6・0E6Bの一次本文を照合した。 中間二頂点の実normal窓、相互AZ生成による同heart判定、実際のcubic族回復とlinear除外を独立読取りした。Keller1994 §§4.3,8.2のcompact生成・双加群Moritaを一次確認し、Bの普遍cubic平坦性・Noether性の適用範囲も確認した。基底平坦compactのExt次元・四対象のAZ生成・opposite認識・左右Noether性・packing・係数束付きAS解消を独立読取りした。OACU2026 Theorem7.3とKeller Theorem6.10の著者訂正を一次照合した。finite square↔normalの核・余核、K/S2、joint全射の反例、全H2のrank81降下、回転/mutationの双対heartと非被約scheme壁を独立読取りした。`python3 computations/verify_symmetric_morita.py` には回転/mutationのGram行列と全次数式、rank81の全次数式を追加し、7群の厳密計算をPASSした。七矢三関係の非最小有限表示、短対角解消、ordinary Jacobian、δを残す相対AS解消も独立読取りした。全H2開の四交差条件・両rank3正規形・20式判定と全域境界の正規化を独立読取りし、VdBの定義5.3.1・補題5.3.3・定理5.5.10を一次照合した。`verify_square_h2_open.py` は9群の厳密計算PASS。Lieblichの重み零降下とAntieau–Elmantoの古典ruling blockも一次本文で比較した。三半不変式、共通χ0の飽和貼合せ、全H2の準射影good moduli、cubicの12/18式と既存GIT開、境界の符号直像消滅・正規像・nonCartesian一次厚みを独立読取りした。`verify_square_h2_semiinvariants.py` は7群PASS、20式検算9群も再実行PASS。Alper刊行7.9・13.2・13.6・4.14とOU2014 §3の不変環を一次確認した。Cartan不変式、二補曲線のradical、唯一の交点と通常節点を三名が独立に読取りした。`verify_cubic_adjugate_invariants.py` は16項目PASS。MOU2019 Theorem1.1・§5.3とOU2025 Definition1.1・Theorem6.4を一次資料で比較した。反転貼合せ・重み二を含む固定scheme・A³の直線の補・全域GIT射・非proper性を独立読取りし、`verify_cubic_inversion_global_maps.py` の21項目をPASSした。Alper刊行Theorem6.6のlocally Noetherian仮定と代数空間への普遍性を一次確認した。B v0.41の変更はCへの結果の案内と日付で、Bの既存証明を変更していない。`python3 scripts/check.py papers` はPASS（A:22ファイル・139ラベル・137引用、B:32・501・225、C:41・720・224、明示的な論文間参照145件）。新スクリプトは通常math suiteへ登録したが全既存suiteは再実行していない。前回確認した相対Morita/Serre、spectral gerbe、TF認識と四本の検算（spectral15項目）の結果は保持し、今回再実行したとはしない。現行LuaLaTeX buildは依存不足でSKIP、PDFの生成・表示確認は未実施。形式証明・外部査読・A/B全証明の再監査・網羅的新規性照合は未実施。
+**C v4.21で確認した範囲（2026-11-23、日本時間）。** 今回は二traitのRees graph・全blowup chart・交互収縮・最小性・自由符号商、自然な順序付きFricke像の二次線束延長、一致型の模型同型・四捩れ補正、構造層の高次順像とPerf引戻しを分担し、統合内容を相互読取りした。Stacksのblowup・有限自由作用の商・形式関数定理を一次本文で照合した。`verify_spectral_boundary_models.py` は12項目の厳密計算PASS。全halving式・pencil多重次数・全群作用と平方根overlapも含む。大域降下、二収縮のPerf像、全有限分岐後の平方根障害、全halving torsorの証明も相互読取りした。さらに代数的target chart・flat good-moduli性・DM開の非完全直像、およびspinorの反Serre生成障害と全四位相を独立読取りした。Alper刊行版の定義・fpqc降下を一次確認した。 全point schemeのscheme論的計算・任意底の普遍族・孤立二点の順序被覆、頂点idealの必要十分判定、全AS型の標準頂点分類を二名が独立に読取りした。Aのcubic逆構成は適用範囲と結論を再確認し、内部証明全体を再監査したとはしない。RSS2020のLemma6.6とProposition6.10の証明を一次照合した。 相対行列式開・普遍Cartier壁・非被約底の反例、rank16から24へのcone・K内部共役降下・E3の同じheartでの認識を独立読取りし、Stacks 0B91・07Z6・0E6Bの一次本文を照合した。 中間二頂点の実normal窓、相互AZ生成による同heart判定、実際のcubic族回復とlinear除外を独立読取りした。Keller1994 §§4.3,8.2のcompact生成・双加群Moritaを一次確認し、Bの普遍cubic平坦性・Noether性の適用範囲も確認した。基底平坦compactのExt次元・四対象のAZ生成・opposite認識・左右Noether性・packing・係数束付きAS解消を独立読取りした。OACU2026 Theorem7.3とKeller Theorem6.10の著者訂正を一次照合した。finite square↔normalの核・余核、K/S2、joint全射の反例、全H2のrank81降下、回転/mutationの双対heartと非被約scheme壁を独立読取りした。`python3 computations/verify_symmetric_morita.py` には回転/mutationのGram行列と全次数式、rank81の全次数式を追加し、7群の厳密計算をPASSした。七矢三関係の非最小有限表示、短対角解消、ordinary Jacobian、δを残す相対AS解消も独立読取りした。全H2開の四交差条件・両rank3正規形・20式判定と全域境界の正規化を独立読取りし、VdBの定義5.3.1・補題5.3.3・定理5.5.10を一次照合した。`verify_square_h2_open.py` は9群の厳密計算PASS。Lieblichの重み零降下とAntieau–Elmantoの古典ruling blockも一次本文で比較した。三半不変式、共通χ0の飽和貼合せ、全H2の準射影good moduli、cubicの12/18式と既存GIT開、境界の符号直像消滅・正規像・nonCartesian一次厚みを独立読取りした。`verify_square_h2_semiinvariants.py` は7群PASS、20式検算9群も再実行PASS。Alper刊行7.9・13.2・13.6・4.14とOU2014 §3の不変環を一次確認した。Cartan不変式、二補曲線のradical、唯一の交点と通常節点を三名が独立に読取りした。`verify_cubic_adjugate_invariants.py` は16項目PASS。MOU2019 Theorem1.1・§5.3とOU2025 Definition1.1・Theorem6.4を一次資料で比較した。反転貼合せ・重み二を含む固定scheme・A³の直線の補・全域GIT射・非proper性を独立読取りし、`verify_cubic_inversion_global_maps.py` の21項目をPASSした。Alper刊行Theorem6.6のlocally Noetherian仮定と代数空間への普遍性を一次確認した。B v0.41の変更はCへの結果の案内と日付で、Bの既存証明を変更していない。`python3 scripts/check.py papers` はPASS（A:22ファイル・139ラベル・137引用、B:32・501・225、C:41・720・224、明示的な論文間参照145件）。新スクリプトは通常math suiteへ登録したが全既存suiteは再実行していない。前回確認した相対Morita/Serre、spectral gerbe、TF認識と四本の検算（spectral15項目）の結果は保持し、今回再実行したとはしない。この指定検査に組版確認は含めていない。現行LuaLaTeX build・PDF表示の確認範囲は[冒頭](#公表に向けた編集と再現)を参照。形式証明・外部査読・A/B全証明の再監査・網羅的新規性照合は未実施。
 
 
-**現在の再編の検査境界（2026-11-22）。** Aの主原稿は分類20節、Bは相対モジュライ31節である。Bに移動した節のTeX root・主要environment対応・文献キーは節ごとに確認したが、現行3原稿で `scripts/check.py papers` は実行PASS、LuaLaTeXの実組版は依存不足により未実施である。再現用に `scripts/check.py papers` コマンドを追加した。AからBへの証明移管を、移動先の全数学的独立監査や新規定理の形式証明と読み替えない。検算済みの具体的な多項式恒等式は以下の既存の厳密計算の範囲に限る。
+**相対証明の分担と指定検査範囲。** AからBに移した節のTeX root・主要environment対応・文献キーを節ごとに確認した。現行三稿の `scripts/check.py papers` とLuaLaTeX実組版の確認は[冒頭](#公表に向けた編集と再現)を参照。AからBへの証明移管を、移動先の全数学的独立監査や新規定理の形式証明と読み替えない。検算済みの具体的な多項式恒等式は以下の既存の厳密計算の範囲に限る。
 
 **現行版の追加検証（2026-11-22）。** 境界の相対表示・特殊fiber・全慣性・任意代数空間への非分離に加え、DM開の粗モジュライの任意底変更、Hartogsによる非good性、DVRによる慣性の非proper性、全有限成分の法表現、相対ruling mutation、AHRを用いる形式対と局所不変式環を独立読取りした。`verify_noncubic_boundary.py` の既存検算に、DVR自己同型、fiberの微分、全16次元Grassmann接空間・rank12の軌道・4次元HH²と有限成分の作用の厳密検算を統合してPASS。`verify_stack_symmetries.py` も再実行してPASS。全旧suiteは再実行せず、形式証明器も用いていない。
 
 **既存の有限型代数性の検証範囲。** 主論文v1.44の有限LG認識、非被約閉部分の正規形、全fiberからの全軌道比較、普遍Noetherian貼合せ、中央AS4延長、全体atlas、普遍cubic族の降下と既約性、被約境界の余次元2とsmooth降下、ambient非開性を独立読取りした。`verify_lagrangian_recognition.py` は一般係数の多項式恒等式としてisotropy、rank(3,3)、二つのcross行列式1と(α²+βγ)⁴、階数一outer productのcross行列式(det Y det ν)²を厳密検算しPASS。有限線型代数の補助検算であり、全次数定理やstackの形式認証ではない。新規性の包括的確定・形式証明器の確認は未実施。
 
-**現行版の組版制約。** 現在の環境ではLuaTeX-ja等の必要TeXファイルを利用できず、`bootstrap.sh --with-tex` は既存root/sudo権限不足により導入できなかった。C v4.21のbuildはSKIP（終了コード2）で、新しいPDFの生成・画像確認は未実施である。過去版の組版記録を現行原稿の確認と読み替えない。三稿のソース参照確認は現行版でPASS。新しいClifford作用行列の多項式恒等式、および全Lagrangian接空間上の二行列式の微分q33と(α²+βγ)q22の独立性もPASS。
+**Lagrangianの有限計算の確認範囲。** Clifford作用行列の多項式恒等式、および全Lagrangian接空間上の二行列式の微分q33と(α²+βγ)q22の独立性を指定検算で確認した。現行組版と再現環境は[冒頭](#公表に向けた編集と再現)を参照し、この有限計算の確認と区別する。
 
-**現行追加部分の確認。** Lagrangian slice、楕円全標識と忘却判定、中央AS4被覆、局所中心線の延長と指定同型付き全Artin認識を独立読取りした。五頂点bar解消・末項の消去・導来torsion kernel、局所Noetherian持上げと全有限型基底変更へのArtin昇格も適用仮定を照合した。Gale計算は三例、off-diagonal反例、一般係数6×6行列を厳密SymPyで検算PASS。中央被覆はQQ(a,b)と三特殊化で双対商次元・pairing・中心/反中心を厳密検算PASS。両スクリプトを通常math suiteへ登録したが、全旧suiteは再実行していない。形式証明・外部査読・包括的新規性確認は未実施。
+**Lagrangian・中央被覆の指定点検範囲。** Lagrangian slice、楕円全標識と忘却判定、中央AS4被覆、局所中心線の延長と指定同型付き全Artin認識を独立読取りした。五頂点bar解消・末項の消去・導来torsion kernel、局所Noetherian持上げと全有限型基底変更へのArtin昇格も適用仮定を照合した。Gale計算は三例、off-diagonal反例、一般係数6×6行列を厳密SymPyで検算PASS。中央被覆はQQ(a,b)と三特殊化で双対商次元・pairing・中心/反中心を厳密検算PASS。両スクリプトを通常math suiteへ登録したが、全旧suiteは再実行していない。形式証明・外部査読・包括的新規性確認は未実施。
 
 **既存入力の検証範囲。** 2026-11-21にローカルcheckoutでdoctorを実行した。中心変数のχ保存、一般coherent Hom、任意係数H¹消滅に加え、cubic tailsのunbounded導来局所化・全helix/矢/shiftの比較・一様cohomology・全χ・相対条件への昇格を独立読取りした。旧計算suiteは再実行していない。数学的読取り、厳密計算、組版、保存は別の状態であり、外部査読・形式証明・包括的な新規性判定は未実施である。
 

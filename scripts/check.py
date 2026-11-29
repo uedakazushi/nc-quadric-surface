@@ -13,6 +13,7 @@ import argparse
 from collections import defaultdict
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -32,7 +33,11 @@ DISCLAIMER = "PASS covers only the stated checks; it does not certify proofs, no
 
 
 def selected_python() -> Path:
-    return ROOT / ".venv/bin/python" if (ROOT / ".venv").is_dir() else Path(sys.executable)
+    # Preserve an existing repository environment, including a broken one:
+    # reporting it as unavailable is safer than silently testing another Python.
+    if (ROOT / ".venv").is_dir():
+        return ROOT / ".venv/bin/python"
+    return Path(os.environ.get("QUADRIC_PYTHON") or sys.executable)
 
 
 def capture(command: list[str], *, timeout: int | None = None) -> subprocess.CompletedProcess[str]:
@@ -172,7 +177,8 @@ def sources() -> int:
     failures: list[str] = []
     skipped: list[str] = []
     required = (
-        "README.md", "AGENTS.md", "00_research_plan.md", "CLOUD_CODEX.md", "notes/research_notes.md",
+        "README.md", "AGENTS.md", "00_research_plan.md", "PUBLICATION_ROADMAP.md",
+        "CLOUD_CODEX.md", "notes/research_notes.md",
         "notes/literature.md", "papers/nc-quadric-surface.tex",
         "papers/nc-quadric-surface-moduli.tex", "papers/nc-quadric-surface-avatar.tex", "papers/references.bib",
         "papers/quiver-avatar/as_helix_classification.tex", "papers/quiver-avatar/as10_mutation_classification.tex",

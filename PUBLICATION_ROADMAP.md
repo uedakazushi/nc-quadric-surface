@@ -21,13 +21,23 @@
 | D3 先行研究との差 | 各中心貢献に最も近い一次資料を本文の定理・仮定まで確認し、既知部分・本研究の追加・未確認点を文献ノートとIntroductionで一致させる。未入手の重要入力は独立証明または正当な代替を用意する。 | **部分充足**。VdB、OU、Alper、BGW等の比較はある。R2で公表単位ごとの差分を閉じる。「網羅的新規性が証明された」とは判定しない。 |
 | D4 論文としての価値と可読性 | 自立した問い・中心定理・代表例・限界が序論から分かり、証明を現在の論理順で読める。価値ある結果と必要な証明を保持し、重複や旧い未解決表示を取り除く。 | **部分充足**。Cの序論は整理済み。R1・R2の結論に応じて各稿を最終編集する。ページ数や論文本数自体は合否基準にしない。 |
 | D5 再現と表示 | 公表候補ソースの参照・引用、証明に必要な計算、全公表対象稿のLuaLaTeX・SyncTeXを確認し、変更箇所と代表頁を表示点検する。依存・コマンド・確認版・未実行範囲が追跡できる。 | **部分充足**。2026-11-29の三稿組版等の範囲は研究ノートに記載。最終編集後の候補版で必要な検証を行う。全既存計算は未再実行で、SKIPを成功扱いしない。 |
-| D6 現行一式と保存 | 方針・工程表・ノート・原稿・READMEの状態と参照が一致し、会話・旧bundle・他セッションの一時パスなしで再開できる。対象mainへの保存と共有hubの反映を別々に確認する。 | **整備中**。自走の入口・判断・環境を今回整備する。研究進展の各区切りにも更新が必要。hubの権限制約は数学の完成とは別に未反映として残す。 |
+| D6 現行一式と保存 | 方針・工程表・ノート・原稿・READMEの状態と参照が一致し、会話・旧bundle・他セッションの一時パスなしで再開できる。対象mainへの保存と共有hubの反映を別々に確認する。 | **部分充足**。自走の入口・判断・環境手順を整備済み。最終候補版を含め研究進展の各区切りでも更新・保存を確認する。hubの権限制約は数学の完成とは別に未反映として残す。 |
 
 判定は原稿単位で行う。ある稿がD1–D6を満たせば、その稿は**公表候補版完成（内部）**とし、他稿の任意の強化研究の完了を待たせない。研究全体の依頼は、採用した全公表単位がこの条件を満たし、残課題の扱いが説明されるまで継続する。肯定的な定理だけでなく、証明された障害・反例が中心的価値になる場合も同じ基準を適用する。
 
 **外部公表の条件は別。** 著者・謝辞・英文版・投稿先・外部配布は共同研究の合意と実際の手続を要する。AIは合意や人間の確認を推測せず、内部候補版を完成させて判断資料を揃えたところで必要な事項だけを提示する。日本語候補版の完成、英文化、公表、投稿、受理は別の状態とする。
 
 **現在は公表候補版未完成。** 工程表の整備、機械検査のPASS、本文に証明があることだけでD1–D6の充足を宣言しない。状態を変更する際は、該当条件ごとに根拠のファイル・ラベル・確認日・残る制約を短く示す。確認した版から関連証明・入力が変わればその判定を再点検する。
+
+### 各稿の判定入口
+
+| 現行稿 | 中心主張の判定に必要な経路 | 一律の完成条件にしない発展課題 |
+|---|---|---|
+| A | [分類](papers/sections/classification.tex) `thm:complete-h2-classification`：全H2のcubic/noncubic被覆、全許容データの逆構成で同じSerre根とAS4被覆を与えること、[二行列判定](papers/sections/first_orbit_object.tex) `cor:two-matrix-pointed-equivalence`。Aの証明がB/C固有の主定理を入力としないこと。 | 全root/ambient忘却群oid、全自己同値群、すべての同値を少数の幾何正規形へ簡約すること。 |
+| B | [相対認識](papers/moduli/relative_recognition.tex) `prop:relative-h2-stack-recognition`、[有限型atlas](papers/moduli/h2_smooth_atlas.tex)、[noncubic相対表示](papers/moduli/noncubic_boundary_comparison.tex)、[無標識対角](papers/moduli/marking_forgetting.tex) `thm:unmarked-diagonal`。幾何点から族・全Isom・降下への論証と、被約境界/全fiber noncubicの違いを確認する。 | 任意の素朴な相対公理との一致、全関係式座標での偏極消去、非準分離無標識stackの構成。 |
+| C | [全整数ASの有限窓](papers/quiver-avatar/as10_mutation_classification.tex)→[相対AZ](papers/quiver-avatar/relative_square_tails_recognition.tex)→[heartとpointing](papers/quiver-avatar/relative_square_foundation_stack.tex)→H2実現可能開とgood moduli。S1–S5で公表するQP/幾何/spectralの結論にも、それぞれの内部証明・全Isom・境界での適用範囲を対応させる。 | 全raw QPとASの無条件同値、全Q_fnd点の実現可能性、cotangent比較・CY構造の一般化、全特異層分類。 |
+
+各表は確認の入口であり、原稿に含める他の重要な結論の証明を省略する許可ではない。主張の採否はR1/R2で判断し、保留する発展課題は成立済みの中心成果の証明に必要でないことを確認する。
 
 ## 公表の中心に置く価値
 
@@ -85,9 +95,9 @@
 
 ### R4 分岐二成分と自己同値の既存記述を同定する（強化研究・着手可）
 
-- 入口：[ruling射](papers/quiver-avatar/global_h2_ruling_discriminant.tex) の `prop:qa-ruling-branch-and-nonflat-fiber`、[既存の二捩れ条件](papers/quiver-avatar/git_comparison.tex) の `prop:qa-elliptic-ruling-swap-two-torsion`、[cubic反転](papers/quiver-avatar/cubic_inversion_global_morphisms.tex) の `prop:qa-cubic-inversion-weight-two-fixed-locus`。
-- 最初の作業：共通する一般楕円開で、$e=0$ と $e-4ad=0$ を既存の二つの二捩れ条件へ対応させる。既存の二分岐・交差A1の再証明を新成果としない。
-- 一単位の完了：対応表と座標/慣性による証明、または区別を妨げる交換作用と対応可能な範囲を示す。次に法表現やcubic交差曲線を扱う価値を判断する。全特異層分類を自動的に必須化しない。
+- 入口：[ruling射](papers/quiver-avatar/global_h2_ruling_discriminant.tex) の `prop:qa-ruling-branch-and-nonflat-fiber`、[既存の二捩れ条件](papers/quiver-avatar/git_comparison.tex) の `prop:qa-elliptic-ruling-swap-two-torsion`・`thm:qa-ou-double-torsion-intersection-local-model`、[cubic反転](papers/quiver-avatar/cubic_inversion_global_morphisms.tex) の `prop:qa-cubic-inversion-weight-two-fixed-locus`。
+- 最初の作業：共通する一般楕円開で、$e=0$ と $e-4ad=0$ を既存の二つの二捩れ条件へ対応させる。cubic行列のpencil不変量と、対角potentialの $x_i^2$ の基本対称式は、同じ $e_j$ という記号だけで同一視しない。potentialからのOU四重射を含む実際の射と引戻し式を確認する。既存の二分岐・交差A1の再証明を新成果としない。
+- 一単位の完了：対応表と座標/慣性による証明、または区別を妨げる交換作用と対応可能な範囲を示す。一般分岐の反射作用・二捩れ交点の慣性と横断A1型は既存の証明を入力とする。その後の候補は、noncubicの $\chi=0$ 点の法表現から長さ4のfiberを説明する限定課題とする。全特異層分類を自動的に必須化しない。
 - 検証：stack上の有限étale ruling被覆とgood moduli上の分岐・非平坦性を区別し、`computations/verify_global_h2_ruling_discriminant.py` と関連する既存cubic検算の必要部分を使う。
 
 ### R5 公表候補版を仕上げる（必須・R1/R2の結論から順次着手）

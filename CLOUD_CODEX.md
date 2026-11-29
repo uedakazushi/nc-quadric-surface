@@ -35,7 +35,7 @@ bash scripts/bootstrap.sh
 python3 scripts/check.py doctor --strict
 ```
 
-通常計算の宣言依存は [requirements.txt](requirements.txt) のSymPy・mpmath。Python 3.9以上を用いる。bootstrapは宣言版が使える既存Pythonまたは`.venv`を再利用し、利用できれば依存導入の通信を行わない。不足時だけrepo内の隔離`.venv`へ導入する。既存の壊れた`.venv`は勝手に削除せず、不足を報告する。Pythonを明示する場合は`QUADRIC_PYTHON`に実行ファイルを渡す。checkerの計算は利用可能なrepo内`.venv`を優先するため、実際に選ばれたPythonをdoctorで確認する。計算のassertを有効に保つため、`python -O`/`-OO`や`PYTHONOPTIMIZE`を使用しない。
+通常計算の宣言依存は [requirements.txt](requirements.txt) のSymPy・mpmath。Python 3.9以上を用いる。bootstrapは宣言版が使える既存Pythonまたは`.venv`を再利用し、利用できれば依存導入の通信を行わない。不足時だけrepo内の隔離`.venv`へ導入する。既存の壊れた`.venv`は勝手に削除せず、不足を報告する。Pythonを明示する場合は`QUADRIC_PYTHON`に実行ファイルの絶対パスを渡す。checkerの選択順は既存のrepo内`.venv`、`QUADRIC_PYTHON`、checker自身のPythonであり、壊れた`.venv`も黙って飛ばさない。bootstrapの自動探索が別のPythonを見つけた場合は、表示された`Next diagnostic`の実行ファイルを使うか、その絶対パスを`QUADRIC_PYTHON`に指定する。計算のassertを有効に保つため、`python -O`/`-OO`や`PYTHONOPTIMIZE`を使用しない。
 
 LuaTeX-ja・latexmk・BibTeX・必要なフォント・Popplerも準備する場合は、次をInstall scriptの候補とする。
 

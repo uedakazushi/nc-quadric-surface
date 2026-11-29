@@ -52,7 +52,7 @@ SO4の第一基本定理から二つの行列をGram二形式へ移し、共通�
 
 [Ruling射の節](../papers/quiver-avatar/global_h2_ruling_discriminant.tex) の二次Veronese、分岐二成分、唯一の非平坦点の長さ4のfiber、中央開の横断A1型は、この環から本稿内で直接導く幾何的帰結である。古典的不変式定理の新発見とも、これらの帰結について網羅的な新規性確認が済んだとも主張しない。
 
-各項目に資料確認日を記す。2026-11-29（日本時間）、v2.16。現行三論文A/B/Cに対応する一次資料比較。
+各項目に資料確認日を記す。2026-11-29（日本時間）、v2.17。現行三論文A/B/Cに対応する一次資料比較。
 以下で「確認」は記載箇所の本文・仮定の照合を意味し、外部論文の全証明を独立に再検証したという意味ではない。
 
 ## C v4.68の全相対比較で使う一次文献
@@ -1052,17 +1052,18 @@ Alper [arXiv:0804.2242v3](https://arxiv.org/pdf/0804.2242v3) のTheorem13.2（af
 
 Stacks [Tag 0DUP](https://stacks.math.columbia.edu/tag/0DUP), Lemma 106.13.4 と [Tag 0DUR](https://stacks.math.columbia.edu/tag/0DUR), Lemma 106.13.6 の本文・証明を2026-11-22に確認した。有限 affine atlas を持つ商の不変式環が、任意の代数空間に対して categorical となることを使う。DM開の証明では [A¹/μ2] のchartを反射とgerbeに沿って貼り合わせ、任意の基底変更後も A[x]/(x²-s) の不変式環がAとなることを確認する。各点の有限慣性だけからKeel–Moriの仮定を結論せず、実際の慣性射がproperでないことを別に証明した。非affine開P°のHartogsによる判定と、Alper `Alper2009` Propositions 3.3, 3.9のcohomological affinenessの合成・Serre判定を用い、χ_DMがgood moduliでないことを示す。
 
-Jarod Alper–Jack Hall–David Rydh, *A Luna étale slice theorem for algebraic stacks*, *Annals of Mathematics* **191** (2020), 675–738, [DOI](https://doi.org/10.4007/annals.2020.191.3.1), [出版社PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf), Theorems 1.1, 1.2（特にp.676）を2026-11-22に一次確認した。有限型smoothスタックの閉点、affine対角、線型簡約な安定化群という仮定を本稿の一致点で確認する。Theorem 1.2は接表現商との共通étale近傍を与え、affine対角の下で元のスタックへの射をaffineに取れる。原稿では全HH作用を実際のruling mutationと全Grassmann接空間から計算し、smooth境界のイデアルから同変正則パラメータを選んで対の形式線型化を得る。不変式環k[ac,(x+y)²,(x-y)²]は直接計算する。共通étale近傍のgood moduli spaceがsmooth三次元であることと、H2のZariski開や全体へのgood moduli spaceの降下を区別し、後者は未解決とする。これらの具体的な表現・境界への適用について包括的新規性は未確認である。
+Jarod Alper–Jack Hall–David Rydh, *A Luna étale slice theorem for algebraic stacks*, *Annals of Mathematics* **191** (2020), 675–738, [DOI](https://doi.org/10.4007/annals.2020.191.3.1), [出版社PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf), Theorems 1.1, 1.2（特にp.676）を2026-11-22に一次確認した。有限型smoothスタックの閉点、affine対角、線型簡約な安定化群という仮定を本稿の一致点で確認する。Theorem 1.2は接表現商との共通étale近傍を与え、affine対角の下で元のスタックへの射をaffineに取れる。原稿では全HH作用を実際のruling mutationと全Grassmann接空間から計算し、smooth境界のイデアルから同変正則パラメータを選んで対の形式線型化を得る。不変式環k[ac,(x+y)²,(x-y)²]は直接計算する。共通étale近傍で得るsmooth三次元のgood moduli spaceと、全H2の大域good moduli spaceの構成を区別する。全体については[Cの大域good moduli節](../papers/quiver-avatar/global_h2_good_moduli.tex)の `thm:qa-global-h2-quasiprojective-good-moduli` が、共通指標を持つ半不変式による飽和開の貼合せから準射影的good moduliを与える。局所slice定理だけを大域存在の根拠にはしない。これらの具体的な表現・境界への適用について包括的新規性は未確認である。
 
 ### 非被約曲線の切断と cluster の制限
 Catanese–Franciosi–Hulek–Reid, *Embeddings of Curves and Surfaces*, 刊行版 (Nagoya Math. J. 154 (1999), 185–220, DOI 10.1017/S0027763000025381) および arXiv:alg-geom/9607021v1 の補題2.3–2.4と定理1.1の証明を一次本文で照合した。論文Cの有限窓に用いる不等式は、双対化層への射の annihilator が定める部分曲線への因数分解と、交わりの長さを含む Euler 特性比較で得る。C では滑らかな曲面上の Cartier 因子に限り、一般点の DVR 商を用いて同じ議論を直接証明した。
 
-### 未公刊 avatar 原稿の依存箇所
-- `AvatarVSeven2026`：square/rotated の有限窓と helix の来歴。Cの再証明とは別に、古典型を含む元草稿との照合が残る。
-- `Q12Weyl2026`：再埋め込み操作の来歴。幾何的な開埋め込みと基底変更はCの証明で検証できる。
-- `Q12Avatar2026`：定理15.3の体上の分類と古典型の同定、命題14.1の負断面の安定性障害は原文照合が残る。現行Cでは捩れ付き有限窓から二massの十二矢表示を直接構成し、八・十矢開での可縮対の消去、通常のJacobianと零次Serre完成の全次数同定、指定cubic/AS10型となる相対開の必要十分性を内部で証明した。両mass零では、二交点・一重負断面の二重点・重複負断面の三場合について、PBW・濾過解消または斉次Ore表示でAS正則性を原稿内に証明した。定理15.3の原文との一致、新規性、全証明の独立監査は引き続き検証する。
+### 未公刊 avatar 原稿への帰属と現行Cの証明
 
-三資料のPDFは作業環境、対象リポジトリの取得済み履歴、接続済みの研究用Drive二アカウントのファイル名・題名検索では確認できなかった。 著者の公開GitHubの既定ブランチを対象とした三つのファイル名の検索では、論文Cリポジトリの書誌的記述のみが得られた。完全なファイル名での公開ウェブ検索にも原稿へのリンクは出なかった。
+- `AvatarVSeven2026`：square/rotated の有限窓と helix、独立AS10分類、可縮対の自己同型、相対mutationの先行する証明を含む。古典型を含め、下記の2026-11-24の記録に挙げる本文を照合済みである。Cの再証明と相対的な拡張の範囲は同記録で区別する。
+- `Q12Weyl2026`：再埋め込み操作の出典。第4–5節・定理5.4の本文と適用範囲は2026-11-24に照合済みであり、幾何的な再埋め込みと基底変更はCにも証明を置く。幾何側の変換からAS側への移送と、Cの相対AS比較は区別する。
+- `Q12Avatar2026`：定理15.3の体上の分類、注意11.3の古典型、命題14.1の負断面の安定性障害は2026-11-24に原文を照合済みである。現行Cでは捩れ付き有限窓から二massの十二矢表示を直接構成し、八・十矢開での可縮対の消去、通常のJacobianと零次Serre完成の全次数同定、指定cubic/AS10型となる相対開の必要十分性を内部で証明した。両mass零では、二交点・一重負断面の二重点・重複負断面の三場合について、PBW・濾過解消または斉次Ore表示でAS正則性を原稿内に証明した。四層の体上の辞書と二古典型は元稿に既出であり、Cの追加部分と区別する。
+
+三稿の確認には2026-11-24に共有されたPDFを用いた。確認した版・箇所は以下に記し、原典PDFの公開リンクは確認していない。公開取得経路の未確認を本文未照合と同一視しない。記載箇所の照合は、包括的新規性の確定や原典の全証明の独立監査を意味しない。
 
 **Kellerの準自由二項模型の再照合。** [著者版](https://arxiv.org/pdf/0908.3499) の命題4.2では各逆双対化テンソル冪の擬充満忠実性を構成する。命題6.6・第6.7節では一般可換係数環と二項の自由矢を許す。曲線型avatarでは準自由模型から窓への射が同じ四頂点上の準同型であるので、比較をテンソル次数・重みごとに適用した。零変形を用い、最小関係を仮定する定理6.10の適用は不要である。[論文Cの対応箇所](../papers/quiver-avatar/avatar_charts.tex)。
 
@@ -1070,11 +1071,11 @@ Catanese–Franciosi–Hulek–Reid, *Embeddings of Curves and Surfaces*, 刊行
 
 **平坦性証明のPicard chartの再照合。** [Stacks Project, Prop. 99.10.2, Tag 0D04](https://stacks.math.columbia.edu/tag/0D04) は固有・平坦・有限表示の射に対する実際の可逆層のstackの代数性を与える。普遍 Cartier 曲線にこの三仮定を確認した。滑らかさは別に、アフィン試験基底の平方零拡大に対する $1+I\mathcal O_D$ の完全列と一次元の固有射での $R^2=0$ から得る。射影束の評価核は各幾何点で次数 $-2$、切断零、階数二なので $\mathcal O(-1)^2$。その $\mathcal O(1)$ 捩れの評価を基底上で取ると有限自由な枠に持ち上がる。したがって被約chartの行列のminorを使ってから非被約試験基底へ引き戻す順序を正当化できる。[論文C](../papers/quiver-avatar/avatar_charts.tex)。
 
-**AZ原著の公開経路と適用範囲の再確認。** [出版社の書誌](https://www.sciencedirect.com/science/article/pii/S0001870884710875) と [CiNii](https://cir.nii.ac.jp/crid/1362262945998548480) はともに DOI 10.1006/aima.1994.1087、109巻2号、228–287頁を指す。出版社のPDFとCiNiiが記載する本文APIから原文は取得できず、OpenAlexにも別の全文所蔵先はなかった。Van den Berghの *Noncommutative quadrics* §5.1、式 (5.1) の一次本文を確認した。交互の二つの線束列による古典quadricの再構成は体上のZ代数の適用であり、Cで用いる非可換な零次自己準同型環、Noetherian affine基底、任意底変更の根拠には使わない。一般End-ring版は従来通りOACU刊行版Theorem 7.3で照合し、原著の本文照合は保留する。
+**AZ原著の書誌と適用範囲。** [出版社の書誌](https://www.sciencedirect.com/science/article/pii/S0001870884710875) と [CiNii](https://cir.nii.ac.jp/crid/1362262945998548480) はともに DOI 10.1006/aima.1994.1087、109巻2号、228–287頁を指す。公開経路から直接取得できる追加の全文所蔵先は確認していないが、2026-11-24に共有された刊行版の印刷頁250–255を照合済みである。Van den Berghの *Noncommutative quadrics* §5.1、式 (5.1) の一次本文を確認した。交互の二つの線束列による古典quadricの再構成は体上のZ代数の適用であり、Cで用いる非可換な零次自己準同型環、Noetherian affine基底、任意底変更の根拠には使わない。一般End-ring版の仮定はAZ原著Theorem 4.5(1)とOACU刊行版Theorem 7.3の本文で照合し、Cでの仮定の充足、任意底変更、反対窓への再適用による左Noether性はCの証明と対応させる。原著の確認範囲は下記の2026-11-24の記録に記す。
 
-**未公刊資料の依存を再点検。** `Q12Avatar2026` の定理15.3に帰属する体上の全指定表示からの逆向き分類は、原典の本文未照合として保持する。幾何avatarからの最小矢数は、論文Cのmass消去と二次項消滅から本文で直接導いた。古典二型のtailsは、零Picardの制限同型、分裂射影束の有限窓、および重み付き多項式環の全次数計算から導いた。古典十二本矢の隣接窓の生成条件は、原典の命題14.1に依存せず、本文で関係式を計算した。これらの内部証明は、未入手の文献の本文を照合したことを意味しない。
+**十二矢分類稿への帰属と現行Cの直接証明。** `Q12Avatar2026` の定理15.3に帰属する体上の指定表示からの逆向き分類は、2026-11-24に原典の印刷頁19–22で適用範囲を照合した。幾何avatarからの最小矢数は、論文Cのmass消去と二次項消滅から本文で直接導いた。古典二型のtailsは、零Picardの制限同型、分裂射影束の有限窓、および重み付き多項式環の全次数計算から導いた。古典十二本矢の隣接窓の生成条件は、原典の命題14.1に依存せず、本文で関係式を計算した。原典への帰属と、Cの各主張の証明上の依存は分けて扱う。
 
-**体上の指定表示に関する依存更新。** ここまでの「定理15.3の逆向き分類を入力とする」という記録は旧版の範囲である。現行Cの `thm:qa-avatar-presented-field-dictionary` では、指定最小解消を持つ十二矢Jacobian展開に限り、全mass配置の有限階数、四連続窓からの全次数復元、曲線型・古典型と幾何同型の比較を本文の証明から得る。今後の原典照合は来歴、正確な適用範囲および新規性の確認に残る。旧PDFの原文を入手して照合したという意味ではない。
+**体上の指定表示の証明上の依存。** 現行Cの `thm:qa-avatar-presented-field-dictionary` では、指定最小解消を持つ十二矢Jacobian展開に限り、全mass配置の有限階数、四連続窓からの全次数復元、曲線型・古典型と幾何同型の比較を本文の証明から得る。体上の辞書を `Q12Avatar2026` 定理15.3の既出結果として帰属させることと、現行Cの定理をその証明に依存させることは異なる。原典の定理番号と適用範囲は下記の本文照合記録で確認済みであり、包括的な新規性の判断は未了である。
 
 **固定周期代数上の表示ファイバーの降下。** Stacks Project [Tag 04SK, Lemma 80.11.1](https://stacks.math.columbia.edu/tag/04SK) の本文を確認した。基底schemeのfppf被覆に引き戻した層が代数空間なら、元の層も代数空間となる。Cでは最初に表示同型類のfppf層を定義し、基準QP表示を持つ基底上で標準形のscheme開がその層を覆うことを証明してからこの補題を適用する。可換慣性の帯の貼合せは、同型を選び直した場合の内部共役が恒等であることから本文で確認した。
 
@@ -1092,17 +1093,17 @@ Catanese–Franciosi–Hulek–Reid, *Embeddings of Curves and Surfaces*, 刊行
 
 **Segre交わりの平坦開。** Stacks Project [Tag 062Y, Lemma 31.19.9 (3)](https://stacks.math.columbia.edu/tag/062Y) の一次本文で、平坦かつ局所有限表示な周囲に局所単一方程式で定義された閉部分が、幾何fiberで有効Cartierなら相対有効Cartierとなることを確認した。Cの周囲は相対Segre曲面で、非零切断の幾何fiberは整曲面上の非零局所式で定まる。零切断側の構造層上の一致には、この補題でなくTor完全列とNakayamaを使う。
 
-### 現行Cにおける未入手四資料の引用と証明の依存
+### 現行Cにおける一次資料の照合範囲と証明の依存
 
-相対AZ再構成の三箇所（`relative_square_tails_recognition.tex` の二箇所と `cubic_qp_foundation_groupoid.tex` の反対窓）を照合した。いずれも AZ Theorem 4.5(1) と、一次本文を確認済みの [OACU刊行版 Theorem 7.3](https://www.cambridge.org/core/journals/nagoya-mathematical-journal/article/degenerations-of-orbifold-curves-as-noncommutative-varieties/F7FD772141C9BE8DE3D3DC5B830E48DA) の両方を参照する。適用対象は有限生成対象のNoether性、零次End環の右Noether性、HomのEnd環上の有限生成性、二つのample条件を満たす三つ組である。任意基底変更での比較はC内で自由対象と余核から作り、左Noether性は反対窓への同じ定理の適用で得る。出版社、CiNii、大学リポジトリに対する本文・DOI検索で、AZ原著を直接読める追加所蔵先は確認できなかった。
+相対AZ再構成の三箇所（`relative_square_tails_recognition.tex` の二箇所と `cubic_qp_foundation_groupoid.tex` の反対窓）を照合した。いずれも AZ Theorem 4.5(1) と、一次本文を確認済みの [OACU刊行版 Theorem 7.3](https://www.cambridge.org/core/journals/nagoya-mathematical-journal/article/degenerations-of-orbifold-curves-as-noncommutative-varieties/F7FD772141C9BE8DE3D3DC5B830E48DA) の両方を参照する。適用対象は有限生成対象のNoether性、零次End環の右Noether性、HomのEnd環上の有限生成性、二つのample条件を満たす三つ組である。任意基底変更での比較はC内で自由対象と余核から作り、左Noether性は反対窓への同じ定理の適用で得る。AZ原著と以下の三草稿の引用箇所は、下記に記す2026-11-24の一次本文照合の範囲で確認済みである。
 
 | 未公刊資料 | 照合対象 | 現行Cで対応する証明 |
 | --- | --- | --- |
-| `AvatarVSeven2026` | 第2–8・11–12節のhelix、定理21.1・35.1のcubic到達不能、定理51.4・53.2のmutation、命題52.3の表示慣性 | [AS helixの復元](../papers/quiver-avatar/as_helix_classification.tex)、[全locusのcubic障害](../papers/quiver-avatar/cubic_obstruction_all_loci.tex)、[全整数と相対mutation](../papers/quiver-avatar/as10_mutation_classification.tex)、[可縮対と固定Jacobianのfiber](../papers/quiver-avatar/qp_presentations.tex)。命題52.3への帰属を本文で確認する作業は残る。表示慣性の計算では矢の相反する単元倍を直接与えている。 |
+| `AvatarVSeven2026` | 第2–8・11–12節のhelix、定理21.1・35.1のcubic到達不能、定理51.4・53.2のmutation、命題52.3の表示慣性 | [AS helixの復元](../papers/quiver-avatar/as_helix_classification.tex)、[全locusのcubic障害](../papers/quiver-avatar/cubic_obstruction_all_loci.tex)、[全整数と相対mutation](../papers/quiver-avatar/as10_mutation_classification.tex)、[可縮対と固定Jacobianのfiber](../papers/quiver-avatar/qp_presentations.tex)。可縮対の自己同型の命題52.3への帰属を本文で確認済みであり、Cの表示慣性の計算では矢の相反する単元倍を直接与えている。 |
 | `Q12Avatar2026` | 定義15.2・定理15.3の体上分類、注意11.3の古典型、命題14.1の安定性 | [avatarの相対比較](../papers/quiver-avatar/avatar_charts.tex) の `thm:qa-avatar-presented-field-dictionary`、`thm:qa-avatar-all-mass-fiberwise-flat`、`ex:qa-as12-weighted-stack`。安定表現の曲面と内在的一点Hilbert曲面は区別し、後者への適合性を標準頂点ごとに判定する。 |
 | `Q12Weyl2026` | 第4–5節・定理5.4の再埋め込みと相対twist | [avatarの再埋め込み](../papers/quiver-avatar/avatar_charts.tex) の `prop:qa-pushforward` と `thm:qa-avatar-deep-relative-point-reconstruction`。評価束の基底変更は垂直成分を含む導来fiberを計算し、逆は有限窓の階数一表現から曲線と標識を復元する。 |
 
-この表は現行Cの証明箇所と帰属を検証するための索引である。未公刊原典について、本文にある定理番号・適用範囲・先取関係はPDF入手後の照合事項とする。
+この表は現行Cの証明箇所と原典への帰属を示す索引である。確認した定理番号・適用範囲と、原典に既出の内容に対するCの追加部分は、以下の本文照合記録で具体化する。この限定された文献比較から、関連文献を尽くした新規性や先取関係の確定までは結論しない。
 
 ### Belmans–Raedscheldersの四頂点mutationと幾何square
 
@@ -1126,13 +1127,13 @@ Cの古典型の一つでは、このtrace有限性が実際に成立しない�
 
 **Weyl研究稿 v1（2026-10-14）。** 共有された22頁稿の§4–5（印刷頁7–10）を確認した。定義4.1は局所Noetherianな非被約基底も含む幾何avatarの群oidで、標識は相対Picard類である。補題5.1による垂直成分の Tor は、重複度を含む局所式 t^m g の除法から次数 −1 となる。命題5.2の導来fiberではその層のコホモロジーが消え、次数零の層は垂直成分上の O(1) であるため、階数二の直像が任意基底変更と可換となる。命題5.3ではfiberごとの閉埋め込みを有限性とNakayamaで相対閉埋め込みに上げ、交点数で因子類 2h を得る。定理5.4は H を HP^n に替え、評価とtensorの結合則で並進の合成と逆を与える。Cの `prop:qa-pushforward` から `thm:qa-translation` までの操作と適用範囲が一致する。相対的な並進と無限二面体群の作用は区別する。原典は幾何側の変換を証明し、AS分類への移送には別稿の分類を使う。
 
-この照合で、前の記録で本文未入手としていたAZ原著と `Q12Weyl2026` の引用箇所を確認した。原文照合に残る資料は `quadric_avatar_classification_parts_I_II_ja_20260916_v7.pdf` と `q12_avatar_ja_20261014_v1.pdf` である。
+AZ原著と `Q12Weyl2026` の引用箇所の確認範囲は上記の通りである。`quadric_avatar_classification_parts_I_II_ja_20260916_v7.pdf` と `q12_avatar_ja_20261014_v1.pdf` も同日に本文を照合しており、対応する定理と確認範囲を次節に記す。
 
 **Weyl研究稿の幾何的作用とその限界（§10–12、印刷頁17–20）。** 補題10.1では ample な曲線偏極上で指定変換の二乗は標識を `(F,H,P) → (FP,HP²,P)` と移す。体上では Picard 群の二倍写像で平方根を選び、VdB Theorem 4.2.3 の曲線自己同型により元の同型類を回復する。命題11.1では同じ操作を滑らかな定楕円曲線上で行い、普遍 Picard 変数 b に対して P を保つ自己同型が平行移動となるため、族の同型は正則な二分 `[2]a(b)=±b` を要求する。写像 a の完備曲線への延長後に次数を取れば `4 deg(a)=1` となる。これは指定した二つの幾何操作の関係の障害であり、Cの有限窓のruling交換に対する貼合せで使う関係とは別である。
 
 定理12.3の粗空間障害は、固定した Σ₂ 上で非零パラメータの曲線が同型であり、零パラメータで二成分から四成分に変わる平坦族に基づく。二つの交点における貼合せ単元 1, q を保つため、全fiberで P は非自明である。局所有限型・準分離的な代数空間では一般側の k 点は閉じており、特殊側と同じ像になる。この反例は幾何avatarの対象を扱う。Cの内在的 H₂ の良モジュライや、固定Jacobian上の表示同型類の代数空間を排除する結論は出ない。
 
-Weyl稿§10.3と参考文献[2]・[3]は、未入手の十二矢分類（24頁、特に定理15.3）と大川–植田v7（114頁）の版・題名を確認する根拠となる。参考文献には入力PDF名が記載されており、公開リンクの記載はない。Weyl稿自身が用いるASへの移送は体上の同型類であり、Cの相対AS比較は別に証明されている。
+Weyl稿§10.3と参考文献[2]・[3]は、十二矢分類（24頁、特に定理15.3）と大川–植田v7（114頁）の版・題名を記す。参考文献には入力PDF名が記載されており、公開リンクの記載はない。これら二稿自身の本文照合範囲は次節に記す。Weyl稿自身が用いるASへの移送は体上の同型類であり、Cの相対AS比較は別に証明されている。
 
 **Weyl稿のPicard降下の再監査（§6–7、印刷頁10–13）。** 共通の二次曲面への二つのincidence射で、二つの (1,1) 式のKoszul複体を射影直線方向に押し出すと、O(−1) の項が消え、残りは det N を微分とする二項複体となる。det N は全幾何fiberで零式でないので相対二次曲面を切り出す。曲線は厳密変換でなく全引戻しであり、そのCartier制限列から曲線の構造層直像が得られる。縮約fiberの負断面では、相対曲面内の余法束 O(2) と基底の余法空間の自明束から、曲線内の余法層が大域生成となる。各冪の商も対称冪の商として大域生成で、射影直線上の H¹ が消える。これが単元の各平方零拡大における自明化の延長を与える。標的局所環の完備化で正則な線束を回収する段階では、二つのidealの根基による余終性と形式関数を使う。引戻しの全忠実性と一意性には構造層直像と射影公式を使う。この依存順序ではrelative Picardの分離性を必要としない。
 
@@ -1148,4 +1149,4 @@ Weyl稿§10.3と参考文献[2]・[3]は、未入手の十二矢分類（24頁�
 | 十二矢分類稿 v1、pp.4–5, 10, 15–16, 18 | 定理1.2・定義2.1の最小AS型、系5.4のmass零での四短テンソルの非退化判定、注意11.3の古典点、命題14.1の負断面上の安定性障害。 | mass零の体上分類と通常の点数値の有限安定表現に関する障害は先行する。Cの相対判定は幾何fiberで零になる冪零massも扱い、構造層上零の場合の曲線と標識の相対復元、および全標準頂点で内在的H₂を判定する。 |
 | 十二矢分類稿 v1、pp.19–22 | 命題15.1・定義15.2・定理15.3。v7定理51.4・系51.5を入力にする。逆構成は (P,F,H,HF) の有向Endで、Σ₀のcubic/偶数十矢、負断面を避けるΣ₂の奇数十矢、負断面を含むΣ₂の十二矢、および二古典型。 | 四層の体上の辞書と二古典型は既出である。原稿は相対スタックの貼合せを明示的に留保している。Cは全mass配置の必要階数、有限窓からの全次数復元、幾何同型、非被約基底での比較、表示慣性とH₂の全四位相を本文に証明する。 |
 
-両稿の本文で論文Cの引用番号と適用範囲を確認した。以前の文献記録にある未入手の状態はこれで解消した。比較はCの指定型に関する主要主張と記載した一次資料の範囲で行った。旧稿PDFの再配布は行っていない。
+2026-11-24に両稿の本文で論文Cの引用番号と適用範囲を確認した。比較はCの指定型に関する主要主張と記載した一次資料の範囲で行った。旧稿PDFの再配布は行っていない。
