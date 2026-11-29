@@ -21,6 +21,8 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from paper_references import STEMS, BIB_KEYS
+
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / "papers/nc-quadric-surface.tex"
@@ -180,16 +182,18 @@ def sources() -> int:
         "README.md", "AGENTS.md", "00_research_plan.md", "PUBLICATION_ROADMAP.md",
         "CLOUD_CODEX.md", "notes/research_notes.md",
         "notes/literature.md", "papers/nc-quadric-surface.tex",
-        "papers/nc-quadric-surface-moduli.tex", "papers/nc-quadric-surface-avatar.tex", "papers/references.bib",
+        "papers/nc-quadric-surface-moduli.tex", "papers/nc-quadric-surface-avatar.tex",
+        "papers/nc-quadric-surface-good-moduli.tex", "papers/nc-quadric-surface-spectral.tex",
+        "papers/references.bib", "scripts/paper_references.py",
         "papers/quiver-avatar/as_helix_classification.tex", "papers/quiver-avatar/as10_mutation_classification.tex",
         "papers/quiver-avatar/cubic_obstruction_all_loci.tex",
         "papers/quiver-avatar/point_spectral_isogeny.tex",
         "papers/quiver-avatar/symmetric_morita_descent.tex",
         "papers/quiver-avatar/relative_serre_completion.tex",
-        "papers/quiver-avatar/spectral_atkin_lehner.tex",
-        "papers/quiver-avatar/spectral_relative_correspondence.tex",
-        "papers/quiver-avatar/torsion_free_spectral_recognition.tex",
-        "papers/quiver-avatar/spectral_boundary_models.tex",
+        "papers/spectral/spectral_atkin_lehner.tex",
+        "papers/spectral/spectral_relative_correspondence.tex",
+        "papers/spectral/torsion_free_spectral_recognition.tex",
+        "papers/spectral/spectral_boundary_models.tex",
         "computations/verify_symmetric_morita.py",
         "computations/verify_square_h2_open.py",
         "computations/verify_square_h2_semiinvariants.py",
@@ -230,9 +234,9 @@ def sources() -> int:
             elif root_target != MAIN.resolve():
                 failures.append(f"{display}: TeX root does not point to the selected manuscript: {target.strip()}")
         text = tex_without_comments(original)
-        # Guard against pasting Markdown and Unicode maths into paper C.
+        # Guard against pasting Markdown and Unicode maths into the reconstruction, moduli and spectral papers.
         # The latter can trigger "Missing $ inserted" at an unescaped underscore.
-        if MAIN.name == "nc-quadric-surface-avatar.tex":
+        if MAIN.stem in {STEMS[p] for p in ("C", "D", "E")}:
             for lineno, line in enumerate(text.splitlines(), 1):
                 if re.search(r"\*\*[^*\n]+\*\*", line):
                     failures.append(f"{display}:{lineno}: Markdown bold in LaTeX; use \\textbf{{...}}")
@@ -439,13 +443,10 @@ def build() -> int:
 
 
 def cross_paper_labels() -> int:
-    """Audit named A/B/C cross-paper citations without needing .aux files."""
+    """Audit named A/B/C/D/E cross-paper citations without needing .aux files."""
     failures: list[str] = []
-    roots = {
-        "QuadricIntrinsic2026": ROOT / "papers/nc-quadric-surface.tex",
-        "QuadricModuli2026": ROOT / "papers/nc-quadric-surface-moduli.tex",
-        "QuiverAvatarModuli2026": ROOT / "papers/nc-quadric-surface-avatar.tex",
-    }
+    roots = {BIB_KEYS[p]: ROOT / "papers" / (stem + ".tex")
+             for p, stem in STEMS.items()}
     sources_by_key: dict[str, dict[Path, str]] = {}
     labels_by_key: dict[str, set[str]] = {}
 
@@ -478,7 +479,28 @@ def cross_paper_labels() -> int:
             for label in re.findall(r"\\label\{([^}]+)\}", text)
         }
 
-    keys_by_paper = {"A": "QuadricIntrinsic2026", "B": "QuadricModuli2026", "C": "QuiverAvatarModuli2026"}
+    # Every proof fragment has a single manuscript owner; helper macros may be shared.
+    owners: dict[Path, list[str]] = defaultdict(list)
+    label_owners: dict[str, list[str]] = defaultdict(list)
+    for key, sources in sources_by_key.items():
+        for path in sources:
+            if path.parent != ROOT / "papers/shared":
+                owners[path].append(key)
+        for label in labels_by_key[key]:
+            label_owners[label].append(key)
+    for path, keys in owners.items():
+        if len(keys) > 1:
+            failures.append(f"{path.relative_to(ROOT)}: included by multiple manuscripts: {keys}")
+    for path in (ROOT / "papers").rglob("*.tex"):
+        if path.parent == ROOT / "papers/shared":
+            continue
+        if path.resolve() not in owners:
+            failures.append(f"{path.relative_to(ROOT)}: orphan manuscript fragment")
+    for label, keys in label_owners.items():
+        if len(keys) > 1:
+            failures.append(f"label {label} has multiple manuscript owners: {keys}")
+
+    keys_by_paper = BIB_KEYS
     paper_ref = re.compile(r"\\PaperRef\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
     cite_with_locator = re.compile(r"\\cite\s*\[([^\]]*)\]\s*\{([^{}]*)\}")
     count = 0
@@ -505,27 +527,20 @@ def cross_paper_labels() -> int:
                     for label in re.findall(r"\\texttt\{([^}]+)\}", locator):
                         failures.append(f"{display}: use a numbered PaperRef for {label}")
 
-    print(
-        "Cross-paper scope: "
-        f"A={len(sources_by_key['QuadricIntrinsic2026'])} TeX files, "
-        f"B={len(sources_by_key['QuadricModuli2026'])} TeX files, "
-        f"C={len(sources_by_key['QuiverAvatarModuli2026'])} TeX files, "
-        f"{count} explicit named cross-paper references to {len(unique)} distinct targets."
-    )
+    print("Cross-paper scope: " +
+          ", ".join(f"{paper}={len(sources_by_key[key])} TeX files"
+                    for paper, key in BIB_KEYS.items()) +
+          f"; {count} explicit named cross-paper references to {len(unique)} distinct targets.")
     return summary("cross-paper labels", failures, [])
 
 
 def papers() -> int:
-    """Check the source graph of A, B and C separately, without compiling them."""
+    """Check the five manuscript source graphs separately, without compiling them."""
     global MAIN
     original = MAIN
     results: list[int] = []
     try:
-        for manuscript in (
-            "nc-quadric-surface.tex",
-            "nc-quadric-surface-moduli.tex",
-            "nc-quadric-surface-avatar.tex",
-        ):
+        for manuscript in (stem + ".tex" for stem in STEMS.values()):
             MAIN = ROOT / "papers" / manuscript
             print(f"\nSOURCE AUDIT: {MAIN.relative_to(ROOT)}", flush=True)
             results.append(sources())
