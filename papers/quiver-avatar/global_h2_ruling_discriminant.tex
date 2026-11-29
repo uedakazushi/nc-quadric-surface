@@ -222,6 +222,76 @@ $a=1$ の affine chart を取り、$u=e-2ad$、
 全 $M^{\mathrm{rul}}$ の特異層を分類したという主張ではない。
 \end{remark}
 
+\begin{proposition}[大域分岐因子と楕円四つ組の二捩れ条件]
+\label{prop:qa-global-ruling-branch-torsion-dictionary}
+$f=1$ の cubic 窓で四因子を
+補題~\ref{lem:qa-cross-invertible-cubic} の順
+$(A,C,D^\vee,B^\vee)$ に取る。
+この窓を指定した滑らかな楕円四つ組で、
+命題~\ref{prop:qa-ou-spectral-torsion-divisors} の正則半単純条件と
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion} の許容条件を仮定する。
+$\eta=[\mathcal L_1]-[\mathcal L_0]$、
+$\delta_E=[\mathcal L_2]-[\mathcal L_0]$ と置く。
+このとき非順序良モジュライ上の分岐因子と二捩れ条件の対応は
+\[
+ \begin{array}{c|c|c}
+  \text{標的の因子} & \text{楕円曲線上の条件}
+      & \text{片方だけが成立する一般点での pointed 慣性}\\ \hline
+  e=0 & 2(\eta-\delta_E)=0 & C_4\times C_2\\
+  e-4ad=0 & 2\delta_E=0 & C_2^3
+ \end{array}
+\]
+である。ここで慣性の列には
+命題~\ref{prop:qa-elliptic-special-inertia-group-types} の仮定を課す。
+\end{proposition}
+\begin{proof}
+まず $T=f^{-1}g:D\otimes B\to C\otimes A$ に対し
+$\tau=\det T$、$k_j=e_j(JT^{\mathrm t}JT)$ と置く。
+$f=1$ とした式~\eqref{eq:qa-global-gram-pencil} から
+$F=1,\ G_0=\tau,\ I_j=k_j$ である。
+従って大域環の元は $a=\tau,\ d=k_1k_3$、
+$X_3=k_3,\ Y_3=\tau k_1$ に制限される。特に引戻しは
+\[
+ e=(k_3+\tau k_1)^2,\qquad e-4ad=(k_3-\tau k_1)^2.
+\]
+
+次に potential からこの窓への射で符号を決める。
+二つの交代形式を標準化し、$V_0=A=D^\vee$、$V_1=C=B^\vee$ とする。
+順序 $(V_0,V_1,V_0,V_1)$ の対称 potential の係数を
+最初と最後の二因子で平坦化した対称行列を $U$ と書く。
+すなわち係数 $\Phi_{ij\,kl}$ がその $(ij,kl)$ 成分である。
+この二因子の交代形式の積による双対同一視の行列は $J$ なので、
+命題~\ref{prop:qa-ou-pointcurve-quadric-pencil} の自己随伴作用素は
+$X=JU$ である。一方、$T$ の出力順は $C\otimes A$ なので
+$T_{ji,kl}=\Phi_{ij\,kl}$、すなわち $T=S U=SJX$ である。
+ここで $S$ は基底 $01,10$ を交換する行列である。
+$J,S$ はともに Segre 形式 $J$ を保ち、
+$\det J=1,\ \det S=-1$ である。
+よって $J T^{\mathrm t}JT=J X^{\mathrm t}JX=X^2$、
+$\tau=-\det X$ を得る。
+対角 potential の固有値を $x_i$ とし、
+$\sigma_j=e_j(x_1^2,\dots,x_4^2)$、$c=\prod_i x_i$ と書けば
+\[
+ \Phi^*e=(\sigma_3-c\sigma_1)^2,\qquad
+ \Phi^*(e-4ad)=(\sigma_3+c\sigma_1)^2.
+ \tag{RT}\label{eq:qa-global-ruling-potential-pullbacks}
+\]
+ここで $\Phi^*$ は potential から quintuple を取り、
+ordered cubic 窓から非順序商へ送る合成による引戻しを表し、
+表示式には上記の枠を用いた。
+偶数符号変更と座標置換は $c,\sigma_j$ を保ち、
+共通スカラーは両式に同じ重みで作用する。
+従って零点の対応は OU 四重射
+\eqref{eq:qa-ou-fourfold-diagonal} の lift の選択に依存しない。
+相異なる非零平方固有値を持つ quintuple は左右の直交基底で
+対角表示を持つので、この比較は指定した正則半単純開を覆う。
+命題~\ref{prop:qa-ou-spectral-torsion-divisors} の
+$P_-,P_+$ の符号と、命題~\ref{prop:qa-elliptic-special-inertia-group-types}
+を適用すれば表を得る。
+例えば $x=(1,2,3,\pm6)$ では $\sigma_1=50,\ \sigma_3=1800$ である。
+$x_4=6$ は $e=0$ のみに、$x_4=-6$ は $e-4ad=0$ のみに写る。
+\end{proof}
+
 \begin{remark}[スタック上の被覆との区別]
 \label{rem:qa-ruling-good-moduli-cover-scope}
 $\mathfrak H_2^{\mathrm{rul}}\to\mathfrak H_2$ は引き続き全域で

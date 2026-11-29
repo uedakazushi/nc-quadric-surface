@@ -1,5 +1,5 @@
 % !TeX root = ../nc-quadric-surface-avatar.tex
-% 2026-11-22 / v4.4（可換Qの慣性gerbe上でのruling二重被覆非自明性）
+% 2026-11-29 / v4.5（有限foundation開埋込の接判定と全相対Isom）
 \section{既存GITと内在的モジュライの比較}
 \label{sec:qa-git-comparison}
 
@@ -899,7 +899,7 @@ $U\amalg U\to U$と同型である。
 さらにその有限foundation表示への開埋込と
 $\HHstack$の全相対商同型を示すには
 次の定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}
-の相対Isom・Artin効果性の比較が必要である。
+で、幾何点の全同型と双対数上の反Serre環を比較する。
 \end{theorem}
 \begin{proof}
 論文Bの
@@ -990,8 +990,7 @@ $\{X,Y\}$として内在的に特徴付けられ、
 上の開閉分解とcocycleが一意だからである。
 また二つの選択の個別の線型化・線束twistは
 ここでは標識に加えない。
-それらを含む有限代数表示との相対同一視は
-別の比較課題として残す。
+有限代数表示との比較では、次の定理で頂点スカラーを剛体化する。
 \end{proof}
 
 \begin{corollary}[一cubic境界を横断する内在的二sheetの実現]
@@ -1077,8 +1076,11 @@ $\mathcal G/K$で割れば
 $U\to\mathfrak F_0$を与える。
 
 二つのchartのpointed exact同型が選んだ
-rulingを保つ重なりでは、各foundation項の
-比較Isomは相対的な階数一の可逆Hom束となる。
+rulingを保つ重なりで、対応する二つの項を $E,E'$ とする。
+$P=\mathbf R\operatorname{Hom}(E,E')$ は perfect で、各導来幾何
+fiber は $k(\bar s)[0]$ である。従って $P$ は次数零の線束である。
+評価 $E\otimes P\to E'$ は各幾何 fiber で同型であり、その cone は
+compact なので、局所 Morita 表示で導来 Nakayama を適用すると零となる。
 これをfppf局所で自明化して得るEnd代数の同型は、
 各対象の比較同型の単元倍だけ曖昧である。
 その曖昧さは頂点スカラー共役の
@@ -1095,81 +1097,89 @@ $\mathcal G/K$商では消える。
 \]
 はcoherentに成立する。
 
-\emph{(2) 全相対Isomの全忠実性。}
-二つの相対$H_2$族と選択foundationの間に、
-有限foundation代数の頂点を保つ同型があるとする。
+\emph{(2) 幾何点の射と一次変形。}
+まず任意の $k$ 値対象を考える。開性の判定には後で有限型スキームの
+atlas の閉点を用いる。論文B
+\cite[\texttt{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+の全充満な関手を、指定した ruling を保つ射に制限すると、
+$\Xi(k)$ は全充満である。ここで有限代数の同型は頂点を固定し、
+各項の比較同型の変更による頂点スカラーは既に剛体化されている。
+
+$y\in\mathfrak H_2^{\mathrm{rul}}(k)$ とし、
+$D=k[\epsilon]/(\epsilon^2)$ とする。
+指定閉 fiber を持つ $y$ の一次変形のうち、その有限 foundation が
+$\Xi(y)_D$ と指定閉 fiber 上恒等で同型になるものを取る。
+この変形が自明であることを示す。
+smooth atlas の閉点での lift は $D$ 上に持ち上がるので、
+四つの foundation 項を実際に選べる。
+$D$ 上の Hom 束には枠が取れ、剛体化された有限窓の同型を
+線形な頂点保存代数同型に持ち上げられる。
+実際この持上げは $K\simeq\Gm^3$ の torsor であり、
+$\operatorname{Pic}(D)=0$ である。還元で残る頂点スカラーも
+$D^\times\to k^\times$ の全射性により調整できる。
+
+実際の二族の coherent heart は論文B
+\cite[\texttt{prop:relative-h2-antiserre-reconstruction},
+\texttt{prop:artin-relations-flat-abelian}]{QuadricModuli2026}
+により、局所 Artin 環 $D$ 上の flat Abel 変形である。
+同論文\cite[\texttt{thm:artin-foundation-lift}(2)--(4)]{QuadricModuli2026}
+により、各族の実際の四項和は compact tilting generator で、
+その compact 圏は相対 End 代数の perfect 圏に同値である。
+従って上の頂点保存代数同型はこれらの間に Morita 同値を与え、
+標準射影 $e_0\Lambda$ に対応する両構造対象を同定する。
+相対 Serre 双対の表現対象の一意性により、この同値は
+$t=S^{-1}[2]$ と自然に可換する。
 論文B
 \cite[\texttt{lem:foundation-relative-antiserre-perfect}]{QuadricModuli2026}
-のrelative inverse dualizing複体を使えば、
-この同型は構造対象と
-$t=S^{-1}[2]$を保つdg Morita同型を誘導し、
-全次数の軌道Hom
-\[
- \mathscr R_n=
-   \RHom(\mathcal O,t^n\mathcal O)
-\]
-とその積を同型にする。
-実現された$H_2$族ではこの複体は次数零で
-指定Hilbert階数を持つ。
-従って二次関係部分束を含むcanonical
-反Serre環の同型が得られる。
-論文B
+の逆双対化複体を $n$ 回 tensor し、構造対象 $\mathcal O$ の
+成分を取ると、すべての $n\geq0$ について
+$\operatorname{Hom}(\mathcal O,t^n\mathcal O)$ の同型を得る。
+相対対角の有限射影解消によりこの比較は $D\to k$ の基底変更と可換する。
+tensor の合成が軌道積を与えるので、反 Serre 環の同型であり、
+還元は指定した恒等となる。異なる比較による次数スカラーは
+次数一の射影枠を変えない。論文Bの
 \cite[\texttt{prop:relative-h2-stack-recognition}]{QuadricModuli2026}
-の$\Phi:\HHstack\to[X_3/\PGL_9]$の
-\emph{任意有限型基底での全忠実性}により、
-これに対応するpointed exact同型は一意である。
-各幾何ファイバーでこの同型が指定foundationを
-保存することは論文B
-\cite[\texttt{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
-の全充満な幾何点比較から従う。
-保存・交換の別は前定理の相対Homによる開閉分解で
-\emph{任意の}基底上で判定できるから、
-この同型は選択foundationを相対的にも保存する。
-逆に選択を保つpointed exact同型は
-相対End代数同型を与える。
-従って$\Xi$は全相対groupoidで全忠実、
-すなわち代数スタックのmonomorphismである。
+を $D$ と $k$ に適用すると、元の族と定数族の間に
+閉 fiber 上恒等の pointed exact 同型が存在する。
+さらに有限 \'etale な ruling 被覆の二つの切断が等しい座は
+開かつ閉である。したがって閉点で一致する ruling も $D$ 上で一致する。
+これで同型類の一次変形の線形写像
+\[
+ T_y^0\mathfrak H_2^{\mathrm{rul}}\longrightarrow
+ T_{\Xi(y)}^0\mathfrak F_0
+\]
+の単射性が従う。ここで調べたのは既に存在する族の接変形である。
 
-\emph{(3) 相対Artin変形の同値。}
-$y$を任意の幾何点、$\mathcal E_y$を
-選んだnormal foundationとする。
+\emph{(3) 開埋込と任意底での全 Isom。}
 論文B
-\cite[\texttt{thm:artin-foundation-lift},
-\texttt{lem:foundation-artin-deformation}]{QuadricModuli2026}
-により、指定閉fiberとfoundationを持つ
-pointed Abel Artin変形は、
-頂点付き有限foundation代数の全Artin変形に
-同値に対応する。
-この比較は同型類だけでなく、
-各Homの基底・積と指定された還元の
-pointed同型を保持する。
+\cite[\texttt{thm:global-h2-smooth-finite-type},
+\texttt{prop:foundation-stack}]{QuadricModuli2026}
+と定理~\ref{thm:qa-global-two-ruling-etale-cover}より、両スタックは
+標数零で smooth、有限型、純次元三、対角は affine 有限表示である。
+(2) の全充満性は各 $k$ 値対象の自己同型群にも適用される。
+有限型 smooth atlas 上で相対慣性の核を取ると、これは affine
+有限型群スキームである。各閉点でその fiber は標数零の
+Cartier の定理により自明なので、相対微分の台は閉点を含まず空である。
+従って核は unramified であり、その単位切断は開埋込である。
+補集合も閉点を含まないので空である。これで $\Xi$ は表現可能となる
+（論文B \cite[\texttt{lem:charzero-geometric-inertia-faithful}]{QuadricModuli2026}）。
+各 $k$ 値対象では滑らかな有限型慣性群間の同型を得る。実際、その射は核が
+自明で、全 $k$-点に全射なので、標数零で同次元の滑らかな群間の
+\'etale monomorphism となり全射である。
+smooth スタックでは $\dim T^0=3+\dim\operatorname{Lie}\operatorname{Aut}$ なので、
+(2) の接写像は同型となる。論文Bの
+\cite[\texttt{lem:smooth-stack-etale-tangent-comparison}]{QuadricModuli2026}
+の Jacobian 判定を両者の smooth chart 上で適用すると、
+$\Xi$ はスキーム chart のすべての閉点で \'etale である。\'etale locus の補集合は
+有限型 chart 上の閉集合なので空である。
 
-この変形同値の\emph{効果性}もここで確認する。
-cubic点では論文Bの
-\cite[\texttt{thm:quintuple-chart-artin-lifting}]{QuadricModuli2026}
-のétale有効chart、
-noncubic点では
-\cite[\texttt{cor:noncubic-effective-smooth-neighborhood}]{QuadricModuli2026}
-の$U_y\to S\subset\mathbb A^{64}$という
-étale有効chart、
-可換二次曲面では
-\cite[\texttt{cor:quadric-effective-smooth-neighborhood}]{QuadricModuli2026}
-の対応するétale chartを使う。
-いずれも既存の局所Artin環のpointed
-foundation変形をétale持上げして、
-実際の相対$\HHstack$族へ昇格できる。
-従って$\Xi$は全幾何点で
-形式的にétaleである。
-
-$\Xi$は有限型代数スタック間の局所有限表示射で、
-既にmonomorphismなので代数空間に表現可能である。
-局所有限表示・形式的étaleからétale性が従う
-（\href{https://stacks.math.columbia.edu/tag/0616}
- {Stacks Project, Tag 0616, Lemma 76.16.8}）。
-さらにétale monomorphismは開埋込である
-（\href{https://stacks.math.columbia.edu/tag/05W4}
- {Stacks Project, Tag 05W4, Lemma 67.51.2}）。
-これで$\Xi$は開埋込となる。
+最後に \'etale な射 $\Xi$ の相対対角は開埋込である。
+その像は (2) の全充満性により fiber 積の全 $k$-点を含む。
+有限型 smooth chart に引き戻せばこの開像の補集合も空である。
+従って対角は同型、$\Xi$ は \'etale monomorphism、すなわち開埋込である
+（\href{https://stacks.math.columbia.edu/tag/05W5}{Stacks Project, Lemma 67.51.2}）。
+特に、任意の非被約基底上でも、像の二族間の有限 foundation の同型は
+一意な ruling 保存 pointed 同型へ戻る。全相対 Isom はここで得た開埋込の帰結である。
 
 \emph{(4) 対合商。}
 $\Xi$の$\tau$-同変性から像は$\tau$-不変。

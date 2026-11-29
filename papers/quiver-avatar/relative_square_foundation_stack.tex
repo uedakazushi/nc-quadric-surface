@@ -1,5 +1,5 @@
 % !TEX root = ../nc-quadric-surface-avatar.tex
-% 2026-11-23 / 全基底上の有限表示とcanonicalな相対認識。
+% 2026-11-29 / 再標識時の線束と冪零基底の比較。
 \section{有限square表示と全H2の相対foundation}
 \label{sec:qa-relative-square-foundation-stack}
 
@@ -776,8 +776,15 @@ $\upsilon\alpha$ と $\alpha\upsilon$ は、局所線形窓では
 四周期を使う繰り返しの簡約は括弧付けによらない。
 
 第二について、頂点表示上では$M=E_3$は実際の相対heart対象である。
-局所適合Serre根$s$を使うと$M\simeq sE_0$であり、
-$s$はexact自己同値なので新しい組も$H_2$である。
+局所適合Serre根 $s$ を選ぶ。$s$ は Ind 圏の完全自己同値に延長し、
+その逆も直和を保つから、$sE_0$ は compact である。
+各幾何 fiber で $M$ は $sE_0$ と同型な例外対象であり、
+相対 $\mathbf R\operatorname{Hom}(sE_0,M)$ は perfect で
+すべての導来 fiber が次数零の一次元空間となる。従ってこれは線束であり、
+その評価で $sE_0\otimes\operatorname{Hom}(sE_0,M)\simeq M$ を得る。
+実際、評価の cone は有限窓の Morita 表示で基底上 perfect で、
+すべての導来 fiber が零である。線束 tensor と $s$ の合成は
+系の完全同値なので、この比較は非被約基底でも新しい組の $H_2$ 性を与える。
 全Isomとその合成について比較を明示する。
 局所代表$M,M'$を持つ二つの族のpointed同値$F$に対し、
 $\mathcal L_F=\operatorname{Hom}(F(M),M')$を取る。

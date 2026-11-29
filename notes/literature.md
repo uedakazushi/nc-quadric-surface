@@ -5,7 +5,9 @@
 - 張の次数付き加群圏の同値は一つの代数とその twist を比較する。Bでは右規約の明示作用と、次数スカラーを除いた射影枠を用いる。Artin 変形から元の canonical 族と自己同値までを回収する部分には B の cubic/noncubic 両方の Abel 変形比較を使う。[Zhang, Theorem 3.1](https://doi.org/10.1112/plms/s3-72.2.281)・[右規約](../papers/moduli/antiserre_polarization.tex)
 - Stacks の小拡大による smoothness 試験では、基底が局所 Noetherian、射が局所有限型で、Artin 環から基底への射には有限型性を課す。ここでは両スキームが代数閉体上有限型なので閉点の剰余体での試験が使える。エタールかつ普遍単射な射が開埋込みとなる定理を、任意の代数閉拡大体上で射影枠を回収した後に適用する。いずれも2026-11-25に一次本文を照合した。[Tag 02HY](https://stacks.math.columbia.edu/tag/02HY)・[Tag 025G](https://stacks.math.columbia.edu/tag/025G)
 
-## 三稿の序論で比較する分類問題（2026-11-25確認）
+## 三稿の序論で比較する分類問題
+
+下表は2026-11-25の照合に基づく。2026-11-29には Van den Bergh の偶数部分の関係式、De Deken–Lowen の変形関手、OU の比較射、Alper の商の適用条件、BGW の不変式環を再読し、以下の対応を確認した。
 
 | 原典と確認箇所 | 固定するデータ・許す同値 | 三稿の対応箇所 |
 |---|---|---|
@@ -22,13 +24,21 @@
 - 相対有効 Cartier 因子の任意の引戻しには、閉部分が基底上平坦であることが効く。C の比較は体上の幾何的 cubic 分類に加え、行列式の零点に含まれる既知の平坦曲線から、その包含が非被約底上でも等号となることを確認する。[Stacks §31.19](https://stacks.math.columbia.edu/tag/056P)・[Van den Bergh, Theorem 5.5.10](https://arxiv.org/abs/0807.3753v3)
 - Keller, Propositions 3.7, 4.2, 6.6, 6.8 の入力はそれぞれ準自由道模型、Morita functor、双対と Casimir の具体模型、関係次数が −1 のときの Ginzburg 比較である。訂正 Theorem 1.1 の証明 pp. 2–3 は非変形 completion の正の tensor 次数で対角の恒等を reduced cyclic 類に移す。C の二 mass の変換に対する逆双対の一致、負巡回枠を固定 Jacobian で比較する際の単元の向きは C の鎖計算による。[Keller](https://arxiv.org/pdf/0908.3499)・[訂正](https://arxiv.org/pdf/1809.01126)
 
-## Bの相対理論の監査（2026-11-25確認）
+## Bの相対理論と既知の変形・双有理比較
+
+Mori–Okawa–Ueda の Theorem 1.1（著者版 p.3）は sheaf bimodule・関係式・楕円データによる三スタックの双有理性と、一般の対応点での導来同値を与える。De Deken–Lowen の Theorem 5.15 で比較するのは、平坦な Grothendieck 圏と所定の生成条件を満たす geometric helix に付随する変形関手である。B で有限型基底上の族の射を決めるには、まず構造対象と反 Serre 作用により、射影化した二次関係の同型から pointed exact 同値を復元する必要がある。さらに各 Artin 商で与えた指定同型の持上げと、有限型の cubic・noncubic 両 chart での効果性を経て `thm:global-h2-smooth-finite-type` に至る。この比較の対象は B の相対公理を満たす族である。[Mori–Okawa–Ueda](https://arxiv.org/pdf/1903.06457)・[De Deken–Lowen](https://ems.press/content/serial-article-files/30497)・[B の相対認識](../papers/moduli/relative_recognition.tex)・[有限型 atlas](../papers/moduli/h2_smooth_atlas.tex)
+
+以下の一次資料の適用条件は2026-11-25にも照合した。
 
 - De Deken–Lowen の Theorem 5.13(1)–(4) は平坦な Grothendieck 変形における helix の持上げを与える。(4) の前向き Hom の平坦性を各 Artin 商で確認して使う。Theorem 5.15 は所定の生成条件の下で Abel 変形を有限窓に移す。B の平方根・AS4 被覆の有限型効果性は B 内の別の証明に依存する。[刊行版 pp. 501–504](https://ems.press/content/serial-article-files/30497)
 - Stacks Project, Lemma 37.12.2 の試験では small extension から基底への射が有限型である。B では任意の有限型 test との積が有限型スキームとなることを先に証明し、代数閉体上の閉点で指定同型を含む持上げを検査する。[Tag 02HY](https://stacks.math.columbia.edu/tag/02HY)
 - Alper–Hall–Rydh, Theorem 1.2 の cartesian square は法表現の商とその GIT 商の間にある。滑らかな閉点と線型簡約な安定化群を要し、affine 対角の下で slice から stack への射を affine に取れる。境界を同時に線型化する二つの座標は B が slice 上で構成する。[刊行版 Theorem 1.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf)・[著者版 pp. 1–2](https://arxiv.org/abs/1504.06467)
 
-## Aの分類主定理と二行列判定（2026-11-25確認）
+## Aの分類主定理と二行列判定
+
+Van den Bergh の楕円型での Lemma 7.3 の証明冒頭（arXiv v3 印字 p.24）には、偶数部分の二次関係が $R_{2i}\otimes V_{2i+3}+V_{2i}\otimes R_{2i+1}$ であることが既に記されている。補題が比較するのは、条件 (7.1) を満たす指定 helix とその変換の偶数部分である。A の `prop:first-orbit-object` は構造対象と反 Serre Hilbert 多項式から最初の軌道対象を認識する。この認識と反 Serre 自然同型が、任意の pointed exact 同値から二行列の必要性を取り出す段階に入る。逆向きは関係を保つ二行列から全整数添字の射を作る。Cubic の既知の関係式とこの有限判定の向きを分けて読む。[Van den Bergh, Thm. 5.5.10, Lemma 7.3](https://arxiv.org/pdf/0807.3753v3)・[A の有限判定](../papers/sections/first_orbit_object.tex)
+
+以下の各項目は2026-11-25の比較による。
 
 - Sierra, *G-algebras, twistings, and equivalences of graded categories*, Theorem 1.2, Corollary 1.3。一般のtwisting systemによるZhang twistと添字付き環の同型との対応が既知である。Aの系14.7では、pointed tails同値から第一軌道対象を回収し、反Serreの自然同型で同型の行列列を二周期に選ぶ。[著者版](https://arxiv.org/abs/math/0608791)・[刊行版](https://doi.org/10.1007/s10468-009-9193-y)
 - Mori–Ueyamaのsmooth high rank仮定とMCM二型はDefinition 5.9, Theorem 5.5, Lemmas 4.13, 5.13。Orlov Theorem 2.5(i)における指数二の例外項と、特異圏の埋込みがMCMのtails像を与える追加消滅をMori–Ueyama, Lemma 4.1と照合した。[high rank](https://arxiv.org/abs/1905.12266)・[Orlov](https://arxiv.org/abs/math/0503632)・[MCMの像](https://arxiv.org/abs/1507.06377)
@@ -52,7 +62,7 @@ SO4の第一基本定理から二つの行列をGram二形式へ移し、共通�
 
 [Ruling射の節](../papers/quiver-avatar/global_h2_ruling_discriminant.tex) の二次Veronese、分岐二成分、唯一の非平坦点の長さ4のfiber、中央開の横断A1型は、この環から本稿内で直接導く幾何的帰結である。古典的不変式定理の新発見とも、これらの帰結について網羅的な新規性確認が済んだとも主張しない。
 
-各項目に資料確認日を記す。2026-11-29（日本時間）、v2.17。現行三論文A/B/Cに対応する一次資料比較。
+各項目に資料確認日を記す。2026-11-29（日本時間）、v2.18。現行三論文A/B/Cに対応する一次資料比較。
 以下で「確認」は記載箇所の本文・仮定の照合を意味し、外部論文の全証明を独立に再検証したという意味ではない。
 
 ## C v4.68の全相対比較で使う一次文献
@@ -168,6 +178,10 @@ Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009
 
 ## 節点二次自己双対TF標的の代数性
 
+2026-11-29に以下の原典を照合した。Arsie–Vistoli, Theorem 4.1（著者版 p.7）は Brauer–Severi 束上の uniform cyclic cover を形式の商スタックとして記述する。$(n,r,d)=(1,2,2)$ とし、二元四次形式の根の重複度を二以下に制限すると、C の二重被覆の基底が得られる。標的曲線、被覆、被覆の同型すべてを含む既知の表示であり、判別式の非消滅に制限した Corollary 4.2 だけを使うと節点を失う。[Arsie–Vistoli](https://arxiv.org/pdf/math/0301008)
+
+Erman–Wood, §2.2, Theorem 6.1(1)–(3)（著者版 pp.5–6, 20–21）は、体上の固定した射影直線の二重被覆で、直像が階数二の束となり正則表現と同じ trace を持つ加群を扱う。被覆が滑らかなら線束、被約なら各成分で階数一の torsion-free 層が得られる。C ではこの層に対称積 $M\otimes M\to\mathcal O_C$ を指定し、随伴射が同型となることを課す。同型にも積の保存を課すので、例えば滑らかな連結幾何ファイバーでの層のスカラー慣性はこの標識によって $\mathbb G_m$ から $\mu_2$ になる。C の `lem:qa-tf-trace-zero` は非被約パラメータ上の等式を示し、`lem:qa-tf-uniform-boundedness` は自己双対性から二つの分解型に絞る。これらを用いる `thm:qa-tf-balanced-quotient-recognition` が二形式とその同型を回収する。[Erman–Wood](https://arxiv.org/pdf/1111.0498)・[C の節点標的](../papers/quiver-avatar/torsion_free_spectral_recognition.tex)
+
 2026-11-22にStacks Projectの一次本文を確認した。Coh stackのArtin性は [Theorem 99.6.1, 09DS](https://stacks.math.columbia.edu/tag/09DS)、affine有限表示対角と局所有限表示は [Lemmas 108.4.1–108.4.2, 0DLX](https://stacks.math.columbia.edu/tag/0DLX)。Homのaffine有限表示は [Proposition 99.3.10, 08K6](https://stacks.math.columbia.edu/tag/08K6) で、標的層のfinite presentation・基底flat・proper supportを確認する。直像ベクトル束へのfiberwise flatnessは [Theorem 76.23.3, 05X0](https://stacks.math.columbia.edu/tag/05X0)、固定多項式Quotの有限型性は [Lemma 108.6.1, 0DP9](https://stacks.math.columbia.edu/tag/0DP9)。引用キーは `StacksCoherentSheaves`。
 
 Cの具体的な追加は、二重代数のFrobenius双対による自己双対性の有限行列表示、非被約底でのtrace零、被約連結rank-one自己双対層の $h^0\le1$ と二分解型による一様有界性、等方線からの全二形式・同型層の回収である。[証明](../papers/quiver-avatar/torsion_free_spectral_recognition.tex) は全節点標的の有限型Artin性と、balanced開 $[\overline P_{\rm nod}/G]$、元のnoncubicのsquarefree開を与える。既知のCoh/Quot代数性を新成果とはしない。固定被覆のfiberは二次因子分解schemeと交換作用で計算し、境界の非被約構造まで保持する。これは二捩れ・四分岐点の二対分割の古典的関係を具体的なTF標的へ適用するもので、包括的新規性は未確定。非被約spectral曲線全体の有限型性、任意AS heartとの比較、包括的な新規性の確定は未実施。
@@ -180,7 +194,7 @@ Stacks Projectの [Lemma 108.9.1, Tag 0DME](https://stacks.math.columbia.edu/tag
 
 [Stacks Lemma 101.6.2, Tag 04YY](https://stacks.math.columbia.edu/tag/04YY) は相対慣性核の自明性によるrepresentability判定を与え、同日に本文を照合した。Cでは一般慣性の中心を具体的に計算し、双対化前後の非同型な二次分裂体がinner formでも残ることから、粗対合を覆う自己同値と一般representable liftを排除する。幾何点の抽象群の同型だけを比較した結果ではない。
 
-境界の無限Extは、Bの任意二形式に対するClifford標準形とweighted projective stackへのsheafificationを入力に、Cで周期解消から証明する。通常のmatrix factorization・dimension shifting・Serre双対性の一般手法と、具体的な退化代数における $\operatorname{Ext}^n=k$ およびH2判別式条件を区別する。公表前にはdouble-cover moduli、marked 2-isogeny、Clifford orderの特異性に関する追加文献比較が必要であり、包括的新規性は未確定。
+境界の無限Extは、Bの任意二形式に対するClifford標準形とweighted projective stackへのsheafificationを入力に、Cで周期解消から証明する。通常のmatrix factorization・dimension shifting・Serre双対性の一般手法と、具体的な退化代数における $\operatorname{Ext}^n=k$ およびH2判別式条件を区別する。Kuznetsov の §3.5, Proposition 3.13、Corollary 3.14（arXiv 版 p.12）は偶数階数の二次束から作る偶 Clifford 代数を判別二重被覆上で扱い、corank 二以上を除いて Azumaya 性を得る。滑らかな曲線上で同系が層圏を同定する仮定は、全 fiber の corank が一以下で判別因子が滑らかなことである。C の重根を持つ特殊 fiber における点対象の無限自己 Ext はこの系の適用外であり、C の二周期解消が証明を担う。[Kuznetsov](https://arxiv.org/pdf/math/0510670)・[C の境界での解消](../papers/quiver-avatar/spectral_relative_correspondence.tex)
 
 ## 対称Morita降下と相対Serre完成
 
@@ -272,7 +286,7 @@ S4の線型商S3の安定化群がC2に縮み、
 OU側はpotential/quintuple表示の別基底とそのspectral curveの
 Kummer section、noncubic側は$C_q$と一般に非同型な
 二同種曲線$J(E_f)$の非零2捩れ$P_E$を二等分する。
-共通spectral incidenceはC v4.5で構成したが、OU四重torsorとnoncubic半周期torsorはその上で非同型であり、自然な二同種のKummer押出しでも類は一致しない。残るのは相対mutation・pointingとMoritaの降下である。
+共通spectral incidenceはC v4.5で構成したが、OU四重torsorとnoncubic半周期torsorはその上で非同型であり、自然な二同種のKummer押出しでも類は一致しない。この計算は指定 incidence 上の torsor の比較である。二形式から構成した四項の相対 mutation と順序忘却後の Morita 降下には、別途、[対称四項の降下](../papers/quiver-avatar/symmetric_morita_descent.tex) の `prop:qa-symmetric-morita-rank30-mutation` と `thm:qa-unordered-rank45-morita-descent` を使う。
 
 ## 一般biquaternionのindexと楕円曲線の四重被覆
 
@@ -679,9 +693,9 @@ k[[a,u,v]]^{C3}。これは全noncubic境界の定理ではない。
 証明はCのCM補題・A4命題・一cubic境界系にあり、
 通常のOU2014やVdB2011の定理として未確認のまま帰属させない。
 
-**Artin変形と相対rulingの内部入力。** Cのprop:qa-ou-formal-two-ruling-liftsは、論文Bのthm:artin-foundation-lift（De Deken--Lowen 2011 Theorem 5.13の適用、flat geometric helixの同型類一意持上げ）と、prop:relative-ruling-involution/prop:ruling-involution-mutation（base change自然なkernel/cokernel mutation）から、全H2点の二normal foundationがArtin形式近傍で互いに非同型に持ち上がることを導く。これは文献の一般的なhelix変形定理の新規主張とは区別する。有限型の非被約基底での選択スタックの代数化、非cubic全境界への群oid同値は引き続き未証明。
+**Artin変形と相対rulingの内部入力。** Cのprop:qa-ou-formal-two-ruling-liftsは、論文Bのthm:artin-foundation-lift（De Deken--Lowen 2011 Theorem 5.13の適用、flat geometric helixの同型類一意持上げ）と、prop:relative-ruling-involution/prop:ruling-involution-mutation（base change自然なkernel/cokernel mutation）から、全H2点の二normal foundationがArtin形式近傍で互いに非同型に持ち上がることを導く。これは文献の一般的なhelix変形定理の新規主張とは区別する。選択スタックの有限型基底上の代数化と noncubic を含む商の相対同値は、同じ節の `thm:qa-global-two-ruling-etale-cover` が有限型 atlas での有効降下から導く。
 
-**有限étale二択の降下と開埋込：一般理論の一次入力。** Stacks Project [Tag 0BLY, Lemma95.6.1](https://stacks.math.columbia.edu/tag/0BLY) は有限étale morphismのfppf効果的降下を与える。[Tag 0616, Lemma76.16.8](https://stacks.math.columbia.edu/tag/0616) は代数空間の局所有限表示・形式的étaleとétaleの同値、[Tag 05W4, Lemma67.51.2](https://stacks.math.columbia.edu/tag/05W4) はétale universally injective morphismの開埋込性を示す。今回これらの本文を一次web版で確認した。数学的固有入力はBの全H2 smooth atlas・relative perfect Morita/反Serre・Artin foundation deformation/効果的étale chart、およびCで構成した相対Homの二選択の開閉cocycleである。Cに全H2のfinite étale ruling coverと、選択付きH2から有限foundationスタックの実現可能開への開埋込・S2商同型を証明として統合した。**未確認点**：Bの全原稿にわたる相対perfectness/Artin効果性の全面独立監査、非被約基底のKスカラー比較の独立形式検証、有限minorによる実現可能開のexplicitな認識条件。既存の一般定理と本研究固有のH2群oid比較を区別し、結果の新規性は未確認。
+**有限étale二択の降下と開埋込：一般理論の一次入力。** Stacks Project [Tag 0BLY, Lemma95.6.1](https://stacks.math.columbia.edu/tag/0BLY) は有限étale morphismのfppf効果的降下を与える。[Tag 0616, Lemma76.16.8](https://stacks.math.columbia.edu/tag/0616) は代数空間の局所有限表示・形式的étaleとétaleの同値、[Tag 05W4, Lemma67.51.2](https://stacks.math.columbia.edu/tag/05W4) はétale universally injective morphismの開埋込性を示す。今回これらの本文を一次web版で確認した。数学的固有入力はBの全H2 smooth atlas・relative perfect Morita/反Serre・Artin foundation deformation/効果的étale chart、およびCで構成した相対Homの二選択の開閉cocycleである。Cに全H2のfinite étale ruling coverと、選択付きH2から有限foundationスタックの実現可能開への開埋込・S2商同型を証明として統合した。**未確認点**：Bの全原稿にわたる相対perfectness/Artin効果性の全面独立監査、非被約基底のKスカラー比較の独立形式検証。有限方程式による実現可能開の認識は [四交差条件](../papers/quiver-avatar/square_explicit_h2_open.tex) の `thm:qa-square-explicit-h2-open` にある。既存の一般定理と本研究固有のH2群oid比較を区別し、結果の新規性は未確認。
 
 **非構成的有限多項式判定と可換gerbeの証明範囲。** U0⊂A64は有限型開、realizable W_Hは開なので、その閉補集合のイデアルがNoether性で有限生成となる。G/Kのrational作用で有限次元安定部分表現を選べる。これはStacksの一般原理と本研究の新しい相対開埋込の形式的帰結で、explicitな演算アルゴリズムではない。可換QのAut=(PGL2×PGL2)⋊C2の因子交換からruling coverの非自明性が従う。C cor:qa-realizable-foundation-finite-open-criterion、cor:qa-ruling-cover-nontrivial-commutative-gerbeに証明。文献の包括的新規性は未確認。
 
@@ -976,7 +990,7 @@ cubicから全H2への比較、最初の軌道対象の認識、階数三支持�
 | `Alper2009` | [arXiv:0804.2242v3](https://arxiv.org/abs/0804.2242v3), Example 8.3、Theorems 13.2, 6.6 | affine/linearly reductive商のgood moduli spaceと、locally noetherianの場合の代数空間への普遍性。noncubic表示のχ商に適用。§2のquasi-separated規約を超える任意の代数空間へのcoarse space不存在は本文の直接証明による。 |
 | `StacksModuli` | [0DLS](https://stacks.math.columbia.edu/tag/0DLS)、[06PD](https://stacks.math.columbia.edu/tag/06PD)、[04V2](https://stacks.math.columbia.edu/tag/04V2)、[04XL](https://stacks.math.columbia.edu/tag/04XL)、[0DR5](https://stacks.math.columbia.edu/tag/0DR5) | 商の代数性・滑らかさ、商stack間のgerbe判定、慣性のrigidification、stackの位相とsmooth表示からの成分認識。平方根やambientという対象の選択を忘れる操作は、単に慣性の部分群を除く操作とは限らない。 |
 
-本文のA64 foundation chart、全Artin局所変形の表示、HH消滅、geometric cubic開部分、ruling二択と二短完全列による相対S2交換、全H2の幾何点群oidの全充満な実現、noncubic慣性とχ商、九生成のdegree gerbeの中立化は、これらを踏まえた明示構成である。cubic非空開の稠密性から実現点集合の誘導位相での既約性が従い、任意noncubic点への一次元特殊化は二写像の線形補間で構成する。相対smoothproper性は有向代数の有限長相対bar分解で直接示す。内在的相対fppf stackの再構成・全忠実性・対角の有限表示性はrelative_moduli節で証明した。実現部分層の有限型代数性と内在的位相は `h2_smooth_atlas.tex` で証明した。全foundation商との相対groupoid比較は別の課題である。既知文献との包括的な新規性比較は未完了。
+本文のA64 foundation chart、全Artin局所変形の表示、HH消滅、geometric cubic開部分、ruling二択と二短完全列による相対S2交換、全H2の幾何点群oidの全充満な実現、noncubic慣性とχ商、九生成のdegree gerbeの中立化は、これらを踏まえた明示構成である。cubic非空開の稠密性から実現点集合の誘導位相での既約性が従い、任意noncubic点への一次元特殊化は二写像の線形補間で構成する。相対smoothproper性は有向代数の有限長相対bar分解で直接示す。内在的相対fppf stackの再構成・全忠実性・対角の有限表示性はrelative_moduli節で証明した。実現部分層の有限型代数性と内在的位相は `h2_smooth_atlas.tex` で証明した。任意の foundation の実現可能性は別問題であり、[C の相対比較](../papers/quiver-avatar/git_comparison.tex) が特定するのは有限 foundation 商のうち実現可能な開部分である。既知文献との包括的な新規性比較は未完了。
 
 ## 八・十・十二本矢と avatar の資料
 
@@ -993,12 +1007,9 @@ cubicから全H2への比較、最初の軌道対象の認識、階数三支持�
 
 square辞書 $H=F_sG_sP^{-1}$ とrotated square $H_r=F_sG_sP$ を区別する。$P=\mathcal O_D$ の古典同型類への特殊化を、Picard零切断のstack上の収縮として扱わない。finite foundation、raw QP、graded algebra、pointed heartはそれぞれ異なる同型と慣性を持つ。
 
-## 公表前と後続の比較課題
+## 中心結果に含まれない比較問題
 
-1. 全noncubic帰着・全境界の適合周期・有限pointed同値判定の先行研究上の位置を一次資料で精査する。
-2. cubic側の有限判定を曲線と束の幾何的変換へ簡約し、既存tensor/quintuple分類との重複を記述する。
-3. `OU2014` の次数4射とroot忘却の関係を検証する。可換点の四根だけから一致・有限性を断定しない。
-4. 自己同値群、全根・全ambient、相対moduliを扱う場合は、同値類分類とは別に自然同型・降下・底変更を検証する。
+A の有限判定をさらに少数の曲線・線束変換へ簡約する問題と、全根・全 ambient を含む忘却の 2-fiber の計算は残る。OU の四重射の定義域は potential の商であり、可換点における四つの根の共役類から一般の root 忘却射の次数は決まらない。これらの問いを扱う際には射と慣性を含めて標的を指定する。[A の二行列判定](../papers/sections/first_orbit_object.tex)・[C の GIT 比較](../papers/quiver-avatar/git_comparison.tex)
 
 ## Kitamura–Okawa の cubic Z-algebra 復元報告と忘却
 

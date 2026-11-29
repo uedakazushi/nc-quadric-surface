@@ -393,12 +393,13 @@ canonical compact 圏を含む全相対条件は
 局所的な平方根の存在と、内在的な族の相対分類を区別する必要がある。
 \end{remark}
 
-\begin{remark}[相対版として未証明の部分]
+\begin{remark}[二形式表示が記述する境界の構造]
 上で無条件に構成したのは、普遍中央二重平方環とその射影化した座標変換からなる
 表示スタックである。普遍環は $P$ 上、あるいは $[P/\widetilde G]$ 上にある。
 $D$ は次数 $n$ に重み $n$ で作用するため、同じ環束が剛体化後へ
-そのまま降下するとは主張しない。幾何点の同型類と慣性は正しいが、任意の基底上の
-$\mathcal O$-marked 圏の族との同値を主張するには、相対再構成と相対正規形が必要である。
+そのまま降下するとは限らない。pointed 圏の相対的な降下と被約境界の同定には、
+定理~\ref{thm:noncubic-relative-effectivity} と
+定理~\ref{thm:noncubic-intrinsic-presentation-equivalence} の相対正規形を用いる。
 特に「全ての幾何ファイバーが noncubic」という条件だけでは、
 階数四を検出する小行列式の冪零成分が消えるとは限らない。
 例えば双対数上の行列は全幾何ファイバーで階数三でも、四次小行列式が
@@ -1602,10 +1603,10 @@ Zhang twist および Veronese の同値によって $(1)$ に移る。
 全ての相対 $\mathfrak H_2$ 条件を備えた実際の表示族を与える。
 同定には weighted Clifford 表示の canonical compact 圏・相対 smoothness、
 同じ根の Serre 双対・AZ・全軌道、および Ore/PBW 被覆の全相対条件を用いる。
-ただし任意の内在的 noncubic 族のこの表示への局所還元、
-表示射の相対全忠実性、noncubic 特殊点を持つ一般有限型の横断族の認識は未証明である。
-Artin 基底上の横断変形は系~\ref{cor:noncubic-all-artin-h2} により認識できる。
-全幾何ファイバーが noncubic でも、非被約基底上の四次 minor が
-スキーム論的に零であるとは限らない。
-従って次元一の表示族から全境界近傍の代数性を結論しない。
+補題~\ref{lem:noncubic-boundary-chart-factorization} が被約境界の smooth chart 上で
+この表示を与え、定理~\ref{thm:noncubic-intrinsic-presentation-equivalence} が
+その全 Isom を同定する。境界を横断する族は
+定理~\ref{thm:noncubic-finite-type-effectivity} の有限型近傍で扱う。
+平方零基底上で二形式表示に戻れるかは、共通 chart の二行列式が
+基底環で消えるかどうかで判定できる（系~\ref{cor:noncubic-boundary-conormal-test}）。
 \end{remark}

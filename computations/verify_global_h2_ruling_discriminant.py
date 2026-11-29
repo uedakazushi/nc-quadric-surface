@@ -10,7 +10,38 @@ from itertools import product
 import sympy as s
 
 
+def check_potential_pullback():
+    # Phi_ij,kl in the temporal order A,C,D*,B*.  The matrix of g
+    # has output order C,A and input order D,B.
+    alt = s.Matrix([[0, 1], [-1, 0]])
+    segre = s.kronecker_product(alt, alt)
+    flip = s.eye(4)[:, [0, 2, 1, 3]]
+    change = flip * segre
+    assert change.T * segre * change == segre
+    assert change.det() == -1
+    # Columns diagonalize the Segre form. Start with the actual symmetric
+    # coefficient matrix, then contract it in the two prescribed orders.
+    basis = s.Matrix([[1, 1, 0, 0], [0, 0, 1, 1],
+                      [0, 0, 1, -1], [1, -1, 0, 0]])
+    for last, zero_branch in [(6, "e"), (-6, "e-4ad")]:
+        operator = basis * s.diag(1, 2, 3, last) * basis.inv()
+        coeff = segre * operator
+        assert coeff == coeff.T
+        tensor = flip * coeff
+        gram = segre * tensor.T * segre * tensor
+        assert gram == operator**2
+        _, minus_k1, _, minus_k3, _ = gram.charpoly().all_coeffs()
+        k1, k3 = -minus_k1, -minus_k3
+        tau = tensor.det()
+        assert tau == -operator.det()
+        a, d, e = tau, k1*k3, (k3+tau*k1)**2
+        assert (e == 0) == (zero_branch == "e")
+        assert (e-4*a*d == 0) == (zero_branch == "e-4ad")
+    print("PASS: contraction order and the two spectral branch examples")
+
+
 def main():
+    check_potential_pullback()
     a, b, d, x, y = s.symbols("a b d x y")
     relation = s.groebner([x*y-a*d], x, y, a, b, d)
     e, v = (x+y)**2, x*x-y*y

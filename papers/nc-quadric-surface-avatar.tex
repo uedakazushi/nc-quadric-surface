@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v4.72
+% 日本語 LuaLaTeX。2026-11-29 / v4.73
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -57,7 +57,7 @@
 \title{非可換二次曲面のavatarとAS正則$\mathbb Z$-代数：\\
   八・十・十二本矢の分類と内在的忘却}
 \author{}
-\date{2026年11月29日\quad v4.72（有限窓・相対比較・内在的モジュライ）}
+\date{2026年11月29日\quad v4.73（有限窓・相対比較・内在的モジュライ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -256,6 +256,12 @@ noncubic の $\chi=0$ の点で非平坦となる。
 そのスキーム論的ファイバーの長さ四と、$\chi\ne0$ に沿う横断 $A_1$ 型を
 命題~\ref{prop:qa-ruling-branch-and-nonflat-fiber}、
 系~\ref{cor:qa-ruling-transverse-a1-noncubic} で記述する。
+滑らかな楕円型で二つの分岐因子を見分けるには、二つの二次元因子の順序が効く。
+命題~\ref{prop:qa-global-ruling-branch-torsion-dictionary} は、正則半単純な cubic 窓で
+$e=0$ が $2([\mathcal L_1]-[\mathcal L_2])=0$ に、
+$e-4ad=0$ が $2([\mathcal L_2]-[\mathcal L_0])=0$ に対応することを示す。
+いずれか一方のみを満たす一般点では、構造対象を保つ慣性群もそれぞれ
+$C_4\times C_2$ と $C_2^3$ で見分けられる。
 
 
 \subsection{幾何的帰結と境界}
@@ -395,7 +401,15 @@ blowup，形式関数定理，最小正則模型の一意性は既知の一般�
 \cite{StacksBlowups,StacksFormalFunctions,StacksMinimalModels}を用いる．
 本稿で直接証明する部分は，指定された二模型の比較，入力二捩れの全有限分岐後の障害，
 全表示群に対する出力作用とその降下，および線束境界上の全fiberである．
-これらの組合せについて包括的な新規性の確定は行っていない．
+節点境界で用いる二重被覆の基底は巡回被覆の商表示
+\cite[Theorem~4.1]{ArsieVistoli2004} の $(n,r,d)=(1,2,2)$ の開部分である。
+体上の被約二重被覆で traceable 加群が階数一の torsion-free 層と一致することは
+\cite[Theorem~6.1(2)]{ErmanWood2017} による。本稿ではさらに完全な対称積を指定し、
+分岐因子の補集合から trace の消滅を非被約底へ延ばす。
+自己双対性から $h^0\leq1$ と直像の二つの分裂型を得て、
+balanced 部分の商を認識する
+（補題~\ref{lem:qa-tf-trace-zero}、\ref{lem:qa-tf-uniform-boundedness}、
+定理~\ref{thm:qa-tf-balanced-quotient-recognition}）。
 
 一般square曲線族の相対比較には，二つの乗法行列式を用いる．
 定理~\ref{thm:qa-relative-vertex-determinant-open} は全標準頂点の幾何適合開を
@@ -498,7 +512,12 @@ square・rotated square の反標準 avatar と十本矢 mutation について�
 相対スタック $\HHstack$ の代数性と境界の幾何は \cite{QuadricModuli2026}
 を用いる。本稿ではこれらの結果を表示からの忘却射の標的に適用する。
 全 $\HHstack$ の代数性と既存の相対開埋込は論文Bの入力であり、
-本稿は有限square商とその明示開を通じて全群oidを比較する。
+本稿の定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack} は、
+この相対族を有限窓へ送る射の開埋込み性を示す。
+定理~\ref{thm:qa-square-explicit-h2-open} はその像を四つの kernel 条件で記述する。
+そこで初めて共通指標の飽和被覆
+（命題~\ref{prop:qa-h2-common-character-saturated-cover}）を使い、
+良モジュライの射を得る。
 指定AS型の全相対族の認識は、前述の成分局所自由性と有限窓の条件の下で行う。
 raw QPからの比較像はcanonical完成と線束の自明化に制限される
 （定理~\ref{thm:qa-open-qp-canonical-as-image}）。

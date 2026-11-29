@@ -1142,9 +1142,11 @@ $B_{\bar\kappa}$ は左右 $\chi_q$ を全ての $q$ で満たす。
 ここで引用するのは体上の既知結果であり、
 相対基底への拡張は引用に含まれない。
 
-各有限生成 $B_\kappa$-加群の Ext は
-有限斉次自由 Koszul 解消により計算でき、
-$\kappa\to\bar\kappa$ の平坦体拡大と可換する。
+有限生成 $B_\kappa$-加群 $M$ に対する
+$\underline{\operatorname{Ext}}^j_{B_\kappa}(\kappa,M)$ には、
+自明加群 $\kappa$ の Koszul 解消の第 $j+1$ 項までを用いればよい。
+各項は有限個の斉次自由加群の直和なので Hom 複体は体拡大と可換し、
+$\kappa\to\bar\kappa$ の平坦性によりそのコホモロジーも体拡大と可換する。
 ゆえに $B_{\bar\kappa}$ の $\chi_q$ から
 $B_\kappa$ の左右 $\chi_q$ が従う。
 補題~\ref{lem:local-chi-specialization} を
@@ -1162,7 +1164,8 @@ Artin--Zhang ample、すなわち (A1), (A2) を満たす。
 有限型基底変更と canonical compact・Serre の比較については、
 定理~\ref{thm:quadric-local-finite-type-abelian-system} と
 第\ref{sec:relative-cubic-tails}節で確認する。
-$\mathfrak H_2$ 全体の代数性は未証明である。
+全体の atlas は、noncubic 点を含む効果的近傍も加えて
+定理~\ref{thm:global-h2-smooth-finite-type} で構成する。
 \end{corollary}
 \begin{proof}
 系~\ref{cor:quadric-local-chi} から右相対 $\chi_1$ があり、

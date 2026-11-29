@@ -1,6 +1,6 @@
 # 現行研究ノート：O-marked 非可換 quadric
 
-2026-11-29 / v1.84（A v1.73、B v0.46、C v4.72）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
+2026-11-29 / v1.85（A v1.74、B v0.47、C v4.73）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
 
 ## 関係式座標での反Serre偏極の認識
 
@@ -18,7 +18,7 @@ $q+1$ が可逆な近傍での方程式は $((\lambda-1)\alpha,(\lambda-1)\gamma
 
 **検証の範囲。** 2026-11-29に証明を別の読解でも点検し、右Zhang規約、相対effectivityと軌道環同定への依存、座標環の全射、scheme-theoretic恒等条件、対角枠変更の式を確認した。[記号検算](../computations/verify_noncubic_polarization_coordinates.py) は全81積・25pivot（行列式は $\pm q^8$）・全56関係、回収式・双対数例を確認する。今回実行してPASS。全慣性開の定理の新たな独立証明、全次数AS正則性の認証、形式証明、包括的新規性確認ではない。
 
-**未解決と次の一手。** 一般の $\mathrm{PGL}_9$ 枠からこの正規形とラベル付き直線を回収すること、および cubic に横断する二方向を含む実際の affine 近傍での認識は残る。次は指定直線の慣性軌道と有限乗法による特徴付けを調べ、順序付き直線そのものを選べるか、有限配置として扱う必要があるかを判定する。既存の一致点の自己同型 $u\leftrightarrow v$ と $c\leftrightarrow d$ は $kp_0$ をそれぞれ $kp_1$、$kq_0$ へ移すため、個別のラベルを無条件に内在化する問題として始めない。四直線の配置または対応する部分空間の回収を候補にし、全慣性作用の確認後に対角枠不変式の降下範囲を調べる。三次の階数条件だけでは不十分な単項式例（次数2,3,4の次元25,49,98）は引き続き [慣性開の節](../papers/moduli/h2_smooth_atlas.tex) に保持する。
+**一致根対での枠の忘却。** $T_0$ を $\alpha=\gamma=0$ とする。全 pointed 慣性 $(O(uv)\times D_8)/\mu_2$ は $kuv$ を保って $kuc,kvc,kud,kvd$ を推移的に置換する。従って積を保つ同型に自然な個別の一本の選択はできない。この配置で $uv$ と各線の反交換子を取ると、PBW 基底元の係数は $q^{\pm1}-1$ となる。全慣性が保つイデアル $(q-1)$ は商へ降下する。粗い不変量 $q+q^{-1}$ の恒等値への逆像は $(q-1)^2$ で、双対数では両条件を識別できる。全慣性の作用と非被約底変更について別読解し、四つの積を記号検算した。これは指定した商上の結果である。一般の関係空間の枠から配置自体を回収する問題、cubic 横断方向は残る。[B の命題 `prop:noncubic-unordered-polarization-lines`](../papers/moduli/noncubic_polarization_coordinates.tex)
 
 ## Ruling忘却の良モジュライ上の分岐
 
@@ -34,9 +34,7 @@ $$
 
 **検証の範囲。** 2026-11-29に、元の不変式環のbalanced半群、ruling交換、共通指標の飽和を指定範囲で点検した。BGW §4.2 の全不変式環定理を一次資料で再照合した（[文献ノート](literature.md#二対称形式pencilの不変式定理cの明示good-moduliの入力)）。新節のVeronese、正規性、有限平坦部分、$\mu_2$不変式による長さ4のfiber、横断$A_1$の証明を別読解で確認。[新検算](../computations/verify_global_h2_ruling_discriminant.py) と [既存pencil検算](../computations/verify_global_h2_pencil_invariants.py) を実行してPASS。全相対heart認識 $\mathfrak H_2=[V_{\mathrm{cross}}/H]$ の依存証明全体の再監査や、帰結の網羅的新規性確認ではない。
 
-**今後の価値の高い問い。** cubic側の二捩れ条件・一般分岐の慣性と反射・二捩れ交点の慣性と横断$A_1$型は、[既存のOU比較](../papers/quiver-avatar/git_comparison.tex) の `prop:qa-ou-spectral-torsion-divisors`、`thm:qa-ou-special-reflection-coarse-branch`、`thm:qa-ou-double-torsion-intersection-local-model` で原稿上証明済みである。新しい大域座標との辞書を明示し、残る候補として $\chi=0$ のnoncubic点の実際の安定化群の法表現と長さ4のfiberを結ぶ。既知の二重被覆を別名で再提示するだけの課題にしない。全平方根／ambient忘却の群oidは別の課題として扱う。
-
-**辞書を作る際の注意。** [大域不変式の節](../papers/quiver-avatar/global_h2_invariant_hull.tex) の $f=1$ chartで、$e_j=e_j(JT^{\mathsf t}JT)$、$d_T=\det T$ とすると、最初に確認すべき引戻し式は $a=d_T,\ b=e_2,\ d=e_1e_3,\ e=(e_3+d_Te_1)^2$ および $e-4ad=(e_3-d_Te_1)^2$ である。一方、OU比較のspectral命題は対角potentialの $x_i^2$ の基本対称式にも $e_j$ を用いる。二つの記号の一致を同じ不変量の証明とせず、potentialからの四重射とcubic行列の対応を通して確認する。これらはR4の具体的な着手式であり、二捩れ成分との辞書を完成したという記録ではない。
+**分岐を見分ける幾何。** 正則半単純な滑らかな許容 cubic 窓の順序を $(A,C,D^\vee,B^\vee)$ とする。potential の係数行列 $U$ から $X=JU$、square の $T=SU=SJX$ を得る。因子の入替 $S$ は行列式 $-1$ なので Gram の固有値平方が一致しても $\det T=-\det X$ である。$\sigma_j=e_j(x_i^2)$、$c=\prod x_i$ と置くと $e$ と $e-4ad$ の引戻しはそれぞれ $(\sigma_3-c\sigma_1)^2$ と $(\sigma_3+c\sigma_1)^2$。前者が $2(\mathcal L_1-\mathcal L_2)=0$、後者が $2(\mathcal L_2-\mathcal L_0)=0$ に対応する。$(1,2,3,\pm6)$ が二つの片側例。分岐交点の既知の局所計算、OU 四重射、大域的な二重射の役割をこの座標で接続できる。[命題と引戻し式 (RT)](../papers/quiver-avatar/global_h2_ruling_discriminant.tex)
 
 ## 公表に向けた編集と再現
 
@@ -2526,9 +2524,18 @@ X_asはsmooth83次元、対応するX3の接次元は84である。余分な方�
 
 ## 論文の責任範囲と検証を要する依存
 
-Aの主論文 `papers/nc-quadric-surface.tex` は体上の強いH2の構成・完全分類・pointed exact同値判定を中心とする。Bの `papers/nc-quadric-surface-moduli.tex` は相対定義・変形・有限型効果性・Noetherian性・Serre根・境界の群商と慣性・good/coarse moduli・楕円型忘却を扱う。Cの `papers/nc-quadric-surface-avatar.tex` は指定quiver/QP/avatarの相対比較、有限foundation表示、全H2の明示good moduliとspectral比較を扱い、各実現可能開と指定表示groupoidの範囲に証明を置く。Cを一括して相対適合性未解決の原稿とは扱わない。公表単位は研究価値と依存関係に応じて再検討する。
+2026-11-29。三稿を維持する。A は標数零代数閉体上で構造対象だけを保つ同値を判定する。B は A の全被覆から出発し、局所有限型基底での実際の Abel 族と射を構成する。C の大域商を B に移すと、四頂点の有効商と二つの窓の同定・交差縮約・線形化を B に持ち込む必要がある。spectral 部分も同じ窓から送る構造対象と帰りの fiber を用いるため、C に置くと同じ pointing の比較を一度で読める。
 
-**依存の核心。** BがAの体上分類・normal helix・有限同値判定を使うのはよい。BからAへの残余ラベル参照17種類はAの現行20節に実在することを確認した。Aから外した相対節はBの同名節（相対定義は分割された二節）に定理ラベルと証明数を照合し、未使用の重複sourceを現行一式から外してある。数値・例・計算的証拠と全体の相対認識・代数性の証明を混同しない。
+| 経路 | 仮定・対象と同型・確認した証明 |
+|---|---|
+| A の全被覆と逆構成 | `thm:complete-h2-classification`。二つの次数零生成 MCM 型と normal helix から cubic/noncubic を尽くし、許容 cubic データで選んだ二周期を同じ AS4 被覆に持ち上げる。VdB の Lemmas 6.4–6.5 の指定する図式と照合した。標数零代数閉体、強い H2 の仮定を用いる。[分類](../papers/sections/classification.tex) |
+| A の射 | `prop:first-orbit-object` の漸近 Ext 消滅は、任意の対象への有限自由被覆とその核にも適用する。階数一と例外性から最初の軌道対象を回収し、反 Serre の自然性から `cor:two-matrix-pointed-equivalence` の二行列を得る。A の証明に B の相対効果性や C の GIT を用いない。[有限同値判定](../papers/sections/first_orbit_object.tex) |
+| B の相対認識と atlas | `prop:relative-h2-stack-recognition` は定義された相対 Abel 族の全 Isom を次数一の射影枠で捉える。$-11\cdot9+2\cdot50=1$ の行列式線束で各次数のスカラーを消して環を忠実平坦降下し、局所 AZ 同値で元の cocycle を回復する。重み計算は普遍 Grassmann 束、module-object 比較は次数一生成環の局所化で証明され、いずれも目的の同定から独立。`thm:global-h2-smooth-finite-type` は指定 Artin 持上げと三種の有効 chart を使う。[相対認識](../papers/moduli/relative_recognition.tex)・[atlas](../papers/moduli/h2_smooth_atlas.tex) |
+| B の境界と忘却 | `thm:noncubic-intrinsic-presentation-equivalence` は被約境界を標的とする全相対同値。平方零試験での因子化は conormal 写像の消滅に等しく、二行列式 $(\epsilon,0)$ が幾何 fiber 条件との違いを示す。偏極の慣性開は次数移動と反 Serre の差から得る。`thm:unmarked-diagonal` には非可算代数閉体、幾何点で両向きに同値を検出する分類射を仮定する。[境界](../papers/moduli/noncubic_boundary_comparison.tex)・[無標識対角](../papers/moduli/marking_forgetting.tex) |
+| B から C の $\Xi$ | ruling を選んだ族の四項で、対応する二項間の perfect Hom は線束、評価の cone は導来 Nakayama で零。頂点スカラーを割って有限窓の射が降下する。B の `cor:h2-point-groupoid-foundation` を ruling に制限して全幾何 Isom を得る。双対数上で有限窓の同型を lift し、B の Artin tilting と逆双対化から全次数の軌道積と閉 fiber の恒等を保つ環同型を作る。B の相対認識で接単射。同じ次元三の smooth stack の慣性比較から étale、対角の判定から開埋込み。この順で任意底上の全 Isom を得る。B の atlas 自体はこの開埋込みを使わない。この矢印は二通りの読解を照合した。[C の開埋込み](../papers/quiver-avatar/git_comparison.tex) |
+| 有限窓から実際の heart と pointing | 有限頂点 bar と基底上で分裂する単純分解から Serre 移動、全整数の順方向 Hom と各双対線束を復元する。flat compact 始域の高次 Ext 消滅と二段の表示で AZ2 を得て、左右の Noether 条件と正しい dual heart を確認する。零番頂点の適合は行列式開で判断する。S6 の版から対応する主要証明を比較し、曲線の局所周期化の追加条件も別に読んだ。今回の追加は線束の評価と非平坦基底変更での表示の説明である。[全整数窓](../papers/quiver-avatar/as10_mutation_classification.tex)・[相対 AZ](../papers/quiver-avatar/relative_square_tails_recognition.tex)・[heart](../papers/quiver-avatar/relative_square_foundation_stack.tex) |
+| $\Xi$ の像から良モジュライ | `thm:qa-square-explicit-h2-open` の四交差条件は既に開である像を幾何点で同定する。`prop:qa-h2-common-character-saturated-cover` で両側 kernel を $P,Q$ にまとめる。同指標 $\chi_0^{24}$ なので $h'/h$ が正則不変、各重なりは標的の主開の逆像である。標数零の線型簡約群の affine 商を貼り、BGW の二形式 pencil の環から balanced 半群を取ると $R_H=k[A_2,B_2,C_3,D_4]$。`thm:qa-global-h2-quasiprojective-good-moduli` はこの商の開への射である。[大域商](../papers/quiver-avatar/global_h2_good_moduli.tex)・[半不変式環](../papers/quiver-avatar/global_h2_invariant_hull.tex) |
+| C の他の中心結論 | S1–S5 の全整数線束、向き付き二次式、全 mass の有限表示、周期・剛体化、各標準頂点の 2-fiber、spectral 非延長は下記の既存読解と原稿の対応表を用いる。全 raw QP での自動的な AS 性を仮定しない。今回再読した spectral の節点部分では Cartier 分岐因子の補集合からの trace 零の延長、完全対称積による直像の制限を一次本文と比較した。[S6 の指定範囲](#c-v468のs1s6監査)・[節点 spectral 認識](../papers/quiver-avatar/torsion_free_spectral_recognition.tex)・[文献比較](literature.md) |
 
 ## 検証範囲と再現手順
 

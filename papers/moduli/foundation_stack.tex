@@ -937,9 +937,10 @@ cubic と noncubic の双方に、同じ九生成元・
 階数56の二次関係 Grassmann 商への具体的な射がある。
 両者の幾何点像は、内在的な反 Serre 環の関係空間によって
 pointed 同値類を区別する。
-しかし二つの chart で定義された相対 functor の
-重なりと合成を内在的な $\HHstack$ の
-有限型スタックと同一視する定理は未証明である。
+横断変形を含む内在的 $\HHstack$ の有限型表示には、
+定理~\ref{thm:global-h2-smooth-finite-type} の smooth atlas を用いる。
+その relation は命題~\ref{prop:relative-h2-stack-recognition} の
+反 Serre 関係式を保つ全 Isom である。
 また foundation の arbitrary point について
 (\ref{eq:foundation-relative-antiserre}) が次数零に
 集中するとは主張しない。
@@ -1256,13 +1257,9 @@ $|\mathfrak Z_2|$ に稠密である。
 二次 AS 正則被覆が局所的に存在するという追加主張は、ここでは証明していない。
 
 内在的なモジュライスタック $\mathfrak H_2$ に対して、
-$|\mathfrak H_2|\to Y$ が同相であると示せれば、同じ成分数が直ちに従う。
-また、全ての代数閉拡大体に対して、本節の普遍 cubic 族と各対象への直線族が
-$\mathfrak H_2$ の族として認められることを示しても十分である。
-実際、普遍 cubic 族の像は既約であり、各直線族の一般点がその像に入るため、
-その閉包は全ての対象を含む。従って $\mathfrak H_2$ は既約かつ連結となる。
-この移行条件を確認せずに、相対的な根の存在まで要求するモジュライの
-成分数を確定したとは主張しない。
+命題~\ref{prop:global-h2-irreducible} が既約性・連結性を証明する。
+そこでは実際の普遍 cubic 族の既約開像を取り、各 noncubic 点を通る
+効果的近傍で cubic 開の稠密性を確認する。
 \end{remark}
 
 \subsection{反 Serre 環の商と標識に由来する慣性}
@@ -1329,10 +1326,11 @@ $c_{i+1}\phi_1=c_i\operatorname{id}_{R_1}$ を与える。
  \operatorname{Gr}\bigl(56,U\otimes U\bigr)
 \]
 上の関係部分束 $J$ から二次環 $R_J=T(U)/(J)$ を作る。
-反 Serre 環として実現される部分を記号的に $X_{\mathrm{as}}$ と書く。
-ここで $X_{\mathrm{as}}$ はまだ単なる幾何点集合以上の意味には構成していない。
+反 Serre 環として実現される部分 $X_{\mathrm{as}}$ は、
+命題~\ref{prop:relative-h2-algebraicity-reduction} の枠付き関手である。
+その有限型スキーム表示と $X_3$ への局所閉埋込みは、
+系~\ref{cor:global-xas-smooth-scheme} と定理~\ref{thm:polarization-inertia-open} による。
 $\GL(U)$ の中心は Grassmannian に自明に作用するため、
-実現部分が有限表示の不変部分スキームとして構成できれば
 \[
  [X_{\mathrm{as}}/\GL(U)]\longrightarrow
  [X_{\mathrm{as}}/\PGL(U)]
