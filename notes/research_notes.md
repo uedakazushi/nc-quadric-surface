@@ -1,6 +1,6 @@
 # 現行研究ノート：O-marked 非可換 quadric
 
-2026-11-29 / v1.82（A v1.73、B v0.46、C v4.72）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
+2026-11-29 / v1.83（A v1.73、B v0.46、C v4.72）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は作業履歴ではなく、現在有効な知識と再開点を記す。
 
 ## 関係式座標での反Serre偏極の認識
 
@@ -40,7 +40,11 @@ $$
 
 [工程表](../PUBLICATION_ROADMAP.md) は研究価値の最大化を固定し、工程・本数・課題順を可変とする。Cの序論は有限foundationからの再構成、表示比較と慣性、内在的good moduliの三主題に整理した。後段の相対認識定理と矛盾する旧い未完成表現を訂正し、各適用条件とcanonical像の限定を保持した。A/B/Cに生成AIの利用を明記したが、人間の確認や外部査読が完了したとは記していない。
 
-三稿の相互参照・引用キー・root指定のソース検査を実行してPASS。今回の新節を含むLuaLaTeX組版は検証中であり、完了結果を本項に置き換える。既存の正常な `.latexmkrc` と VS Code設定は保持する。
+2026-11-29に `python3 scripts/check.py papers` で三稿のソース・引用キー・root指定と156箇所の名前付き原稿間参照を確認した。新しい二検算と既存pencil検算を実行してPASS。既存の全計算suiteを今回再実行したとは扱わない。
+
+最終の引用版を揃えた後、LuaLaTeX・BibTeX・latexmkでA v1.73（79頁）、B v0.46（249頁）、C v4.72（416頁）を生成し、各SyncTeXの整合も確認した。追加節・序論・AI利用記載の代表18頁を画像で確認し、引用版の更新後も同じ18頁の描画は完全一致した。さらに変更のあった書誌を含む4頁を画像で確認した。全744頁の目視確認ではない。最終ログに未解決参照・引用、overfull、致命的エラーはない。現在のLaTeX環境ではnamerefのlabel再定義に関する警告が残るが、参照と該当表示を確認した。
+
+実行環境にはTeX検索データベースとRSFSフォントmapの不足があったため、既設のLuaLaTeX追加ツリーと一時的なType 1 mapを使って補完した。原稿とrepoの `.latexmkrc`・VS Code設定は変更していない。標準の完全なTeX Live/MacTeX（LuaTeX-ja、latexmk、BibTeX、RSFSを含む）を前提とする再現コマンドはREADMEに保持する。一時環境や生成PDFは研究入力として追跡しない。VS Code UIの往復検索は今回未実施。
 
 ## 可換二次曲面と古典ポテンシャルの四重射
 

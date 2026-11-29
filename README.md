@@ -4,7 +4,7 @@
 
 O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/QPの比較。
 
-2026-11-29 / v1.85。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
+2026-11-29 / v1.86。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
 
 ## 到達点と次の課題
 
@@ -54,6 +54,8 @@ python3 scripts/check.py all --manuscript papers/nc-quadric-surface-avatar.tex
 ```
 
 のように指定する。Aの既定原稿は papers/nc-quadric-surface.tex。出力は build/ 内の同名PDF・synctex.gz。VS Codeではリポジトリのルートを開き、LaTeX Workshopから主原稿または対応するroot指定のある分割節を組版する。macOSではMacTeXの /Library/TeX/texbin を既存設定が補う。papers/ に移動して別のlatexmk設定を誤用しない。
+
+2026-11-29に、A v1.73（79頁）、B v0.46（249頁）、C v4.72（416頁）のLuaLaTeX・SyncTeX、三稿の参照、新しい二検算と既存pencil検算を確認した。追加節・序論・書誌等の代表22頁を表示確認した。[検証範囲と環境](notes/research_notes.md#公表に向けた編集と再現)を参照する。
 
 checkerのPASS/FAIL/SKIPは実行した検査の結果のみを示す。Cのビルド再現、計算・文献照合は研究ノートに記載する。Cで用いる四層分類と相対再埋め込み・並進は本文で証明する。PDF・組版中間物・環境キャッシュは追跡しない。
 
