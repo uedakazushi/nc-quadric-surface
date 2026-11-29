@@ -60,7 +60,7 @@ $$
 
 計71の代表頁を担当を分けて目視し、改頁調整後の該当頁も再確認した。全758頁の目視や数学的独立監査を意味しない。ホストのTeX検索DBとRSFS mapが欠けているため、今回の組版は検証用ローカルTeX木とfont mapを補って実行した。既知の `nameref` のlabel再定義警告は、ログでLaTeX kernelの正規の再定義を確認したものだけを残す。リポジトリの標準依存や設定へ一時パスを追加せず、通常のLuaTeX-ja・needspaceを含むTeX Live/MacTeXでの再現手順を維持する。VS Code設定の静的確認とレシピ相当の実行を行ったが、VS Code UIでのSyncTeX操作は未検証。
 
-**保存と次の判定。** 五稿化branchはmainへfast-forward統合し、remoteでmainだけになったことを確認した。最終組版・番号・表示の実測を本節へ反映した。現行資料を通常保存し、その保存内容に基づいて共同研究hubの同期を確認する。完成条件と再現コマンドは[工程表](../PUBLICATION_ROADMAP.md)と[Cloud手引き](../CLOUD_CODEX.md)を参照する。
+**保存と次の判定。** 五稿化branchはmainへfast-forward統合し、remoteでmainだけになったことを確認した。原稿・最終組版・番号・表示と現行資料は[編集・検証commit](https://github.com/uedakazushi/nc-quadric-surface/commit/580ba16a26d9ee74b1316f1b432eb4ada0835dec)に保存し、remoteとの一致を確認した。その内容に基づく[共同研究hubの反映](https://github.com/uedakazushi/research-hub-okawa/commit/b373d97c57d6aff6e7d0dd8a940fc22e9ded5cb1)も読み戻して確認した。次は共同研究者の通読による内容・初出性の確認と公表判断である。完成条件と再現コマンドは[工程表](../PUBLICATION_ROADMAP.md)と[Cloud手引き](../CLOUD_CODEX.md)を参照する。
 
 ## 可換二次曲面と古典ポテンシャルの四重射
 
