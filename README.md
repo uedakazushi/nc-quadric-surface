@@ -1,22 +1,18 @@
 # nc-quadric-surface
 
+大川新之介・植田一石の共同研究。プロジェクトの共同性と各論文の著者確定は区別する。
+
 O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/QPの比較。
 
-2026-11-25 / v1.84。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub](https://github.com/uedakazushi/research-hub) は研究全体の入口。
+2026-11-29 / v1.85。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
 
 ## 到達点と次の課題
 
-論文B v0.45 の定理28.12は、反Serre環の関係部分束 $J$ と構造対象を保つ自己同値 $g$ から $(g^{-1}\otimes1)J$ を取る写像が、三次表示空間 $X_3$ への開埋込みであることを示す。この開近傍で有限 foundation と次数移動の双加群が得られ、標準偏極の実現空間 $X_{\mathrm{as}}$ は恒等切断 $g=1$ として局所閉になる。[開埋込みの証明](papers/moduli/h2_smooth_atlas.tex)・[一致根対の形式方程式](papers/moduli/noncubic_boundary_comparison.tex)。
+**研究価値の最大化を最優先に、公表へ向けた研究と編集を進める。** [公表工程表](PUBLICATION_ROADMAP.md) に、中心結果の点検、価値を高める研究、原稿構成、証明・再現資産、最終稿、公表手続の各工程と達成条件を記す。課題順と論文の分割・統合は進展に応じて見直す。
 
-A v1.71、B v0.44、C v4.70 の序論で、添字付き代数、次数付き加群圏、構造対象付き・無標識の tails、表示の GIT 商の比較対象を明示した。古典 conifold の像で Okawa–Ueda の次数四射のファイバーは長さ一の点と長さ三の非被約点になる。可換二次曲面の四種類の適合平方根とは幾何点の数が異なる。[古典点の比較](notes/research_notes.md#可換二次曲面と古典ポテンシャルの四重射)・[一次資料の対応表](notes/literature.md#三稿の序論で比較する分類問題2026-11-25確認)。
+現行成果は、A の全 pointed exact 分類、B の内在的相対モジュライと境界・標識忘却の障害、C の相対 AS/avatar/QP 比較と全 H2 の good moduli・spectral 幾何である。原稿内の証明と、今回の点検・計算・組版・新規性確認は区別する。
 
-C v4.69では、滑らかな連結射影曲線の冪零肥厚上で、指定AS族がfppf局所に四周期標識を持つ必要十分条件を得た。全整数の双対線束を被約曲線に制限した類が、Picard群の有限生成部分群を生成することである。条件が成立すれば一つの有限Zariski開被覆で足りる。[周期化の系と反例](papers/quiver-avatar/as10_mutation_classification.tex)・[Cの指定四項目の点検](notes/research_notes.md#論文cの相対比較の点検)。
-
-B v0.43では、五頂点の bar 解消から非有界導来局所化の核を決定し、非被約基底上の指定 pointed 同型の持上げを反Serre環の二次関係から判定した。相対定義から有限型 smooth atlas、一致類の形式対までの[公表前内部監査](notes/research_notes.md#論文bの内在的相対理論の点検)を完了した。
-
-論文B v0.42で、非可算な標数零代数閉体上、構造対象を忘れたAbel圏の線形exact同値を正確に分類する射の標的は準コンパクトな対角を持ち得ないことを証明した。一般の同型類ファイバーの濃度の命題と、非共鳴楕円型の標識付き同型類の計数を用いる。[証明本文](papers/moduli/marking_forgetting.tex)・[仮定と依存証明の点検範囲](notes/unmarked_moduli_obstruction.md)。
-
-論文A v1.70では、二つの適合切断環の関係空間を可逆な四次行列の対で両順に移せることが pointed exact 同値の必要十分条件となる。Segre 環の符号 twist は行列二つが必要となる例を与える。[系14.7・例14.8](papers/sections/first_orbit_object.tex)・[公表前監査の範囲](notes/research_notes.md#論文aの体上分類の点検)。
+次は、一致根対の正規形上の関係式係数による偏極回収、不変式からの ruling 忘却の分岐の具体化、C の序論と定理の射程の整合を進める。詳細な証明と未解決範囲は [研究方針](00_research_plan.md)・[研究ノート](notes/research_notes.md) を参照する。
 
 ## 公表用原稿
 
@@ -30,6 +26,7 @@ Aの体上分類の公表前内部監査F6を2026-11-25に完了した。Bの指
 
 ## 現行資料
 
+- [公表工程表](PUBLICATION_ROADMAP.md)：価値最大化の判断基準、可変の工程と達成条件。
 - [研究ノート](notes/research_notes.md)：補助定理・反例・計算・証明監査と再現性の範囲。
 - [文献ノート](notes/literature.md)、[共通BibTeX](papers/references.bib)：一次資料・定理番号・比較。
 - [Ore変形の研究ノート](notes/ore_quadric_deformations.md)：別の具体的変形の証明と境界。
@@ -62,4 +59,4 @@ checkerのPASS/FAIL/SKIPは実行した検査の結果のみを示す。Cのビ�
 
 ## 保存と更新
 
-研究成果は現行論文・研究ノート・研究方針へ統合し、通常commitでmainへ保存する。保存結果を確認してresearch-hubを更新する。詳細な研究課題や証明はhubへ重複させない。
+研究成果は現行論文・研究ノート・研究方針へ統合し、通常commitでmainへ保存する。保存結果を確認して共同研究hub research-hub-okawaを更新する。詳細な研究課題や証明はhubへ重複させない。
