@@ -20,8 +20,8 @@
 | D2 証明の閉鎖と保存 | 公表する中心定理と本質的依存に未証明の飛躍がなく、相対基底・平坦性・全Isom・降下・全次数の仮定が揃う。移管前後で有効な定理・証明を失わず、修正した橋渡しを点検する。 | **既存証明と再編箇所の重点点検を保持。** 元の1,700ラベルは全て残り、主要橋渡し・降下・境界fiberの指定経路に新しい重大欠落は見つからなかった。Aの余核消滅を直接証明し、Dの不変ideal、Eの適用範囲を明確化。全頁の独立数学監査・形式証明は未実施。 |
 | D3 先行研究との差 | 各稿の中心貢献に近い一次資料の定理・仮定を確認し、既知入力・本研究の追加・未確認の新規性をIntroductionと文献ノートで一致させる。 | **序論と一次入力を照合。** 既存の比較を継承し、Bの有限étale降下と開埋込、DのBGW全不変式環・Alper・OUを一次本文で再確認。古典公式・既存商と各稿の追加を区別する。網羅的新規性確認は未実施。 |
 | D4 論文の価値と可読性 | 各稿の対象・中心定理・代表例・限界が序論から分かり、現在の論理順で読める。頁数の均等化を目的にせず、必要な証明と有効な成果を残す。 | **五稿の序論編集を完了。** Aの有限判定、Bの実現可能square開、Cの強いH2と相対site、Dの指標と五生成元、Eの三種類の射を初めに示した。表示の判定はD5に分ける。 |
-| D5 再現と表示 | 五稿のinput/root、全ラベル・文献・原稿間番号、証明に必要な変更箇所の計算、LuaLaTeX・SyncTeX、変更頁と代表頁の表示を確認する。未実行範囲を明記する。 | **未完。** 五稿の参照・組版を実行する。再編前の全61計算の確認は今回の再実行と区別する。計算コード・数学的式を変更しなければ全計算を機械的に繰り返すことを必須にしない。 |
-| D6 現行一式と保存 | 方針・ノート・原稿・README・実行手引きが一致し、mainの資料だけで再開できる。対象repo、共有hub、必要な個人側索引の保存を別々に確認する。 | **main統合済み。** 五稿化branchの5コミットをfast-forwardで統合し、branch削除を確認。追加編集と検証結果を通常保存し、その内容に基づき共有hubと個人側索引を更新する。 |
+| D5 再現と表示 | 五稿のinput/root、全ラベル・文献・原稿間番号、証明に必要な変更箇所の計算、LuaLaTeX・SyncTeX、変更頁と代表頁の表示を確認する。未実行範囲を明記する。 | **五稿の再現を確認。** A80・B260・C279・D58・E81頁のLuaLaTeX・SyncTeX、300参照/119対象の実番号、指定6計算、代表71頁の表示を確認。参照未解決・欠字・overfullはなし。再編前の全61計算とは区別する。ローカルTeX補完と既知nameref警告は研究ノートに記す。 |
+| D6 現行一式と保存 | 方針・ノート・原稿・README・実行手引きが一致し、mainの資料だけで再開できる。対象repoと共有hubの保存を別々に確認する。 | **main統合済み。** 五稿化branchの5コミットをfast-forwardで統合し、branch削除を確認。追加編集と検証結果を通常保存し、その内容に基づき共有hubを更新する。 |
 
 判定は原稿ごとに行う。D1–D6を満たした稿は**公表候補版完成（内部）**とし、他稿の任意の強化課題を待たせない。五稿への再編前の内部確認は数学的入力の根拠として保持するが、再編後の参照・組版・新しい証明入力の確認に代用しない。
 
@@ -37,15 +37,17 @@
 | D | `thm:qa-square-explicit-h2-open`、`thm:qa-global-h2-quasiprojective-good-moduli`、`thm:qa-global-h2-full-semiinvariant-ring`、`prop:qa-ruling-branch-and-nonflat-fiber` | Bの相対有限窓と既知不変式・good moduli一般論。全H2の商であること、飽和、ruling射と既存OU四重射の違いを示す。 |
 | E | `thm:qa-spectral-relative-nonfaithful-map`、`thm:qa-spectral-no-stack-autoequivalence`、`cor:qa-spectral-no-extension-over-valuations`、`thm:qa-tf-balanced-quotient-recognition`、`thm:qa-global-fricke-balanced-extension` | A/Bのnoncubic認識とCの有限End/pointing。全H2良モジュライの計算は主結果の必須入力にしない。古典二同種、粗対合、stack射、境界標的を区別する。 |
 
-## 実行課題と再開先
+## 完了した編集単位と次の段階
 
-| 優先 | 実行する仕事 | 完了の証拠 |
+| 単位 | 現行の内容 | 完了の証拠 |
 |---|---|---|
-| R1 本文の五稿化 | 共通有限recognitionをBへ、AS/QPの本体をCへ、商幾何をDへ、spectral/FrickeをEへ置く。`git_comparison`、`relative_square_foundation_stack`、`point_spectral_isogeny`、`avatar_charts`の混在を定理単位で分ける。 | 各定理・証明・例の正本が一箇所、全inputが実在し、移管元だけにあった有効な内容が欠けない。 |
-| R2 依存の方向 | 開認識はBのatlasの構成から独立した後続定理として置く。Cの全square-ASはDの有限開を引用し、Dの有限開はCの全次数ASを使わない。CのfiniteEnd/MCM/Brauer基礎をEから逆引用しない。D/EのOU比較と楕円解釈の証明所属を一度だけ決める。 | 証明入力表と本文が一致。案内引用を除いた主要依存がA→B、A/B→Dの有限開、A/B/Dの有限開→C、A/B/C→Eとなる。必要なD→E比較は限定して明記。 |
+| R1 本文の五稿化 | 共通有限recognitionをBへ、AS/QPの本体をCへ、商幾何をDへ、spectral/FrickeをEへ置いた。`git_comparison`、`relative_square_foundation_stack`、`point_spectral_isogeny`、`avatar_charts`の混在を定理単位で分ける。 | 全input実在・本文所有の一意性を検査。元の1,700ラベルと混在節の46 proof blockを保持。 |
+| R2 依存の方向 | 開認識はBのatlasの構成から独立した後続定理として置く。Cの全square-ASはDの有限開を引用し、Dの有限開はCの全次数ASを使わない。CのfiniteEnd/MCM/Brauer基礎をEから逆引用しない。D/EのOU比較と楕円解釈の証明所属を一度だけ決める。 | 証明入力表と指定経路の本文を読解。A→B、A/B→Dの有限開、A/B/Dの有限開→C、A/B/C→Eを保ち、D→EのOU比較を限定して明記。 |
 | R3 序論と一次比較 | 五稿の要旨・中心結果・既知差分・代表例・限界を整える。Dの重み付き商、EのFricke式だけを新規性としない。 | 各稿の序論から対象・射・仮定・追加部分・残る問題が分かる。文献ノートと整合する。 |
-| R4 再現・表示 | five-paper参照検査、所有label・重複/欠落検査、必要計算、五稿LuaLaTeX・SyncTeX、番号表の更新と再組版、代表頁を表示確認。 | `scripts/check.py papers`、全稿のbuild、`scripts/paper_references.py`、表示点検の実測。 |
+| R4 再現・表示 | five-paper参照検査、所有label・重複/欠落検査、必要計算、五稿LuaLaTeX・SyncTeX、番号表の更新と再組版、代表頁を表示確認。 | 全稿sources/build・番号表照合はPASS。71代表頁の表示、6指定検算を実行。詳細は研究ノートの現在の確認範囲。 |
 | R5 保存と再開 | 現行管理資料・ノートを更新し、mainと共有hubへ保存。環境・未実行範囲・残る判断を正確に記す。 | 保存commitをremoteで確認し、hubの内容を読み戻す。 |
+
+**次の段階。** 内部編集版の五稿を共同研究者が通読し、数学的内容・初出性・著者・謝辞・英文化・配布と投稿先を判断する。今回の指定点検を全758頁の独立数学監査や外部査読と読み替えない。新たな必須の欠落が見つかればD2を再開する。
 
 ## 継続と見直し
 

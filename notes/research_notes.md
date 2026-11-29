@@ -48,9 +48,19 @@ $$
 
 **計算。** 今回は `verify_quadric`、`verify_global_h2_pencil_invariants`、`verify_global_h2_ruling_discriminant`、`verify_noncubic_polarization_coordinates` の4本と、`verify_spectral_atkin_lehner`、`verify_noncubic_pointed_end` の2本を実行しPASSした。最後の有限End検算は非交差・一根共有・一致の三つの有理係数例、次数2以下に限る。再編前の全61計算の確認記録は入力の根拠として保持し、今回の全再実行とはしない。相対stackの同値・全次数正則性は計算だけから結論しない。
 
-**組版・表示。** 五稿のsource graph、所有ラベル、引用・相対リンク、300箇所の原稿間参照はPython checkerでPASS。最終LuaLaTeX・SyncTeX、番号表の実番号への更新と再組版、代表頁の表示を継続する。ホストのTeX検索DBとRSFS mapが欠けているため、今回の組版は検証用のローカルTeX木・font mapを用いる。リポジトリの標準依存や設定へ一時パスを追加せず、通常のLuaTeX-jaを含むTeX Live/MacTeXでの再現手順を維持する。
+**組版・表示。** 五稿のsource graph、所有ラベル、引用・相対リンク、300箇所・119対象の原稿間参照はPython checkerでPASS。全五稿のLuaLaTeX・SyncTeX、番号表の実番号への更新・再組版・aux照合を確認した。PDF内の未解決参照・引用、文字欠落、overfull、二重疑問符は零。Bの命題11.2直前に `needspace` を入れ、見出し一行だけの改頁を避けた。Cの重複したD引用と、一字だけ次頁へ送られる箇所を整えた。
 
-**保存と次の判定。** 五稿化branchはmainへfast-forward統合し、remoteでmainだけになったことを確認した。最終組版・番号・表示の実測をこの節へ反映して通常保存し、その保存内容に基づいて共同研究hubを更新する。完成条件と再現コマンドは[工程表](../PUBLICATION_ROADMAP.md)と[Cloud手引き](../CLOUD_CODEX.md)を参照する。
+| 稿・版 | 組版頁数 | 実画像で確認した代表頁 |
+|---|---:|---|
+| A v1.76 | 80 | 1–5、8–9、40–41、43–44、80 |
+| B v0.49 | 260 | 1–8、91–92、243–245、248–249、260 |
+| C v5.1 | 279 | 1–8、247–248、255–256、279 |
+| D v0.2 | 58 | 1–8、37–38、41–42、58 |
+| E v0.2 | 81 | 1–8、22–23、35–36、59–62、81 |
+
+計71の代表頁を担当を分けて目視し、改頁調整後の該当頁も再確認した。全758頁の目視や数学的独立監査を意味しない。ホストのTeX検索DBとRSFS mapが欠けているため、今回の組版は検証用ローカルTeX木とfont mapを補って実行した。既知の `nameref` のlabel再定義警告は、ログでLaTeX kernelの正規の再定義を確認したものだけを残す。リポジトリの標準依存や設定へ一時パスを追加せず、通常のLuaTeX-ja・needspaceを含むTeX Live/MacTeXでの再現手順を維持する。VS Code設定の静的確認とレシピ相当の実行を行ったが、VS Code UIでのSyncTeX操作は未検証。
+
+**保存と次の判定。** 五稿化branchはmainへfast-forward統合し、remoteでmainだけになったことを確認した。最終組版・番号・表示の実測を本節へ反映した。現行資料を通常保存し、その保存内容に基づいて共同研究hubの同期を確認する。完成条件と再現コマンドは[工程表](../PUBLICATION_ROADMAP.md)と[Cloud手引き](../CLOUD_CODEX.md)を参照する。
 
 ## 可換二次曲面と古典ポテンシャルの四重射
 
@@ -117,8 +127,6 @@ B v0.43 の公表前内部監査（2026-11-25）。標数零の代数閉体上�
 | 一致類の形式対 | 閉 gerbe、smooth ambient、affine 対角、線型簡約安定化群で AHR の共通 étale 近傍を取る。境界に沿う同変パラメータは affine slice の座標環の不変イデアルから選べる。境界の正則性と Nakayama により二つが境界イデアルを生成する。トーラス不変式は $ac,x,y$、有限部分の交換と符号で $ac,(x+y)^2,(x-y)^2$ が残る。[形式対と不変式](../papers/moduli/noncubic_boundary_comparison.tex) |
 
 **再現結果。** `python3 scripts/check.py papers` と `python3 scripts/check.py math` は PASS。新しい双対数の例を [verify_quadric.py](../computations/verify_quadric.py) に収録した。五頂点の終点複体を可換例の両 parity で再計算すると、項の階数は $(9,40,48,16)$、微分の階数は $(9,31,16)$、ホモロジーは次数3の一次元のみ。境界では有限群の法表現・不変式も再計算した。[五頂点の計算](../computations/verify_five_window_terminal.py)・[境界の計算](../computations/verify_noncubic_boundary.py)
-
-現行の B を LuaLaTeX で組版し、244頁の PDF と SyncTeX を確認した。系11.3（p.91）、補題25.4（pp.180–181）、定理30.18（p.233）をレンダリングして数式と改頁を点検した。VS Code の UI 操作は検証範囲外である。
 
 点検はこの七項目の証明と依存関係を対象とした。任意の Noetherian 基底での素朴な相対定義との同一視、元の Grassmannian 座標での偏極認識方程式、第三者による査読・形式証明・網羅的新規性の確認は別課題である。[一次資料照合](literature.md)
 
@@ -470,8 +478,6 @@ D(g_1,g_2)=-2D,\quad \operatorname{Res}(g_1,g_2)=J.
 
 ## C v4.68のS1–S6監査
 
-**2026-11-23の実行結果。** A/B/Cのソースと論文間参照検査、Cの全計算suiteがPASS。日本語LuaLaTeXでC v4.68、332ページのPDFとSyncTeXを生成し、QP適合開・normal窓の単元条件・線束被覆障害・Gram表示・全比較節をページ画像で確認した。最終ログの未解決参照、重複PDFリンク先とOverfull警告は検出されなかった。独立数学監査の判定には組版や有限計算を代用しない。
-
 **S1–S5は現行原稿に定理として統合した。** 幾何avatarの全体は向き付き二次式で記述し、平坦曲線開では元の標識と全Isomに戻る。全整数ASの分類は有限窓と独立な整数添字の双対線束の積であり、楕円曲線上の相異なる素数位数の線束は一つのfppf被覆でも同時に自明化できない。これは重み付き表示による全ASの被覆と有限型Artin表示の障害である。周期付きの場合は四線束と有限窓間の同型で足りる。
 
 **証明を照合した箇所。** 階数三のGram比較では、三次元非退化部分上で等長枠を比較した後、唯一の補線の座標を行列式から復元する。行列式で割らず、冪零行列式を保持する。点表示の非平坦例は同じchartの局所idealからも検査した。QP適合開については、固定ASへの重み二・三の関係生成条件と、raw側の有限逆mutation開からの二つの判定を突き合わせた。両massが零の特殊fiberは両位相に二次最小生成を残す。さらに固定順序の真正なH2 normal窓では後二段積が同型なので、そのmassは単元である。両square積が階数三のH2境界を、両raw mass零と同一視してはならない。周期の追加自己同型は四線束の比較を隣接Homに課して共通スカラーになる。中間頂点のH2像はcubic正常窓のshiftとその逆で照合し、第三対象では局所Serre根を二回使った結果をcanonical反Serre functorと評価で比較した。
@@ -515,9 +521,7 @@ D(g_1,g_2)=-2D,\quad \operatorname{Res}(g_1,g_2)=J.
 | S3 八・十・十二矢 | `thm:qa-avatar-presented-field-dictionary`、`thm:qa-avatar-all-mass-fiberwise-flat`、`thm:qa-open-qp-canonical-as-image`。mass配置ごとの有限階数、独立な有理演算による退化排除、全重みのGinzburg集中、右同値の二重導分と端点、基底変更を照合した。 |
 | S4 比較射と剛体化 | `thm:qa-periodic-as-qp-fiber`、`cor:qa-jacobian-cy-normalized-presentations`、`thm:qa-two-mass-h2-rigidification-ruling-glue`。周期付き像の閉方程式、固定Jacobianへの指定同型、消去対とmass群の慣性、rulingのMorita移送、Casimirの降下と負巡回直線の指定枠を照合した。 |
 | S5 内在的H2と外側 | `thm:qa-all-as-relative-h2-pointing-fibers`、`thm:qa-avatar-all-presented-pointing`、`cor:qa-avatar-pointing-by-quiver`。全四位相の逆再標識、像と有限窓上の2-fiber、反対偶奇の生成障害、spectral非延長と二捩れ線束の障害を照合した。 |
-| S6 文献と再現性 | 現行のTeX・文献ソースと同じ `96a4a5a` の411頁を二つのクリーンビルドで照合した。一次本文で確認した定理と適用仮定は [文献ノート](literature.md) に記録した。共有されたAZ原著、Weyl研究稿、v7、十二矢分類稿の引用箇所を照合し、体上の既知分類と相対比較の差を文献ノートに記録した。 |
-
-**論文C 8cdbb14 のクリーンビルド再現性（2026-11-23）。** 同じ Git archive を空の二作業ディレクトリに展開し、LuaHBTeX 1.18.0 と latexmk 4.86 で独立にビルドした。共通設定は `SOURCE_DATE_EPOCH=1795417450 FORCE_SOURCE_DATE=1 TZ=UTC` と同じ日本語 TeX ツリー。PDFのトレーラ `/ID` を取り除いたバイト列の SHA-256 は両方とも `27dc48b47fa9dd6cec7e976b21aef8aafa87e2f780a3ce9cc3085b11a7b3bbcf`。SyncTeXを展開して作業ディレクトリの絶対パスを同じ文字列へ置換した結果と、PDFの `pdftotext -layout` の出力はバイト単位で一致。Poppler 26.05.0 で96dpiに描画した全349頁はページごとに一致した。最終ログの警告は旧フォントコマンド `\rm` の非推奨通知一件。未解決参照・引用および overfull box はなかった。同版で `python3 scripts/check.py math --manuscript papers/nc-quadric-surface-avatar.tex` は PASS。これらの再現結果は当該原稿と共通ツール環境に対するものである。
+| S6 文献と再現性 | 現行五稿の組版・表示の確認範囲は「公表に向けた編集と再現」に示す。一次本文で確認した定理と適用仮定は [文献ノート](literature.md) に記録した。共有されたAZ原著、Weyl研究稿、v7、十二矢分類稿の引用箇所を照合し、体上の既知分類と相対比較の差を文献ノートに記録した。 |
 
 **回転・mutation窓の相対AZ条件の再監査。** 窓の四対象を添字0から3に置くと、構造対象が何番目にあっても反Serre作用一回でその添字が4増加する。このため前向きExt消滅の下限は全幾何点で一律に1である。相対perfect Homの零次集中と任意基底変更を通して、求めるAZ入力を全試験基底に移す。AZ2の一般のcoherent対象に対しては、構造対象の軌道から二段解消して、基底平坦な始域に対する第三Extを、相対Serre双対と基底の単射余生成加群で消す。長完全列はInd heartで取り、次数零のHomはcoherent heartのものと一致する。有限対角の長さから特異基底上のheart全体の大域次元を推論しない。[証明](../papers/quiver-avatar/relative_rotated_mutated_tails.tex)。
 
@@ -531,21 +535,13 @@ D(g_1,g_2)=-2D,\quad \operatorname{Res}(g_1,g_2)=J.
 
 **幾何avatarから指定ASへの適合開。** 奇数対角開はsquare窓の左mutation、偶数対角開は二つのpencilを同時に捩ったsquareからの逆順双対で扱い、互いの比較を内在的な両側対角の双対から貼り合わせた。両mass零境界では全整数展開の偶奇双方の重み二に最小生成が残り、指定cubic/AS10型から外れる。境界上にもordinary Jacobianの全次数比較があり、境界型自体のAS正則性を立証するには別の論証を要する。[定理](../papers/quiver-avatar/avatar_charts.tex)。
 
-**論文C a25941c のクリーンビルド再現性。** 同じ Git archive を別々の空ディレクトリに展開し、同じ TeX・日本語フォント環境と `SOURCE_DATE_EPOCH=1795419784 FORCE_SOURCE_DATE=1 TZ=UTC` でビルド。全356頁の96dpi描画と `pdftotext -layout` の出力が一致した。PDFトレーラの `/ID` を正規化した SHA-256 は `790b05954eeeb61800b2c4391332f5a847a0f95383f676028a534a32075f0dff`。SyncTeXは伸長して絶対作業パスを統一すると一致し、SHA-256 は `633d1d629341aaeabfae01f416ef5907fb307cdd753ce547b70e6bb866622b56`。原稿内の参照検査、論文間参照検査とCの既存計算suiteを再実行しPASSを確認した。
-
 **両mass零境界の幾何点の復元。** 負断面が一重なら、短関係と長関係から相対鉛筆の射影作用を取り、固定因子とPicard貼合せを回復する。対角lift変更を法とした三次補正は長さ二の固定因子上の切断で、残余因子の方程式 $Az+Bw$ に対し $B$ の剰余を決める。負断面が二重なら作用は恒等、三次補正は垂直四次因子を決め、加法的一次元のPicardの非零元は曲面自己同型の単一軌道となる。これで境界全体の幾何点の同型類を有限窓から復元した。相対同型層全体と境界のAS正則性には別の検証を要する。[境界比較](../papers/quiver-avatar/avatar_charts.tex)。
 
 **幾何avatarの相対JacobianとGinzburg作用。** 一重・二重負断面の各幾何点で整列基底を得て、被約な普遍chart上の関係行列から冪零massを含む全族の次数別平坦性を証明した。相対巡回解消を用いて非完備Ginzburgからordinary Jacobianへの標準射が準同型であることを示した。また右同値の実際のdg作用は二重導分の共役として構成し、全合成と基底変更の自然性を確認した。これは特定のKeller Morita比較の全右同値に対する自然性とは別の主張であり、その比較と異なるrulingの貼合せは監査を要する。[相対比較](../papers/quiver-avatar/avatar_charts.tex)。
 
 **四標準頂点の像と幾何avatarのfiber。** 奇数対角開はsquare窓の左mutation、偶数対角開は同じ曲線と線束から作るsquare窓の最後二項の右mutationで比較する。標準頂点1・3および0・2のそれぞれの全定義域は曲線型square avatarのstackと同値で、像は曲線型H2開、各fiberはruling二重被覆となる。ここでの幾何stackは相対Picard類を取るため、線形窓の比較に現れる中心gerbeと全整数線束を残さない。両mass零では重み二の矢のみの反対偶奇加群によって全標準pointingが排除される。[証明](../papers/quiver-avatar/avatar_charts.tex)。
 
-**論文C 3d8388f のクリーンビルド再現性。** `SOURCE_DATE_EPOCH=1795423605 FORCE_SOURCE_DATE=1 TZ=UTC` と共通のTeXツリーで、別々の空ディレクトリからビルドした。全371頁の96dpi描画と抽出テキストは一致した。PDFトレーラの `/ID` を正規化したSHA-256は `689b2f08aaf42f8f9bea52d05085bc2809c58ec194a79487cf51e9d5614c96f5`、SyncTeXを伸長して絶対作業パスを統一したSHA-256は `df9340af6c3ed259a08f1167355bf0fea12eeb6a08cae4c5b44201e78ac0d570`。既存数学検算と論文間参照検査もPASS。二重ビルドのログで対角積の式に約12ptのはみ出しを検出したため、その後に記号の定義を本文へ移した。
-
-**版面修正版 b6175e0 のクリーンビルド再現性。** `SOURCE_DATE_EPOCH=1795423902 FORCE_SOURCE_DATE=1 TZ=UTC` と共通のTeXツリーで、二つの空ディレクトリからビルドした。全371頁の96dpi描画と抽出テキストは一致した。正規化PDFのSHA-256は `94dc98f0a495d8289593b790646bf3dbd1f843b005b5b4ee81bdac4c0d76e20c`、正規化SyncTeXは `6fdcf7ee34c518fc667718b8f7def06439b33da982e8c23aa42ce6f77c645b90`。両方の最終ログで版面のはみ出し・未解決参照・未解決引用なし。
-
 **両mass零の書換えの別計算。** [再現コード](../computations/verify_avatar_boundary_pbw.py)は矢の重みから巡回微分を生成し、上三角の一般係数と16個の独立な四次係数について、唯一の重なり `zyx` の二通りの整列を四つの開始頂点で比較する。対角型、二重点型および上三角相対表示に共通する有限恒等式を検証した。相対解消の完全性、Noether性や幾何からこの表示に移る全同型は原稿の証明に依存する。再現コマンドは `python3 computations/verify_avatar_boundary_pbw.py`。
-
-**372頁の保存版 180cbac の再現性。** `SOURCE_DATE_EPOCH=1795424631 FORCE_SOURCE_DATE=1 TZ=UTC` と共通TeXツリーで二つの空ディレクトリからクリーンビルドした。全372頁の96dpi描画と抽出テキストは一致。識別子を正規化したPDFのSHA-256は `a9e0bf1f742c7712ad8d9a814def45962ec0af5e572aad7c6a2316cc76218822`、作業パスを正規化した展開後SyncTeXは `8cfbe974b43f5a1de076827261f9842c5f1b9947c616e6bf4a07dc0e32ee1ec6`。保存版の参照検査とC数学検算は再実行しPASS。最終ログでは版面のはみ出しや未解決参照・引用はなく、旧式フォントコマンドの通知のみ。
 
 **計算と独立監査の範囲。** [有限境界の再現コード](../computations/verify_relative_as_avatar_boundaries.py)は、双対数上のGramと行列式の区別・一意な等長lift、点表示の非平坦ideal、両mass上の二次最小生成を検算する。これはS1–S5の全証明を独立査読したものではない。一次資料の本文再照合と旧未公刊資料の入手範囲は[文献ノート](literature.md)に記載する。特に、原稿内の再照合として、全整数Verdier窓・相対AZ・向き付き比較・逆mutation・全Isom・H2再標識の依存を追跡する。
 
@@ -564,8 +560,6 @@ D(g_1,g_2)=-2D,\quad \operatorname{Res}(g_1,g_2)=J.
 **原稿上証明済み。** 周期標識は有限窓・四本の線束・線束で捩った次窓への代数同型で記述できる。固定された周期付きAS代数へのQP表示fiberは、矢の像を変数とし、重み一・二の生成条件、巡回微分の消滅、重み二・三での関係生成条件を課した有限パラメータの商となる。全ASへのfiberはさらに周期標識の選択を含む。この結果からraw側のAS適合軌跡の有限開性や比較射の大域像はまだ従わない。[QP表示fiber](../papers/quiver-avatar/qp_presentations.tex)。
 
 ## 相対ASの全整数復元とraw QP同型
-
-**実行済み検証。** C v4.64は日本語LuaLaTeXで319ページのPDFとSyncTeXを生成し、新定理とQP判定のページを表示して確認した。A/B/Cのsource checkerと論文間参照検査はPASS。CのPDFリンク先重複はhyperrefに通しIDを使わせて解消した。既存の版面幅警告、独立数学監査および包括的文献照合は残る。二massの計算コードには未閉括弧が一箇所あり、修正後に当該コードの全検算を再実行した。
 
 **原稿上証明済み。** 成分局所自由な指定相対AS族は、最小矢の階数が跳んでも、有限対角と右頂点単純の非最小相対射影解消を持つ。四頂点窓を有限区間のVerdier商でつなぎ、全整数代数を初期有限foundationと線束 $L_i=\operatorname{Ext}^3_A(S_{i+4},P_i)$ から自然に復元する。窓制限の自己同型核はfppf層として整数添字の $\mathbb G_m$ の積。周期標識忘却の2-fiberは、四つずらしたAS族へのIsom層で、有限foundationのIsomと双対線束のIsomの積に分かれる。$\mathbb P^1$ 上で古典的square fiberを保つ大域周期化不能例を得た。双対数上の最小矢係数は非perfectでもこの復元を適用できる。指定相対AS族のheartとH2標識のファイバーは `thm:qa-all-relative-square-as-heart`、`thm:qa-all-as-relative-h2-pointing-fibers`、`cor:qa-avatar-pointing-by-quiver` に証明がある。これを任意のraw QP族の無条件な比較へ拡張しない。[ASの証明](../papers/quiver-avatar/as10_mutation_classification.tex)。
 
@@ -2595,8 +2589,6 @@ latexmk
 
 **別稿の計算実行。** `computations/verify_quiver_avatar_charts.py` を実行し全PASS。Sigma0/Sigma2のCox単項式でHom次元 `(2,2,2,4,4,6)`、結合律、二つの核の非分解性、短い関係の重なり零を確認した。生成矢・関係・完成矢はSigma0で6/2/8、Sigma2で8/4/12、合成したrank(3,4)の有限代数で7/3/10、product collectionで8/4/12。整数・有理数による有限例の検算であり、合成例のAS正則性、全AS分類、stack開性、相対H2条件を認証するものではない。この軽量スクリプトは通常のmath suiteにも追加したが、今回全旧suiteは再実行していない。
 
-**組版・参照確認。** 2026-11-21に主論文v1.40のLuaLaTeX・latexmk組版を実行し、273頁のPDFと同じ出力先のSyncTeXを確認した。最終logにWarning・Overfull/Underfull・文字欠落・未定義参照はない。Lagrangian表示、中央被覆、五頂点窓、局所AS4、全Artin認識、楕円忘却の選択21頁（234–250、266–269）を画像確認し、そのうち239・243・247・248・249・250・268頁を個別表示で詳細確認した。sourcesはPASS（47 manuscript files / 567 labels / 262 citation uses / 7 Markdown files）。既存全頁の個別目視とVS Code UI操作は今回行っていない。別稿v0.1は変更せず、既存の組版・画像確認の範囲を維持し、今回の再組版は行っていない。
-
 既存入力の独立点検範囲は、全分類のD1–D3・有限K・同値判定・根選択独立、standard/non-standard全帰着、退化型のPic・貼合せ・Serre比較、foundation/ruling/慣性・degree gerbe、cubic稠密性・特殊化・relative bar分解である。証明は現行原稿に保持する。既存の有限検算はSegre積、Ore正規性、全非整型四つ組、period square、群関係・χ・局所対合等を対象とするが、今回の新定理の計算機による認証ではない。
 
 導入は [CLOUD_CODEX.md](../CLOUD_CODEX.md) と `bash scripts/bootstrap.sh`、依存は `requirements.txt`。checkerのPASS/FAIL/SKIPは実施成功・失敗・未実施であり、数学的完成を自動判定しない。git読取と書込認証は別であり、CLI pushが認証不足ならGitHub connectorの通常コミットも使用できる。研究repoを先に保存し、最新research-hubを読んで該当項目を反映する。
@@ -2605,15 +2597,9 @@ latexmk
 
 **曲線型 rotated square の有限窓復元の監査。** 積曲面では対角分解の各コホモロジー項、Hirzebruch 曲面では有限平坦二重射の評価核と負断面を避けることで得る `O(2)` 成分の同型を直接確認した。余核の Fitting ideal と相対 Proj の局所式で、非被約因子の重複度と普遍線束の復元を明示した。任意基底変更との可換性は基底平坦な Cartier 因子の表示に適用する。
 
-**Cの独立クリーン組版再現（e665ea5）。** Git archive を別の二ディレクトリへ展開し、既存の補助ファイルを使わず、共通のTeX追加パッケージ・フォント環境と `SOURCE_DATE_EPOCH=1795392000 FORCE_SOURCE_DATE=1 TZ=UTC` で `latexmk papers/nc-quadric-surface-avatar.tex` を二度実行した。LuaHBTeX 1.18.0（TeX Live 2025/dev/Debian）、latexmk 4.86。342頁すべてで抽出テキスト・ページ寸法・96 dpi 描画が一致した。PDFの差は末尾の `/ID` のみで、当該識別子を正規化すると全バイトが一致。SyncTeXは展開後に作業ディレクトリの絶対パスを正規化すると全バイトが一致した。Git追跡情報を使う静的チェックと数式suiteは同じコミットのGit checkout上でPASS。今回の二重ビルドは同一TeX環境での再現を検査し、別バージョンのTeXとの一致は検査していない。
-
-**377頁の保存版 289a2e2 の再現性。** `git archive 289a2e2` を二つの空ディレクトリに展開し、`SOURCE_DATE_EPOCH=1795426334 FORCE_SOURCE_DATE=1 TZ=UTC` と共通TeXツリーでLuaLaTeXを実行した。全377頁の96dpi描画と抽出テキストは一致。PDF識別子を正規化したSHA-256は `b045e5ec35f262104c846809cf20bddd5224c36887c7698d739d94045ce56e39`、作業パスを正規化した展開後SyncTeXは `2dab77fa136c53d8d7994bb13cb5da22f288d4097301e6417da5d70b976aeb46`、抽出テキストは `0180096658e9af81b1f20aa65e653e8c69c26464548d9b789044adcb395a4b20`。両方の最終ログに版面のはみ出し・未解決参照・未解決引用なし。C数学検算は直前の 8dc893c でPASS。次の 289a2e2 では境界同型式のスカラー積の組版を修正し、ソース検査と論文間参照検査がPASS。
-
 **両mass零の比較範囲。** 行列式で定義した壁の構造層上で、鉛筆乗法行列の可逆三次minorによって核の線束と基底変更を得た。これにより相対射影束の分裂と負断面を構成した（`cor:qa-avatar-relative-scroll-splitting`）。一重負断面の開と、重複負断面をスキームとして持つchartでの完全充満性を保つ。幾何fiberの型が一定という条件だけでは壁の方程式の消滅を結論できず、両境界を横切る非被約族で有限窓から幾何同型を復元する比較は引き続き監査する。
 
 **両mass零を横切る族での有限窓からの幾何復元。** `thm:qa-avatar-deep-relative-point-reconstruction` では、外側の鉛筆と後半の対角が生成する階数一表現のモジュライを用いる。中央評価を `w m` と書き、長関係を `u m = ℓ (xG+wF_m)` として消去する。二つの可逆開の上で同じ方程式が得られ、非被約基底においても、埋め込まれた曲線と頂点線束の差から標識を復元できる。負断面の重複を持つ閉層は `G` が構造層上スカラーとなる閉層に一致する。これにより直前の記録に挙げた両境界を横切る族の同型復元を本文に追加した。
-
-**378頁の保存版 a851acc の再現性。** `git archive a851acc` を二つの空ディレクトリに展開し、`SOURCE_DATE_EPOCH=1795426698 FORCE_SOURCE_DATE=1 TZ=UTC` と共通TeXツリーでLuaLaTeXを実行した。全378頁の96dpi描画と抽出テキストは一致。PDF識別子を正規化したSHA-256は `0693fc4a813cde931ab6730fb0cd76fbc4305b848d02f480f5beab986a94b696`、作業パスを正規化した展開後SyncTeXは `81a4dce6aa4fd170a0ba2a9b00d47dbc200f559dcbb324be3f416804e4c4c2c7`、抽出テキストは `1155d317e2f1026bce839fe0b8ce39c876cafb5baa1003ec6bfa11ad8a669848`。最終ログで版面のはみ出し・未解決参照・未解決引用なし。ソース・論文間参照・C数学検算はPASS。
 
 **両mass零の有限窓における幾何的像。** `cor:qa-avatar-deep-relative-image` で、二つの短核と長関係の対角射影が非退化な窓を対象に、比較行列がスカラーとなる閉層上の四次式の非消滅が幾何的像の必要十分条件であることを証明した。逆向きは階数一表現のスキーム上の普遍線束から多重次数零かつ幾何fiberで非自明な標識を構成し、積の階数を負断面と残余列から検証する。任意のraw QPからこの有限窓へ入るための条件は、この系の外で与える。
 
@@ -2623,14 +2609,10 @@ latexmk
 
 **古典閉層の自己同型群の再計算。** `cor:qa-avatar-classical-scroll-group` では枠付き有限窓の全同型式に `G=1,f=0` を代入し、各頂点のスカラーを剛体化した後の残余スカラー `t` が三つ組 `(g,a,p)` を `(tg,t^2a,t^2p)` に動かすことを確認した。`a/det(g)` と `p/a` で正規化すると、射影直線の基底変換は二次表現を行列式で補正して作用し、対角のスカラーは逆数で作用する。分裂射影束の標識を保つ自己同型と群法則が一致する。
 
-**381頁保存版 fda29d6 の再現性。** 二つの `git archive fda29d6` 展開で、共通TeXツリーと `SOURCE_DATE_EPOCH=1795427613 FORCE_SOURCE_DATE=1 TZ=UTC` を指定して組版した。全381頁の96dpi描画、抽出テキスト、正規化PDFとSyncTeXは一致。SHA-256はPDF `042ebc75485b782f575e4eb3043abe7c82f5782e953e1ec8169955df2819fa43`、SyncTeX `f013aad494d3564038d7f8c0d5557eae2b5d7d681392b9664258d22a2c6778be`、抽出テキスト `8ed0a5a132e4e98913d5564d936f016bb1d73be580bd8cc84f28829ce857e77f`。最終ログに版面のはみ出し・未解決参照・未解決引用なし。ソース・論文間参照・C数学検算はPASS。
-
 
 **ASの指定解消からの有限階数監査。** `prop:qa-avatar-as-forces-finite-ranks` で、各位相における重み1・2・3の次元2・4・6と、道空間から短関係一列・長端点六列への階数条件を証明した。両mass零で隣接する短関係がともに階数一なら中央因子を共有できない。四周期の単項式potentialを反例に、全位相の重み三までの条件を満たしても短テンソルの階数二は従わないことを示した。この例の重み四は語の列挙で11となり、指定解消が要求する9とは異なる。
 
 **重み四までの監査の限界。** 始点から読む文字順で、四つの短テンソルを行列 `[[1,0],[0,0]], [[1,2],[3,5]], [[4,2],[1,2]], [[2,3],[1,1]]` とし、各々に反対対角の重み二矢を掛けた巡回和を取った。各始点と重みについて全自由道を列に置き、巡回微分を両側の全適合道で掛けて係数行列を作り、有理数上で階数を計算した。全位相で重み0–4の次元は `1,2,4,6,9`、重み5は始点順に `13,13,12,12` であった。従って重み四のHilbert次元を加えても短テンソルの非退化性は検出できない。この標本は全AS正則性の反例を主張しない。
-
-**382頁保存版 8d2fd52 の再現性。** 二つの `git archive 8d2fd52` 展開で共通TeXツリーと `SOURCE_DATE_EPOCH=1795428112 FORCE_SOURCE_DATE=1 TZ=UTC` を指定した。全382頁の96dpi描画、抽出テキスト、正規化PDFとSyncTeXが一致。SHA-256はPDF `171c36d0dfe1ae8cef913b1509481baa87d98c6dc3334e622aea54327cd7f3f0`、SyncTeX `163288d8cfd0dfadb1186dc98726f993a73f118039c28295a6331aec374bac7e`、抽出テキスト `8a69c4d1d344a24646d993239981f86b4233f56f59924012f38aa123bb628e3d`。最終ログに版面のはみ出し・未解決参照・未解決引用なし。
 
 **重み五の対角道と純四次補正。** `prop:qa-avatar-weight-five-diagonals` は重み五の道を対角矢の本数で濾過し、二対角の商を長微分の二つの対角射影からなるブロック行列で表す。直後の例では純四次補正を加えると重み五で見えた余剰次元が消え、全位相で重み五まで指定Hilbert数値と一致する。重み六では最初の位相でなお1次元余る。再現は `python3 computations/verify_avatar_degenerate_rank.py`。有限計算は全次数AS正則性の判定には用いていない。
 
@@ -2659,8 +2641,6 @@ latexmk
 **一退化位相の純四次項の規格化。** `prop:qa-avatar-one-degenerate-quartic-normal` では三つの可逆短テンソルを単位行列にし、残る短テンソルを迹の零・非零に応じて単位行列成分 `E12` または `E11` に規格化した。対角矢の二段道による変更を法とすると、純四次項はそれぞれ二語で一意に表される。証明では十六語の置換の連結成分を列挙し、独立に係数行列の階数14と二つの余核基底も厳密計算で確認した。残る二係数の全AS条件による分類には別の議論を要する。
 
 **一退化位相を全係数で排除。** `cor:qa-avatar-one-degenerate-as-excluded` では二つの規格形の純四次係数を独立変数に保ち、重み六の169道と全巡回微分の左右倍の係数行列を作った。両方の行列の階数は有理関数体上で152なので、標数零の任意の特殊化で重み六の次元は17以上となる。指定解消の値16に反する。これはちょうど一位相の退化を排除する結果であり、複数の退化位相には別の検査が必要である。検算は通常のC数学suiteに含めた。
-
-**一退化位相の排除を含む387頁保存版 87fcc7f。** 四文字語の連結成分を個別の行に組んで版面のはみ出しを解消した。二つの `git archive 87fcc7f` 展開で共通TeXツリーと固定時刻（コミットのUnix時刻）、`FORCE_SOURCE_DATE=1 TZ=UTC` を指定した。全387頁の96dpi描画、抽出テキスト、正規化PDFとSyncTeXが一致。SHA-256はPDF `9ca355019f2737c2bc672a8acfedc18aa5a17ccf5857d52dd40dc5b1cd1d87fc`、SyncTeX `8cf60466abb094a6dfabc6951c270c70b94ca906691cfdb91d4cfc5cb5c5589d`、抽出テキスト `224c599f1f674a0b16c811f49a75c97b3d7e430cb15e2b7412492aab45cec345`。最終ログに版面のはみ出し・未解決参照・未解決引用なし。ソース・論文間参照・更新した厳密階数検算はPASS。
 
 **両mass零の全短テンソルの非退化性。** `thm:qa-avatar-zero-mass-forces-short-rank` により、複数位相の退化の四配置もすべて排除した。各階数配置は既約で、稠密開の規格形と四次項の二変数余核で一般階数を計算した。指定解消より大きい余核次元は順に重み五の14、重み六の19、重み五の14、重み五の14である。minorの消滅が配置全体に及ぶので、特殊な退化配置も排除される。この結果と一退化位相の排除から短関係の階数二、反対側の長射影の可逆性が従う。体上の両mass零の逆向きは、四連続窓とSerre完成から曲線型または古典型として原稿内で復元できる。非零massの場合と全相対族について同じ結論をここから推論しない。
 
@@ -2846,12 +2826,8 @@ $h$ のcubic rulingを選んだ後の有限窓の線形liftは、$r\upsilon$ に
 
 **S4の負巡回類による正規化の合成の照合。** 固定Jacobianへの指定同型を含む群oidでは、raw右同値がループ類の枠を保存するので、枠比は対象の基底上の単元へ一意に降下する。二対象を同じ枠比で割る操作は巡回同値を保ち、元の多項式右同値を変えない。微分の巡回偏微分項の変化は逆矢の単元倍、交換子項の変化は頂点ループの同じ単元倍で吸収でき、負巡回類を固定Jacobianに移すとpotentialと同じ向きの単元倍になる。このため正規化と単元倍は全Isomに自然な互いに逆の関手である。有限窓のCasimirを基準にする場合は、cotangent比較で基準枠を移し、同じ周期Jacobian上の任意のraw表示は内在的直線上でその枠と比較する。ここで使用する整合性は指定類とその枠比に関するものであり、一般raw射の全体に対するcotangentのMorita zigzagは適用範囲外である。
 
-**形式有限決定性との比較を含む411頁保存版 32c0782。** `SOURCE_DATE_EPOCH=1795444813 FORCE_SOURCE_DATE=1 TZ=UTC` と共通TeXツリーの下で二つのクリーンなアーカイブを組版した。全411頁の描画、抽出テキスト、正規化PDF・SyncTeXが一致した。SHA-256は抽出テキスト `6d6bbd36261671c242c1312dd14fc70c5db39de8bbaa474c904a24778e10ef61`、正規化PDF `ae08384b4e3aca6425ecc1462dc0d08451c15439e45756068635b0c03ff0f351`、正規化SyncTeX `4454b1981b9fe865123f6f84eb28f95a817a8b442bd1aa587bca8e4a0f62136e`。gzip検査と全論文ソース検査は通過した。最終ログでは未解決参照・Overfullはなく、既存の旧式フォントコマンドに関する警告一件を確認した。新しい古典例の行列閉路を四つの位相で検算した。
+**古典例の行列閉路。** 四つの位相で有限検算した。これは再編前の確認範囲であり、今回の計算の再実行とは区別する。
 
-**S1–S6の確認（2026-11-24）。** 指定型の主要定理と依存証明の照合は上の定理別索引にまとめた。Artin–Zhang原著、Weyl研究稿、v7、十二矢分類稿を本文と照合し、先行する体上の四層分類・相対mutationと、Cの指定相対族の全比較、表示慣性と標準頂点のfiberとの比較を文献ノートに記録した。TeX・BibTeX・組版設定が保存版 `32c0782` と同一であることを確認し、そのrevisionを展開した二つのクリーン環境でLuaLaTeXを再実行した。全411頁の描画、抽出テキスト、正規化PDF・SyncTeXの比較結果は既掲の保存版記録と完全に一致し、両SyncTeXのgzip検査も通過した。ソース検査と論文Cの数学検算を再実行し、p.108の描画を目視確認した。既存の旧式フォントコマンドの警告が一件ある。監査は指定された比較と参照文献に対するものである。
+**指定型の一次資料照合。** 指定型の主要定理と依存証明の照合は上の定理別索引にまとめた。Artin–Zhang原著、Weyl研究稿、v7、十二矢分類稿を本文と照合し、先行する体上の四層分類・相対mutationと、Cの指定相対族の全比較、表示慣性と標準頂点のfiberとの比較を文献ノートに記録した。監査は指定された比較と参照文献に対するものである。
 
 **未公刊三稿への引用を外した本文版（2026-11-24）。** `3a57b9b` では [A1226]・[SYN26]・[W1226] への参照と書誌項目を除いた。四層の辞書は系 `cor:qa-avatar-four-stratum-dictionary` にまとめ、曲線型の有限窓、二mass消去、負断面の三つの場合の正則性、二古典型、全整数展開からの逆構成を本文の証明で結んだ。相対再埋め込みと並進は、支持の消滅、垂直成分のTor、評価の閉埋め込み、テンソルの合成から本文で定める。三稿の過去の照合記録は文献ノートにある。
-
-二つのクリーンなアーカイブに `SOURCE_DATE_EPOCH=1795466294 FORCE_SOURCE_DATE=1 TZ=UTC` と共通TeXツリーを指定し、全411頁の描画、抽出テキスト、正規化PDF・SyncTeXが一致した。SHA-256は抽出テキスト `1a70a6b704109bea03bcea1716548f5ef7929bdbe25e6a3f859aa8745b2c88b2`、正規化PDF `d6bf92c1dbc7b710ae90b80a100ba05ce32042197d601c20567dc4c255fda1e6`、正規化SyncTeX `e2a461314d8da20d7356309b15a1be80d6ae58f14f5968d934fde5f7e55572b8`。ソース検査、Cの数学検算、両SyncTeXのgzip検査は通過した。最終PDFとBibTeX出力に三参照はなく、最終ログでは旧式フォントコマンドの警告一件が残る。
-
-主原稿の改名を含む `96a4a5a` を取り込んだ後も、二つのクリーンビルドで411頁の描画、抽出テキスト、正規化PDF・SyncTeXが一致した。SHA-256は順に抽出テキスト `2d5cf27ee0699f29966a3e960c439ed61c5e24a00352310d43814758cade2595`、正規化PDF `05bc35c79d81117a83910c20ca8df4b5b7e52207a2ac80caa69dcdb81a7db93b`、正規化SyncTeX `1359eb00801be8476118d9796e571b3bf6ba17339584f5d470e08e3a9a863fc6`。最終PDFとBibTeX出力で三参照の不在を再確認し、ソース検査およびCの数学検算を再実行した。

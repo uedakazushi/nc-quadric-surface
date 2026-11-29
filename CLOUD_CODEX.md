@@ -85,10 +85,10 @@ python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-avatar.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-good-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-spectral.tex
-python3 scripts/paper_references.py --update
+python3 scripts/paper_references.py
 ```
 
-次に上の五つの `build` をもう一度実行し、`python3 scripts/paper_references.py` で新しいauxの実番号と照合する。別稿へラベルを新設・移管して同梱表では初回組版ができないときだけ、`python3 scripts/paper_references.py --update --bootstrap` で仮表を作る。この `--bootstrap` は組版を可能にするだけであり、正常な最終検査はこの仮表を受け付けない。番号がなお変わった場合は通常の `--update` と再組版を反復して一致させる。
+番号表が一致すれば再現は終了する。定理番号を変更して不一致となった場合は `python3 scripts/paper_references.py --update` を実行し、上の五つの `build` と番号照合をもう一度実行する。別稿へラベルを新設・移管して同梱表では初回組版ができないときだけ、`python3 scripts/paper_references.py --update --bootstrap` で仮表を作る。この `--bootstrap` は組版を可能にするだけであり、正常な最終検査はこの仮表を受け付けない。番号がなお変わった場合は通常の `--update` と再組版を反復して一致させる。
 
 出力先は`build/`の同名PDFと`.synctex.gz`。参照未解決・文字欠落・はみ出し等は修正し、表示に影響する変更はPDFの該当頁を確認する。既知の限定的な環境警告を区別しても、ログ全体を無視しない。VS Codeの設定検査、レシピ相当コマンド、UIの実操作も別の確認である。
 

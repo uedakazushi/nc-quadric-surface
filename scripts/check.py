@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / "papers/nc-quadric-surface.tex"
 TEX_PACKAGES = (
     "ltjsarticle.cls", "luatexja.sty", "amsmath.sty", "amssymb.sty", "amsthm.sty",
-    "mathtools.sty", "geometry.sty", "booktabs.sty", "enumitem.sty", "hyperref.sty", "fix-cm.sty",
+    "mathtools.sty", "geometry.sty", "booktabs.sty", "enumitem.sty", "needspace.sty", "hyperref.sty", "fix-cm.sty",
     "mathrsfs.sty", "tabularx.sty", "array.sty",
 )
 DISCLAIMER = "PASS covers only the stated checks; it does not certify proofs, novelty or complete H2 classification."
