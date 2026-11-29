@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v1.75
+% 日本語 LuaLaTeX。2026-11-29 / v1.76
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc で指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -47,13 +47,13 @@
 \DeclareMathOperator{\length}{length}
 \title{構造対象を指定した非可換二次曲面：\\平方根と二次 AS 正則表示の忘却}
 \author{}
-\date{2026年11月29日\quad v1.75}
+\date{2026年11月29日\quad v1.76}
 
 \input{shared/paper-reference-numbers}
 \begin{document}
 \maketitle
 \begin{abstract}
-構造対象 $\OO$ のみを指定した強い非可換二次曲面
+標数零の代数閉体上で、構造対象 $\OO$ のみを指定した強い非可換二次曲面
 $(\cC,\OO)$ を pointed exact 同値で分類する。
 $\OO$ は Gabriel--Krull 商で rank-one torsion-free exceptional とし、
 反 Serre 関手の exact ample な平方根と、その軌道環の
@@ -125,6 +125,24 @@ Van den Bergh \cite{VdB2011} を入力とするが、
 命題~\ref{prop:first-orbit-object} が、反 Serre Hilbert 多項式と例外性から
 rank one torsion-free な最初の軌道対象を圏内で一意に定めるため、
 この既知の関係式を平方根の選択によらない二行列判定に使える。
+
+\paragraph{分類データの使い方}
+cubic 側の入力は曲線そのものの同型類だけではなく、
+三つの直線束を持つ許容四つ組 $(C,L_0,L_1,L_2)$ である。
+その三次関係から四生成元の七次元二次関係空間
+$K\subset k^4\otimes k^4$ を作る。
+二つの入力 $K,K'$ を比較する際には
+\[
+ (g\otimes h)K=K',\qquad(h\otimes g)K=K',
+ \qquad g,h\in\operatorname{GL}_4(k)
+\]
+の可解性を調べればよい。これは126本の双線形式と行列式の非消滅条件であり、
+全ての平方根や自己同値を先に列挙する必要はない。
+noncubic 側では、二つの被約二点集合の非順序対を用いる。
+二対の一致、一点共有、四点相異を区別し、最後の場合だけ
+$\lambda\in k\setminus\{0,1\}$ を $\lambda\sim\lambda^{-1}$ で割る。
+従ってこの分類は同値類を判定する有限のデータを与えるが、
+cubic 側の少数の幾何学的正規形や各対象の全自己同値群を列挙するものではない。
 
 \subsection{五稿の分担と体上分類の範囲}
 

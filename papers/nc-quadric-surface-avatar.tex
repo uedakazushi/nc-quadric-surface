@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v5.0
+% 日本語 LuaLaTeX。2026-11-29 / v5.1
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -57,7 +57,7 @@
 \title{有限窓からの非可換二次曲面の再構成：\\
   相対AS代数・avatar・重み付きQPの比較}
 \author{}
-\date{2026年11月29日\quad v5.0}
+\date{2026年11月29日\quad v5.1}
 \input{shared/paper-reference-numbers}
 \begin{document}
 \maketitle
@@ -290,10 +290,39 @@ spectral対応をAS/avatar/QPの無条件な同値として解釈しない。
 
 $\kk$ は標数零の代数閉体とする。
 族は $\kk$ 上局所有限型スキームの fppf site 上で考え、非被約基底を含む。
+本稿で忘却先となる強い $H_2$ の対象は、構造対象だけを指定した
+$(\mathcal C,\OO)$ である。体上では $\mathcal C$ は noetherian Abel 圏で、
+$D^b(\mathcal C)$ は Hom 有限かつ Serre 関手 $S$ を持ち、
+$\OO$ は Gabriel--Krull 商の意味で rank one torsion-free かつ exceptional とする。
+さらに、\emph{同じ}完全自己同値 $s$ について
+\[
+ \begin{gathered}
+ s^2\simeq S^{-1}[2],\qquad (\OO,s)\text{ は AZ ample},\\
+ \bigoplus_{n\ge0}\Hom(\OO,s^n\OO)\simeq A/(g)
+ \end{gathered}
+\]
+となるものの存在を要求する。ここで $A$ は左右 noetherian な二次 Koszul
+AS正則環で、極小解消型は $(1,4,6,4,1)$、$g\in A_2$ は左右正則正規である。
+この同型は全切断環の同型であり、$g$ の中心性は課さない。
+$s$、根同型、$A$、$g$ は最終標識には含めない
+\cite[\PaperRef{A}{def:h2}]{QuadricIntrinsic2026}。
+相対版ではさらに基底上の平坦性、compact対象、相対Serre条件、
+Abel圏の module-object 基底変更を用いる
+\cite[\PaperRef{B}{def:relative-h2}]{QuadricModuli2026}。
+従って以下の「任意基底変更」は、内在的heartについてはこの相対site内の
+基底変更を意味し、幾何fiberだけの $H_2$ 条件で代用しない。
+
 矢の積は合成順で、$ab$ は先に $b$、次に $a$ を通る道である。
 有限 foundation は四つの順序付き頂点を保持し、
 右加群規約に対応する導来同値と標準 heart の exact 同値を区別する。
 基底上の係数を消去に使う条件は可逆性であり、単に零でないことではない。
+
+証明をたどる際には、有限foundationの幾何fiber条件、全整数AS完成、
+相対tailsのheart認識の順を保つ。
+論文Bの有限認識と論文Dの四交差条件は最初の段階を担い、
+本稿の系~\ref{cor:qa-explicit-h2-atlas-square-as}が全次数の解消と左右Noether性を与え、
+定理~\ref{thm:qa-all-relative-square-as-heart}が任意の双対線束を持つ族へ運ぶ。
+後続のspectral双対化はこの証明経路の入力ではない。
 
 \input{quiver-avatar/qp_presentations}
 \input{quiver-avatar/foundation_charts}

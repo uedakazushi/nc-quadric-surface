@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示 — nc-quadric-surface
 
-2026-11-29 / v1.81。
+2026-11-29 / v1.82。
 
 ## Cloud Codexの継続実行
 
@@ -77,5 +77,5 @@ cotangent表示群oid上のMorita比較と本文で証明したCY構造の一般
 - N^DM→A¹は任意底変更と両立する粗モジュライだがgoodではなく、慣性は非proper。全H2には粗モジュライ代数空間がない。一致類の共通étale商近傍の局所良モジュライと、Dで三半不変式から構成した全H2の準射影的good moduliを区別し、両者の局所比較を明示する。
 - 他repoは必要な一次資料として参照する。`nc-cubic-classification` の完全分類定理を本repoの既知入力にしない。Serre根についての一般研究は `categorical-fano-index`、tensor/quadruple分類は確認済み文献と役割を区別する。
 - 無標識課題の結論は対角の非準コンパクト性とする。非準分離な代数スタックの存在や有限型性そのものを排除したと書かない。分類射の幾何点判定は両方向を要求し、集合論的な同型類ファイバーと2-fiber、自然同型を持つ2圏と通常の1-stackを区別する。
-- Bの定理28.12の局所閉性と、元の関係式座標での消去を区別する。慣性開は全canonical点を含み、その外には四次のHilbert関数が違う点がある。
+- Bの `thm:polarization-inertia-open`（`papers/moduli/h2_smooth_atlas.tex`）の局所閉性と、元の関係式座標での消去を区別する。慣性開は全canonical点を含み、その外には四次のHilbert関数が違う点がある。
 - 次の着手先は研究方針の優先課題。有限次数の計算だけでAS正則性・smoothness・全次数正則性・全対象の被覆を証明したと報告しない。

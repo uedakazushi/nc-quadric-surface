@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v0.1
+% 日本語 LuaLaTeX。2026-11-29 / v0.2
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -58,7 +58,7 @@
 \title{非可換二次曲面の良モジュライとruling分岐：\\
   有限square表示、不変式、noncubic境界}
 \author{}
-\date{2026年11月29日\quad v0.1}
+\date{2026年11月29日\quad v0.2}
 \input{shared/paper-reference-numbers}
 \begin{document}
 \maketitle
@@ -66,7 +66,7 @@
 構造対象だけを指定した非可換二次曲面の相対スタックについて、
 noncubic境界を含む準射影的良モジュライ空間を構成し、その不変式と幾何を記述する。
 内在的な二つのrulingを選んだ族の有限foundation認識を入力とし、
-二つの四次正方行列から真正な族を検出する四つのkernel条件を与える。
+二つの $4\times4$ 行列から真正な族を検出する四つのkernel条件を与える。
 共通指標を持つ半不変式でこの開を飽和被覆し、
 全半不変式環から良モジュライを $\mathbb P(2,2,3,4)$ の明示開として表す。
 順序を忘れる有限二重射は、二次Veronese座標で
@@ -113,7 +113,7 @@ Serre関手 $S$ に対して
  B(\mathcal C,\mathcal O,s)\simeq A/(g)
 \]
 を満たすexact自己同値 $s$ とAS正則被覆が存在する。
-ここで $A$ はquadratic Koszul AS-regular型 $(1,4,6,4,1)$、
+ここで $A$ は左右Noetherianなquadratic Koszul AS-regular型 $(1,4,6,4,1)$、
 $g\in A_2$ は左右正則正規元であり、中心性を無条件に課さない。
 この存在条件と、相対族・射の定義は論文Bの規約に従う。
 任意の素朴な圏の族がこれらの公理を満たすと主張するものではない。
@@ -128,7 +128,9 @@ $g\in A_2$ は左右正則正規元であり、中心性を無条件に課さな
 頂点を $0,1,2,3$ とすると、非対角Homは順に
 $H_{01}=A,H_{02}=B,H_{13}=C,H_{23}=D,H_{03}=W$ であり、
 中間二頂点は直交する。積は $f,g$ のみで決まる。
-二つの随伴が部分束の包含となる開を $V_\square\subset\mathbb A^{32}$、
+二つの随伴写像
+$A\to C^\vee\otimes W$ と $B\to D^\vee\otimes W$
+が部分束の包含となる開を $V_\square\subset\mathbb A^{32}$、
 さらに $f\oplus g$ が全射となる開を $V_\square^{\mathrm{gen}}$ と書く。
 基底変更群と、そのうち頂点スカラーから来る部分群を
 \[
@@ -144,6 +146,14 @@ $H_{01}=A,H_{02}=B,H_{13}=C,H_{23}=D,H_{03}=W$ であり、
  G=G_\square/K_\square,\qquad H=G\rtimes S_2
 \]
 と置く。$S_2$ は二つの中間頂点と二つの積を交換する。
+用いる線形化は
+\[
+ \chi_0(g_A,g_B,g_C,g_D,g_W)
+   =\frac{\det g_W}
+          {\det g_A\det g_B\det g_C\det g_D}
+\]
+である。この指標は $K_\square$ 上自明で $S_2$ 不変なので、
+$G$ と $H$ の双方に定まる。
 
 論文Bの\cite[\PaperRef{B}{thm:qa-global-two-ruling-etale-cover}]{QuadricModuli2026}、
 \cite[\PaperRef{B}{thm:qa-intrinsic-h2-open-in-foundation-stack}]{QuadricModuli2026}、
@@ -182,6 +192,18 @@ separatedな準射影schemeへの良モジュライ射
  R_H=k[A_2,B_2,C_3,D_4],\quad C_3=X_3+Y_3.
 \]
 添字が $\chi_0$ に関する次数であり、$S_2$ は $X_3,Y_3$ を交換する。
+生成元は二つのGram形式の行列式pencilから具体的に得られる。
+Segre形式の行列を $J$、$F=\det f$、$G_0=\det g$ とし、
+\[
+ \det(ufJf^{\mathrm t}+vgJg^{\mathrm t})
+   =F^2u^4+I_1u^3v+I_2u^2v^2+I_3uv^3+G_0^2v^4
+\]
+と書けば、
+\[
+ (A_2,B_2,X_3,Y_3,D_4)
+   =(FG_0,I_2,FI_3,G_0I_1,I_1I_3)
+\]
+である。
 従って $M$ は $\mathbb P(2,2,3,4)$ の明示開となる。
 \end{theorem}
 \begin{proof}[証明の所在]
@@ -307,8 +329,10 @@ Mori--Okawa--Ueda \cite[Theorem 1.1]{MOU2019} の関係式・幾何データの
 必要な相対認識をBの定理として指定する。
 
 不変式環の計算では、直交群の第一基本定理と、
-二対称形式pencilの係数が全不変式環を生成する既知結果
-\cite[\S4.2]{BhargavaGrossWang2015}を使う。
+二対称形式pencilの係数が全不変式環を自由生成する既知結果
+\cite[\S4.2, Theorem 6の直前]{BhargavaGrossWang2015}を使う。
+ここで必要なのは退化pencilを含む環全体の記述であり、
+同節の正則半単純軌道だけの分類とは区別する。
 本稿で行うのは、二積に付随する向きの情報を残した上で、
 共通指標に釣り合う半群を抽出し、ruling交換の不変部分を取り、
 真正な $H_2$ 開をその $\operatorname{Proj}$ に位置付けることである。

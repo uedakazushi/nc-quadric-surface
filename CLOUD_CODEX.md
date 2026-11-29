@@ -1,6 +1,6 @@
 # Cloud Codexで公表候補版まで進める
 
-2026-11-29 / v0.31。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
+2026-11-29 / v0.32。研究目的は [00_research_plan.md](00_research_plan.md)、恒常的な実行規則は [AGENTS.md](AGENTS.md)、完成条件・課題・現在の判定は [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) が正本。本書は環境・継続・検証・保存の手引きであり、数学的な課題表を複製しない。
 
 ## 起動時の依頼文
 
@@ -75,12 +75,11 @@ Cloudの再利用環境を整えるときは、接続するrepoと既存の公�
 | `python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex` | 指定稿のLuaLaTeX、最終ログ、PDF・SyncTeX。目視確認は含まない。 |
 | `python3 scripts/check.py all --manuscript papers/nc-quadric-surface-moduli.tex` | 指定稿のsources、通常math suite、build。必要に応じて`--only`で計算を限定する。 |
 
-五稿の本文再編後の最初の確認は、次の順に実行する。番号表に `PROVISIONAL` がある間は、原稿間の印刷番号を検証済みとしない。
+同梱の番号表を用いた五稿の再現は、次の順に実行する。番号表に `PROVISIONAL` がある間は、原稿間の印刷番号を検証済みとしない。
 
 ```sh
 python3 scripts/check.py doctor --strict
 python3 scripts/check.py papers
-python3 scripts/paper_references.py --update --bootstrap
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-moduli.tex
 python3 scripts/check.py build --manuscript papers/nc-quadric-surface-avatar.tex
@@ -89,7 +88,7 @@ python3 scripts/check.py build --manuscript papers/nc-quadric-surface-spectral.t
 python3 scripts/paper_references.py --update
 ```
 
-次に上の五つの `build` をもう一度実行し、`python3 scripts/paper_references.py` で新しいauxの実番号と照合する。初回の `--bootstrap` は組版用の仮表を作るだけであり、正常な最終検査はこの仮表を受け付けない。番号がなお変わった場合は通常の `--update` と再組版を反復して一致させる。
+次に上の五つの `build` をもう一度実行し、`python3 scripts/paper_references.py` で新しいauxの実番号と照合する。別稿へラベルを新設・移管して同梱表では初回組版ができないときだけ、`python3 scripts/paper_references.py --update --bootstrap` で仮表を作る。この `--bootstrap` は組版を可能にするだけであり、正常な最終検査はこの仮表を受け付けない。番号がなお変わった場合は通常の `--update` と再組版を反復して一致させる。
 
 出力先は`build/`の同名PDFと`.synctex.gz`。参照未解決・文字欠落・はみ出し等は修正し、表示に影響する変更はPDFの該当頁を確認する。既知の限定的な環境警告を区別しても、ログ全体を無視しない。VS Codeの設定検査、レシピ相当コマンド、UIの実操作も別の確認である。
 

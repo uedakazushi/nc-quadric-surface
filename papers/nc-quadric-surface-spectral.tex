@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v0.1
+% 日本語 LuaLaTeX。2026-11-29 / v0.2
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -57,7 +57,7 @@
 \title{非可換二次曲面のspectral双対化とFricke境界：\\
   相対gerbe、延長障害、二次自己双対層}
 \author{}
-\date{2026年11月29日\quad v0.1}
+\date{2026年11月29日\quad v0.2}
 \input{shared/paper-reference-numbers}
 \begin{document}
 \maketitle
@@ -68,7 +68,8 @@
 $\chi\mapsto\chi/(\chi-1)$ を持ち上げる自然な射を構成し、
 順序付き標的への射が二次線束を分類する $\mu_2$-gerbe となることを示す。
 さらに一般慣性の中心へのGalois作用を比較し、
-この粗対合を覆うどの射も一般点で表現可能にならないことを証明する。
+smoothな二形式表示stackの自己射でこの粗対合を覆うものは、
+いずれも一般点で表現可能にならないことを証明する。
 
 二根対が一根を共有する場合と一致する場合には、
 双対化の出力を構造対象付き $H_2$ 曲面の族へ延長できない。
@@ -107,7 +108,10 @@ ruling交換の半周期torsor、OU四重射とのKummer比較も記述する。
 \subsection{二根対、二曲線、構造対象}
 
 基礎体 $k$ は標数零とする。幾何同型類と慣性の具体形を述べる際は
-$k$ を代数閉とし、相対構成では任意の $k$-schemeを底とする。
+$k$ を代数閉とする。二形式、有限被覆、二次積付き層の表示stackは
+任意の $k$-schemeを底として構成し、任意基底変更と両立する。
+内在的な相対Abel圏としての解釈では、論文IIの局所有限型siteと
+同稿で定めた基底変更を用いる。この二つの適用範囲を区別する。
 $W=k^2$ とし、二つのsquarefree二次形式の空間を
 \[
  P=\{(f_1,f_2)\in k[u,v]_2^2:\Delta(f_1)\Delta(f_2)\ne0\}
@@ -282,6 +286,30 @@ $\OO$ の直像の一致、準連接層の直像の完全性を示す。
 \cite[Remark~4.4]{AlperGoodModuli2013}の意味の良モジュライ射であり、
 代数空間を標的とする通常の良モジュライと区別する。
 順序を忘れた標的への射には、同じ $\OO$ 直像の主張を適用しない。
+
+このため、本稿では同じ入力表示から出る次の三つの射を区別する。
+いずれも対象だけでなく同型を保つが、保持するデータとfiberが異なる。
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.23\textwidth}XX@{}}
+\toprule
+射 & 保持・構成するもの & 同型とfiberの性質\\
+\midrule
+元の二次データの包含 &
+$(C_q,M_C,\mu)$ をそのまま $\mathfrak T_{\mathrm{bal}}$ へ送る &
+全忠実な開埋込み。二形式がともにsquarefreeな開を像とする。\\
+順序付きspectral射 $\mathscr D^{\mathrm{ord}}$ &
+二つのinvolutionの商から新しい順序付き根対を作る &
+smooth域で $\mu_2$-gerbe。$M_C$ の符号自己同型を忘れる。\\
+境界延長 $\overline{\mathscr D}^{\mathrm{ord}}$ &
+同じspectral射を順序付きTF標的の開 $\mathfrak U$ へ延ばす &
+線束境界上の全 $2$-fiberは $[\{ab=0\}/\Gm]$。一致点では慣性核が $\Gm$ となる。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+第一の開埋込みは元の二次データを保持する射であり、
+第二の双対化とは異なる。第三の射の特殊像は
+第一の開埋込みの像の外にある。
 
 \subsection{二つの代表例と境界模型}
 

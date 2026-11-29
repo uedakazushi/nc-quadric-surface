@@ -4,15 +4,15 @@
 
 O-marked 非可換二次曲面の分類、内在的モジュライ、AS/avatar/QP再構成、良モジュライ、spectral/Fricke境界。
 
-2026-11-29 / v1.89。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
+2026-11-29 / v1.90。GitHub main が正本。最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。[research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) は共同研究の入口。
 
 ## Cloud Codexの開始点
 
-公表単位は五稿 A–E（I–V）。[公表工程表](PUBLICATION_ROADMAP.md) D1–D6を五稿について確認し、研究価値の最大化を最優先に編集・必要な研究・再現を進める。現在は五稿への本文再編中であり、新構成の参照・組版・保存を完了判定するまでは公表候補版完成としない。[起動・再現手順](CLOUD_CODEX.md)は同じrepoのルートから使える。
+公表単位は五稿 A–E（I–V）。[公表工程表](PUBLICATION_ROADMAP.md) D1–D6を五稿について確認し、研究価値の最大化を最優先に編集・必要な研究・再現を進める。五稿への本文再編と指定経路の証明・一次資料点検を完了し、mainへ統合した。最終組版・原稿間の実番号・表示の確認を継続している。[起動・再現手順](CLOUD_CODEX.md)は同じrepoのルートから使える。
 
 ## 到達点と次の課題
 
-体上の全pointed exact分類、相対Abel族と全Isom、有限窓からのAS/heart復元、全H2の良モジュライ、spectral相対射と境界障害には原稿上の証明がある。これらを、分類・相対モジュライ・表示再構成・商幾何・spectral境界の五つの問いへ再配置する。数学的な追加主張と、既存証明の移管・依存整理は区別する。
+体上の全pointed exact分類、相対Abel族と全Isom、有限窓からのAS/heart復元、全H2の良モジュライ、spectral相対射と境界障害には原稿上の証明がある。これらを、分類・相対モジュライ・表示再構成・商幾何・spectral境界の五つの問いへ再配置した。数学的な追加主張と、既存証明の移管・依存整理は区別する。
 
 ## 公表用原稿
 
@@ -44,7 +44,6 @@ bash scripts/bootstrap.sh
 python3 scripts/check.py doctor --strict
 python3 scripts/check.py papers
 python3 scripts/check.py math
-python3 scripts/paper_references.py --update --bootstrap
 latexmk papers/nc-quadric-surface.tex
 latexmk papers/nc-quadric-surface-moduli.tex
 latexmk papers/nc-quadric-surface-avatar.tex

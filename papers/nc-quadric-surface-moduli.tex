@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v0.48
+% 日本語 LuaLaTeX。2026-11-29 / v0.49
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc で指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -49,13 +49,13 @@
 \DeclareMathOperator{\length}{length}
 \title{構造対象付き非可換二次曲面の内在的モジュライ：\\代数性と noncubic 境界}
 \author{}
-\date{2026年11月29日\quad v0.48}
+\date{2026年11月29日\quad v0.49}
 
 \input{shared/paper-reference-numbers}
 \begin{document}
 \maketitle
 \begin{abstract}
-構造対象 $\mathcal O$ のみを指定した強い非可換二次曲面の
+標数零の代数閉体上で、構造対象 $\mathcal O$ のみを指定した強い非可換二次曲面の
 内在的な相対モジュライを考える。反 Serre の適合平方根と
 正則正規二次切断を持つ AS4 被覆は局所存在条件であり、
 対象の追加標識にはしない。
@@ -92,7 +92,8 @@ $(\mathcal C,\OO)$の分類を入力に、構造対象$\OO$だけを保持する
 標識には加えない。一般のNoetherian基底上で同じ素朴なAbel公理を
 課した関手との一致は、局所有限型site上の主結果とは別問題である。
 
-第一の主結果は定理~\ref{thm:global-h2-smooth-finite-type} と
+第一の主結果は定理~\ref{thm:global-h2-smooth-finite-type}、
+命題~\ref{prop:global-h2-irreducible} と
 系~\ref{cor:global-xas-smooth-scheme} である。
 $\HHstack$は有限型・smooth・既約・純次元三のArtinスタックであり、
 対角はaffine有限表示、そのframed実現$X_{\mathrm{as}}$は
@@ -142,8 +143,7 @@ DM開の粗モジュライと全$\HHstack$の粗モジュライ代数空間の�
 good moduliが三次元でsmoothであることは、
 $\HHstack$のZariski開全体へのgood moduliの降下を意味しない。
 全$\HHstack$の準射影的good moduliは、本稿の相対開認識を入力とする
-論文D\cite{QuadricGoodModuli2026}の
-\cite[\PaperRef{D}{thm:qa-global-h2-quasiprojective-good-moduli}]{QuadricGoodModuli2026}で、
+論文D\cite[\PaperRef{D}{thm:qa-global-h2-quasiprojective-good-moduli}]{QuadricGoodModuli2026}で、
 明示半不変式の飽和被覆から構成される。
 
 第三に、定理~\ref{thm:unmarked-diagonal} は構造対象を忘れる際の障害を与える。
@@ -160,6 +160,27 @@ $\HHstack$のZariski開全体へのgood moduliの降下を意味しない。
 rulingを選んだ相対族を有限foundationの実現可能開に同定し、
 順序を忘れた内在的スタックをその交換作用の商として回復する。
 この認識は幾何点の対応だけでなく、全Isomと相対変形を比較する。
+さらに定理~\ref{thm:qa-square-normal-foundation-stack-equivalence}は、
+階数二十四のnormal foundationを、二つの中間項が直交する
+階数十六のsquare foundationへ、核・余核と相対mutationによって移す。
+後者は四つの階数二の束 $A,B,C,D$ と階数四の束 $W$ の間の二つの積
+\[
+ C\otimes A\longrightarrow W,\qquad D\otimes B\longrightarrow W
+\]
+だけで表される。従ってある不変開部分
+$V_{\square,\mathcal H}\subset V_\square\subset\mathbb A^{32}$ に対して
+\[
+ \mathfrak H_2\simeq
+ \left[V_{\square,\mathcal H}\Big/
+ \left(\left(((\operatorname{GL}_2)^4\times\operatorname{GL}_4)
+             /\mathbb G_m^3\right)\rtimes S_2\right)\right].
+\]
+ここで $S_2$ は二つの中間頂点を交換する。
+本稿ではこの実現可能開の存在と相対同値を証明する。
+$V_\square$ の全点を二次曲面とみなすものではなく、
+その開部分を切り出す具体的な多項式とgood moduliの構成は論文Dの対象である。
+ruling被覆がスタック上で有限エタールであることと、
+good moduli上の忘却射に分岐があることも区別する。
 
 五稿のうち、論文A\cite{QuadricIntrinsic2026}は体上の分類を与える。
 本稿Bが相対族と有限foundationとの橋渡しを担い、
@@ -224,6 +245,19 @@ $\delta$ を非捩れ、$\eta\notin\mathbb Z\delta$ と取ると、
 この商を取った後にも可算無限個が残る
 （定理~\ref{thm:elliptic-marking-lattice-fiber}）。
 この事実が定理~\ref{thm:unmarked-diagonal} に必要な入力である。
+
+\subsection{証明の構成}
+最初に定義~\ref{def:relative-h2}で相対対象と許す基底を固定し、
+命題~\ref{prop:relative-h2-stack-recognition}で反Serre関係式による
+全Isomとfppf降下を証明する。この段階では像の代数性を仮定しない。
+次にcubic・noncubicの実際の族と指定同型の持上げを構成し、
+定理~\ref{thm:global-h2-smooth-finite-type}で有限型smooth atlasを得る。
+境界の相対比較はこのatlasを使い、
+定理~\ref{thm:noncubic-intrinsic-presentation-equivalence}で二形式表示を回復する。
+最後に第~\ref{sec:moduli-finite-foundation-recognition}節で
+有限foundationへの開埋込を示し、
+第~\ref{sec:moduli-square-foundation-stack}節で二積の線形表示へ移す。
+有限表示による認識をatlasの存在の証明へ逆に用いない。
 
 \input{moduli/relative_definitions}
 \input{moduli/relative_koszul}

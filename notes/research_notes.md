@@ -1,6 +1,6 @@
 # 現行研究ノート：O-marked 非可換 quadric
 
-2026-11-29 / v1.86（五稿A–E）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は現在有効な知識と再開点を記す。以下の既存の証明読解・計算結果は記載された照合時点の根拠であり、五稿再編時の再実行ではない。五稿化後の実施範囲は「公表に向けた編集と再現」を参照する。
+2026-11-29 / v1.87（五稿A–E）。最初に [研究方針](../00_research_plan.md) を読む。体上分類の証明は [論文A](../papers/nc-quadric-surface.tex)、移管済みの相対理論の証明は [論文B](../papers/nc-quadric-surface-moduli.tex)、文献確認の正本は [文献比較](literature.md)。本書は現在有効な知識と再開点を記す。以下の既存の証明読解・計算結果は記載された照合時点の根拠であり、五稿再編時の再実行ではない。五稿化後の実施範囲は「公表に向けた編集と再現」を参照する。
 
 ## 関係式座標での反Serre偏極の認識
 
@@ -38,13 +38,19 @@ $$
 
 ## 公表に向けた編集と再現
 
-**現在の検証対象は五稿A–E。** A v1.75、B v0.48、C v5.0、D/E v0.1の本文移管・序論編集・引用先更新を行う。共通基礎をBへ、AS/avatar/QP再構成をCへ、良モジュライとrulingをDへ、spectral/FrickeをEへ置く。各稿の責任と入力は[依存表](#論文の責任範囲と検証を要する依存)に記す。
+**現行の対象は五稿A–E。** A v1.76、B v0.49、C v5.1、D/E v0.2。共通基礎をBへ、AS/avatar/QP再構成をCへ、良モジュライとrulingをDへ、spectral/FrickeをEへ置いた。各稿の入力は[依存表](#論文の責任範囲と検証を要する依存)を正本とする。
 
-**今回の確認と制約。** 移管担当は元の定理・補題・系・証明環境と安定ラベルの欠落・重複を照合した。途中で実行環境がunavailableとなったため、以後はGitHub connectorで原稿と全inputを取得し、JavaScriptによる所有・参照・文献・リンク検査と通常保存を行う。Python checkerの五稿対応を編集したが、停止後のPython実行、五稿のLuaLaTeX・SyncTeX・PDF表示は未実行。番号表は再組版前の暫定状態を明示し、これを五稿のD5充足としない。
+**内容の保持。** 再編前main `b801044` と五稿化 `a2991db` の全TeXを照合し、元の1,700ラベルがすべて残り、新構成は1,715ラベルである。定理・命題・補題・系・定義・例は減っておらず、新序論の定理と証明が各2件増えた。旧混在節 `git_comparison.tex` の120ラベルはBに11、Dに77、Eに32が一度ずつ存在する。同節の46 proof blockも保持され、参照表記・空白の正規化後34件は同一、12件は所属・参照の小変更であった。これは内容保持の検査であり、全証明の数学的認証ではない。
 
-**引き継ぐ根拠。** 再編前の[本文・検証記録](https://github.com/uedakazushi/nc-quadric-surface/commit/b801044f0eb741c959c8f36711cd0a9392857a8e)には、全61計算、指定範囲の証明読解・一次照合、三稿の参照・組版・表示の確認がある。数学的式と計算コードを変更しない移管では、その計算結果を入力の根拠として保持する。今回同じ計算を再実行したという意味ではなく、新しい頁・定理番号・組版を保証しない。
+**2026-11-29の重点読解と編集。** Aの軌道対象認識・有限二行列判定、Bのruling降下・有限foundation開埋込・square/normal比較、Cの有限End/pointing・AS完成・heart、Dの四交差条件・共通指標の飽和・半群と長さ四fiber、Eのgerbe・一般慣性・balanced TF逆構成・境界chartを担当を分けて読解した。この指定範囲では新たな重大欠落・反例を見つけていない。Aの余核消滅は既存の漸近Ext消滅と豊富性から直接示し、Bの解決済み比較の古い未解決説明を訂正した。Cでは強いH2と相対site、DではReynolds作用素による不変idealの降下、Eでは表示stackの適用範囲と三種類の射・全2-fiberを明確にした。全頁の独立数学監査、一次資料の網羅的再検証、新規性確定ではない。
 
-**環境が使えるときの最初の処理。** 最新mainを取得し、`bash scripts/bootstrap.sh --with-tex` と `python3 scripts/check.py doctor --strict` で依存を確認する。続いて全稿のsources、初回五稿build、`python3 scripts/paper_references.py --update`、再組版と番号照合、変更頁・代表頁の表示を行う。完成条件と実行コマンドは[工程表](../PUBLICATION_ROADMAP.md)と[Cloud手引き](../CLOUD_CODEX.md)を正本とする。環境不足を数学的未解決と混同せず、未実行検証を済んだと報告しない。
+**一次資料。** Bで使うStacksの有限étale降下（Tag 0BLY）とétale普遍単射の開埋込（Tag 05W5）、Dで使うBGW §4.2の全不変式環の主張、Alper刊行版Proposition 7.9・Theorems 13.2, 13.6、OU Theorem 1.1を本文で再照合した。全不変式環と正則半単純軌道の結果を区別し、適用する表現・符号・標数を確認した。[文献ノート](literature.md)に出典と範囲を記す。
+
+**計算。** 今回は `verify_quadric`、`verify_global_h2_pencil_invariants`、`verify_global_h2_ruling_discriminant`、`verify_noncubic_polarization_coordinates` の4本と、`verify_spectral_atkin_lehner`、`verify_noncubic_pointed_end` の2本を実行しPASSした。最後の有限End検算は非交差・一根共有・一致の三つの有理係数例、次数2以下に限る。再編前の全61計算の確認記録は入力の根拠として保持し、今回の全再実行とはしない。相対stackの同値・全次数正則性は計算だけから結論しない。
+
+**組版・表示。** 五稿のsource graph、所有ラベル、引用・相対リンク、300箇所の原稿間参照はPython checkerでPASS。最終LuaLaTeX・SyncTeX、番号表の実番号への更新と再組版、代表頁の表示を継続する。ホストのTeX検索DBとRSFS mapが欠けているため、今回の組版は検証用のローカルTeX木・font mapを用いる。リポジトリの標準依存や設定へ一時パスを追加せず、通常のLuaTeX-jaを含むTeX Live/MacTeXでの再現手順を維持する。
+
+**保存と次の判定。** 五稿化branchはmainへfast-forward統合し、remoteでmainだけになったことを確認した。最終組版・番号・表示の実測をこの節へ反映して通常保存し、その保存内容に基づいて共同研究hubを更新する。完成条件と再現コマンドは[工程表](../PUBLICATION_ROADMAP.md)と[Cloud手引き](../CLOUD_CODEX.md)を参照する。
 
 ## 可換二次曲面と古典ポテンシャルの四重射
 
@@ -2531,7 +2537,7 @@ X_asはsmooth83次元、対応するX3の接次元は84である。余分な方�
 | A/B/C→Eの相対spectralと境界 | A/Bのnoncubic分類・全Isom・境界閉性と、Cの指定pointing・有限End比較を入力にする。粗Fricke対合を覆う相対射・gerbe・一般非表現可能性、H2への非延長、balanced二次自己双対TF標的への大域延長をEで証明。全H2の三次元good moduliはこの中核の必須入力ではない。 |
 | D→Eの限定的OU比較 | Dが既存cubic GIT、二ruling、短い点曲線・Hodge符号・二捩れ解釈を所有。EはOU四重射のPicard/Kummer比較と半周期torsorの相違を扱う。D本文の証明からEへ戻る依存を作らず、案内・応用の引用と区別する。 |
 
-単純なファイル移動では、有限recognitionと全AS完成、pointed有限Endとisogeny、OU不変式とKummer比較が混在していた。これらを定理・証明単位で分ける。安定ラベルは保持し、別稿への参照は同梱の番号表から印刷する。所有・参照の機械検査は数学的な循環の不存在や新規性の証明ではなく、この表と実際の証明を読む必要がある。
+単純なファイル移動では、有限recognitionと全AS完成、pointed有限Endとisogeny、OU不変式とKummer比較が混在していた。これらを定理・証明単位で分けた。安定ラベルは保持し、別稿への参照は同梱の番号表から印刷する。所有・参照の機械検査は数学的な循環の不存在や新規性の証明ではなく、この表と実際の証明を読む必要がある。
 
 **残る強化課題。** 一般PGL9枠での四直線配置の回収、cubic横断偏極方程式、特殊fiberの法表現による別証明は任意の発展である。既存の中心結果に必要な仮定や証明を、これらの任意課題へ付け替えない。
 

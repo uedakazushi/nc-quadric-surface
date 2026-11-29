@@ -58,16 +58,16 @@ Van den Bergh [arXiv v3](https://arxiv.org/pdf/0807.3753v3) Theorem 5.5.10 は�
 
 ## 二対称形式pencilの不変式定理（Dの明示good moduliの入力）
 
-Bhargava–Gross–Wang, *Arithmetic invariant theory II: Pure inner forms and obstructions to the existence of orbits*, in *Representations of Reductive Groups*, Progress in Mathematics **312** (2015), pp. 139–171, §4.2, DOI [10.1007/978-3-319-23443-4_5](https://doi.org/10.1007/978-3-319-23443-4_5), [著者版PDF](https://www.math.uwaterloo.ca/~x46wang/Papers/AIT2.pdf), arXiv:1310.7689。2026-11-29に一次著者版の印字pp.13–14、§4.2の冒頭を再照合した。標数は2でなく、SL_nによる二つの対称形式の全不変式環が、determinant pencilのn+1係数で自由生成される。この環の主張と、同節Theorem 6の正則半単純fiberの単一軌道性を区別する。Cは標数零・n=4を使い、双対表現との差を逆転置で吸収する。
+Bhargava–Gross–Wang, *Arithmetic invariant theory II: Pure inner forms and obstructions to the existence of orbits*, in *Representations of Reductive Groups*, Progress in Mathematics **312** (2015), pp. 139–171, §4.2, DOI [10.1007/978-3-319-23443-4_5](https://doi.org/10.1007/978-3-319-23443-4_5), [著者版PDF](https://www.math.uwaterloo.ca/~x46wang/Papers/AIT2.pdf), arXiv:1310.7689。2026-11-29に一次著者版（表紙日付2014-12-10）の印字pp.13–14、§4.2の冒頭を再照合した。標数は2でなく、SL_nによる二つの対称形式の全不変式環が、determinant pencilのn+1係数で自由生成される。この環の主張と、同節Theorem 6の正則半単純fiberの単一軌道性を区別する。Dは標数零・n=4を使い、双対表現との差を逆転置で吸収する。n=4でdiscriminantの符号は1であり、pencilの第二変数の符号変更は生成性を変えない。
 
-SO4の第一基本定理から二つの行列をGram二形式へ移し、共通指標χ0の釣合い条件を抽出してordered五生成一関係とunordered四生成を得る部分は [DのGram pencil節](../papers/good-moduli/global_h2_invariant_hull.tex) に証明がある。2026-11-29の指定範囲の点検では、この半群表示・交換作用・同一指標による飽和と一次入力の適用を確認した。全相対heart認識の再監査は含めない。
+SO4の第一基本定理から二つの行列をGram二形式へ移し、共通指標χ0の釣合い条件を抽出してordered五生成一関係とunordered四生成を得る部分は [DのGram pencil節](../papers/good-moduli/global_h2_invariant_hull.tex) に証明がある。二つの向き付き行列式の関係による剰余については、Reynolds作用素で関係idealの不変部分を計算している。2026-11-29の指定範囲の点検では、この剰余・半群表示・交換作用・同一指標による飽和と一次入力の適用を確認した。全相対heart認識の再監査は含めない。
 
 [Ruling射の節](../papers/good-moduli/global_h2_ruling_discriminant.tex) の二次Veronese、分岐二成分、唯一の非平坦点の長さ4のfiber、中央開の横断A1型は、この環から本稿内で直接導く幾何的帰結である。古典的不変式定理の新発見とも、これらの帰結について網羅的な新規性確認が済んだとも主張しない。
 
-各項目に資料確認日を記す。2026-11-29（日本時間）、v2.19。現行五論文A–Eに対応する一次資料比較。
+各項目に資料確認日を記す。2026-11-29（日本時間）、v2.20。現行五論文A–Eに対応する一次資料比較。
 以下で「確認」は記載箇所の本文・仮定の照合を意味し、外部論文の全証明を独立に再検証したという意味ではない。
 
-## C v4.68の全相対比較で使う一次文献
+## Cの全相対比較で使う一次文献
 
 2026-11-23に Van den Bergh [arXiv:0807.3753v3](https://arxiv.org/pdf/0807.3753v3) Theorem 5.5.10 の本文を読み直した。定理は体上の分類を同型だけを射とする圏の同値として記す。linear型を含む。Cで新たに扱う向き付き二次式・非平坦点表示・全添字の線束と非被約底の同型層は、同定理の体上の主張と区別した。
 
@@ -83,9 +83,9 @@ OACU刊行版の[本文](https://doi.org/10.1017/nmj.2025.10067) Theorem 7.3も�
 
 ## 全H2の共通線形化と大域良モジュライ
 
-Alper, *Good moduli spaces for Artin stacks*, 刊行版の [本文](https://www.numdam.org/article/AIF_2013__63_6_2349_0.pdf) Proposition7.9（印字pp.2379–2380）、Theorem13.2（p.2399）、Theorem13.6（p.2400）を一次確認した。Affineな線型簡約群商の良モジュライ、共通部分の飽和性による貼合せ、線形化からの準射影GIT商が既知入力である。CはSegreの左右kernel条件をP=det、Q=e3(JMᵗJM)へまとめ、指標χ0=detW/(detA detB detC detD)の同じ24乗を持つ三半不変式を構成する。比による飽和性を直接示すことで全H2の準射影的good moduliを得る。一般GITの存在定理を新規な原理とはせず、全H2への具体的適用と範囲を区別する。3本が半不変環を生成すること、全semistable locusとの一致、射影性やsmooth性は未主張。包括的新規性は未確認。
+Alper, *Good moduli spaces for Artin stacks*, 刊行版の [本文](https://www.numdam.org/article/AIF_2013__63_6_2349_0.pdf) Proposition7.9（印字pp.2379–2380）、Theorem13.2（p.2399）、Theorem13.6（p.2400）を2026-11-29に再照合した。Affineな線型簡約群商の良モジュライ、共通部分の飽和性による貼合せ、線形化からの準射影GIT商が既知入力である。DはSegreの左右kernel条件をP=det、Q=e3(JMᵗJM)へまとめ、指標χ0=detW/(detA detB detC detD)の同じ24乗を持つ三半不変式を構成する。比による飽和性を直接示すことで全H2の準射影的good moduliを得る。一般GITの存在定理を新規な原理とはせず、全H2への具体的適用と範囲を区別する。3本が半不変環を生成すること、全semistable locusとの一致、射影性やsmooth性は未主張。包括的新規性は未確認。
 
-全H2良モジュライの閉境界にはAlper Lemma4.14（印字p.2367）のclosed-image good moduliと、直像の完全性を用いる。境界符号線束の直像零・normalなgood image・一致点のnonCartesianな引戻しは現行Bのruling交換と法表現を入力にCで証明する。
+全H2良モジュライの閉境界にはAlper Lemma4.14（印字p.2367）のclosed-image good moduliと、直像の完全性を用いる。境界符号線束の直像零・normalなgood image・一致点のnonCartesianな引戻しは現行Bのruling交換と法表現を入力にDで証明する。
 
 OU2014 [arXiv:1403.0713](https://arxiv.org/pdf/1403.0713) §3 (3.9)–(3.16),(3.19) の k[f2,f4,g4,f6]（通常次数2,4,4,6）を一次確認した。Cubic gaugeのχ0次数は通常次数の半分となるためP(1,2,2,3)のgeometric開と良モジュライを同定する。既存重み付き射影商を新結果とせず、adj(T)の交差縮約による次数12・18の二式と、全H2の大域線形化との一致を本稿の具体化とする。同本文(3.17)のstability主張やstack birationalityの表現はこの適用には用いない。
 
@@ -99,7 +99,7 @@ Okawa–Ueda, *Marked Artin–Schelter surfaces of del Pezzo types*, [arXiv:2508
 
 ## 全H2開の明示式と通常代数の降下
 
-Van den Bergh, *Non-commutative quadrics*, [arXiv:0807.3753v3](https://arxiv.org/pdf/0807.3753v3), Definition5.3.1、Lemma5.3.3、Theorem5.5.10（印字pp.13–14,20）を一次再確認した。Geometric quintupleの隣接二因子縮約条件とcubic分類にはlinearな古典型も含まれる。Cの新定理は二積の随伴行列による四交差条件へ移し、両rank3壁も直接認識して全H2開を20式以内で記述する。既存のcubic開の存在そのものと区別し、この具体化の包括的新規性は未確認である。
+Van den Bergh, *Non-commutative quadrics*, [arXiv:0807.3753v3](https://arxiv.org/pdf/0807.3753v3), Definition5.3.1、Lemma5.3.3、Theorem5.5.10（印字pp.13–14,20）を一次再確認した。Geometric quintupleの隣接二因子縮約条件とcubic分類にはlinearな古典型も含まれる。Dの有限明示判定は二積の随伴行列による四交差条件へ移し、両rank3壁も直接認識して全H2開を20式以内で記述する。既存のcubic開の存在そのものと区別し、この具体化の包括的新規性は未確認である。
 
 Lieblich, *Moduli of twisted sheaves*, Duke Math.J.138(1)(2007),23–118、[arXiv:math/0411337v2](https://arxiv.org/pdf/math/0411337v2) Lemma2.1.1.13は慣性自明な層の降下を述べる（番号はこの版）。同著者 *Twisted sheaves and the period-index problem*, Compositio144(1)(2008),1–31、[DOI](https://doi.org/10.1112/S0010437X07003144) の刊行本文 Lemma3.1.1.7とProposition3.1.2.1を確認した。Hom/tensorの重みの相殺とtwisted bundleのEndがAzumayaになる原理は既知であり、rank81構成の新原理とはしない。後者のperiod–index同値には節のintegral Noetherian仮定があるため任意底へ外挿しない。
 
