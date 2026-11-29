@@ -1,0 +1,381 @@
+% 日本語 LuaLaTeX。2026-11-29 / v0.1
+% エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6> rsfs5 <6-8> rsfs7 <8-> rsfs10}{}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  hypertexnames=false,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={非可換二次曲面の良モジュライとruling分岐}}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{problem}[theorem]{問題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\kk}{k}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\HH}{\mathcal H_2}
+\newcommand{\HHstack}{\mathfrak H_2}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\coh}{coh}
+\DeclareMathOperator{\qgr}{qgr}
+\DeclareMathOperator{\Qgr}{Qgr}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Supp}{Supp}
+
+\title{非可換二次曲面の良モジュライとruling分岐：\\
+  有限square表示、不変式、noncubic境界}
+\author{}
+\date{2026年11月29日\quad v0.1}
+\input{shared/paper-reference-numbers}
+\begin{document}
+\maketitle
+\begin{abstract}
+構造対象だけを指定した非可換二次曲面の相対スタックについて、
+noncubic境界を含む準射影的良モジュライ空間を構成し、その不変式と幾何を記述する。
+内在的な二つのrulingを選んだ族の有限foundation認識を入力とし、
+二つの四次正方行列から真正な族を検出する四つのkernel条件を与える。
+共通指標を持つ半不変式でこの開を飽和被覆し、
+全半不変式環から良モジュライを $\mathbb P(2,2,3,4)$ の明示開として表す。
+順序を忘れる有限二重射は、二次Veronese座標で
+$v^2=e(e-4ad)$ と書ける。二つの分岐因子、唯一の非平坦点と長さ四のfiber、
+noncubic閉像、階数境界の正規化および二つの孤立商特異点を決定する。
+cubic開を既存の四量子ビットGITと比較し、
+二つのchartの貼合せと、全域から既存商への収縮射を記述する。
+楕円開では二分岐因子を二捩れ条件と慣性群に対応させる。
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+\label{sec:gm-introduction}
+
+構造対象 $\mathcal O$ を持つ非可換二次曲面では、
+graded環、cubic $\mathbb Z$-代数、四因子tensorなどの表示を変えても、
+同じpointed Abel圏が得られることがある。
+族のモジュライを理解するには、表示の商と圏の同型を結び、
+その比較が階数低下や自己同値の増大の下でどう振る舞うかを調べる必要がある。
+本稿は、内在的な相対スタックの有限表示を出発点として、
+全域の良モジュライ空間、その境界、rulingを忘れる射を具体的に記述する。
+
+対象の体上分類は論文A、相対族の定義・全同型の降下と有限foundation認識は
+論文Bを入力とする
+\cite{QuadricIntrinsic2026,QuadricModuli2026}。
+本稿で固定する対象は $(\mathcal C,\mathcal O)$ だけであり、
+Serre平方根、その平方の同型、AS正則被覆、切断式は標識に加えない。
+二つのrulingのどちらを選ぶかを保持したスタックを
+$\mathfrak H_2^{\mathrm{rul}}$、それを忘れたものを $\mathfrak H_2$ と書く。
+前者から後者への射は全域で表現可能な有限エタール二重被覆である。
+それに対して、本稿で構成する良モジュライ間の射は分岐し、
+一つの点で平坦性を失う。この差を、表示に残る慣性と明示環の双方から説明する。
+
+\subsection{対象と有限認識の入力}
+
+基礎体 $k$ は標数零の代数閉体とする。
+相対族は $k$ 上局所有限型スキームの fppf site 上で考え、非被約基底を含む。
+$\mathfrak H_2$ は論文Bの相対公理を満たすpointed Abel族のスタックである。
+その幾何fiberでは $\mathcal O$ がrank one torsion-freeかつexceptionalであり、
+Serre関手 $S$ に対して
+\[
+ s^2\simeq S^{-1}[2],\qquad
+ (\mathcal O,s)\text{ が Artin--Zhang ample},\qquad
+ B(\mathcal C,\mathcal O,s)\simeq A/(g)
+\]
+を満たすexact自己同値 $s$ とAS正則被覆が存在する。
+ここで $A$ はquadratic Koszul AS-regular型 $(1,4,6,4,1)$、
+$g\in A_2$ は左右正則正規元であり、中心性を無条件に課さない。
+この存在条件と、相対族・射の定義は論文Bの規約に従う。
+任意の素朴な圏の族がこれらの公理を満たすと主張するものではない。
+
+用いる有限認識を明示する。
+四つの階数二の束 $A,B,C,D$、階数四の束 $W$ と二つの積
+\[
+ f:C\otimes A\longrightarrow W,\qquad
+ g:D\otimes B\longrightarrow W
+\]
+から階数十六の四頂点square代数を作る。
+頂点を $0,1,2,3$ とすると、非対角Homは順に
+$H_{01}=A,H_{02}=B,H_{13}=C,H_{23}=D,H_{03}=W$ であり、
+中間二頂点は直交する。積は $f,g$ のみで決まる。
+二つの随伴が部分束の包含となる開を $V_\square\subset\mathbb A^{32}$、
+さらに $f\oplus g$ が全射となる開を $V_\square^{\mathrm{gen}}$ と書く。
+基底変更群と、そのうち頂点スカラーから来る部分群を
+\[
+ G_\square=\operatorname{GL}_2^4\times\operatorname{GL}_4,\qquad
+ K_\square=
+ \left\{\left(\lambda_1,\lambda_2,
+   \lambda_3/\lambda_1,\lambda_3/\lambda_2,\lambda_3\right)\right\}
+ \simeq\mathbb G_m^3
+\]
+とする。各成分は対応する束のスカラー行列を表す。
+頂点スカラーを剛体化し、
+\[
+ G=G_\square/K_\square,\qquad H=G\rtimes S_2
+\]
+と置く。$S_2$ は二つの中間頂点と二つの積を交換する。
+
+論文Bの定理~\ref{thm:qa-global-two-ruling-etale-cover}、
+定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}、
+定理~\ref{thm:qa-square-normal-foundation-stack-equivalence}により、
+$\mathfrak H_2^{\mathrm{rul}}$ は $[V_\square/G]$ のある不変開
+$\mathfrak S_{\HH}$ と同値であり、
+$\mathfrak H_2\simeq[\mathfrak S_{\HH}/S_2]$ である。
+この入力は全相対Isomと基底変更を含む。
+本稿はこの未知の開を明示式で認識し、その飽和商を求める。
+この段階に指定AS型・QPの全表示分類やspectral対応は必要ない。
+
+\subsection{三つの中心結果}
+\label{subsec:gm-main-results}
+
+\begin{theorem}[全域の良モジュライと不変式の表示]
+\label{thm:gm-main-good-moduli}
+二積の随伴行列から作る交差縮約 $M_f,M_g$ に対し、
+それぞれと転置のkernelがSegre二次曲面を避ける四条件を課す。
+その開 $V_{\mathrm{cross}}\subset\mathbb A^{32}$ は
+$V_\square^{\mathrm{gen}}$ に含まれ、
+\[
+ [V_{\mathrm{cross}}/G]\simeq\mathfrak H_2^{\mathrm{rul}},
+ \qquad [V_{\mathrm{cross}}/H]\simeq\mathfrak H_2
+\]
+が全相対groupoidについて成立する。
+この開は一つの指標 $\chi_0$ の半不変式による飽和開であり、
+separatedな準射影schemeへの良モジュライ射
+\[
+ \mathfrak H_2^{\mathrm{rul}}\longrightarrow M^{\mathrm{rul}},
+ \qquad \mathfrak H_2\longrightarrow M
+\]
+を持つ。対応する全半不変式環は
+\[
+ R_G=
+ \frac{k[A_2,B_2,X_3,Y_3,D_4]}{(X_3Y_3-A_2D_4)},\qquad
+ R_H=k[A_2,B_2,C_3,D_4],\quad C_3=X_3+Y_3.
+\]
+添字が $\chi_0$ に関する次数であり、$S_2$ は $X_3,Y_3$ を交換する。
+従って $M$ は $\mathbb P(2,2,3,4)$ の明示開となる。
+\end{theorem}
+\begin{proof}[証明の所在]
+有限開の必要十分条件は定理~\ref{thm:qa-square-explicit-h2-open}、
+同指標の飽和被覆は命題~\ref{prop:qa-h2-common-character-saturated-cover}、
+良モジュライの構成は定理~\ref{thm:qa-global-h2-quasiprojective-good-moduli}、
+全環は定理~\ref{thm:qa-global-h2-full-semiinvariant-ring}で証明する。
+\end{proof}
+
+この主定理では、単に不変な開を簡約群で割るだけでは足りない。
+共通指標の半不変式によって、各affine quotientの重なりが
+良モジュライ側の開の逆像となることを確認する。
+一方が可逆なcubic chartだけでなく、両積が階数三となるnoncubicも
+同じ飽和被覆に含まれる。
+
+\begin{theorem}[Ruling忘却の分岐と非平坦fiber]
+\label{thm:gm-main-ruling-geometry}
+$a=A_2,b=B_2,d=D_4,e=C_3^2$ と置き、
+二次Veroneseの次数を半分にする。
+良モジュライ間の射 $q:M^{\mathrm{rul}}\to M$ は、
+\[
+ \operatorname{Proj}
+ \frac{k[a,b,d,e,v]}{(v^2-e(e-4ad))}
+ \longrightarrow\mathbb P(1,1,2,3),
+ \qquad \deg(a,b,d,e,v)=(1,1,2,3,3)
+\]
+の開 $M$ への制限である。
+これは次数二の関数体拡大における標的の正規化であり、
+$p_d=[0:0:1:0]$ 以外で有限平坦である。
+その範囲の分岐因子は $e=0$ と $e-4ad=0$ の二成分からなる。
+$p_d$ のfiberは
+\[
+ \operatorname{Spec}
+ k[\epsilon_1,\epsilon_2,\epsilon_3]/
+       (\epsilon_i\epsilon_j:1\le i,j\le3)
+\]
+で、長さは四である。
+\end{theorem}
+\begin{proof}[証明の所在]
+命題~\ref{prop:qa-ruling-veronese-double-cover}、
+命題~\ref{prop:qa-ruling-branch-and-nonflat-fiber}による。
+\end{proof}
+
+ここで $\mathbb P(2,2,3,4)\simeq\mathbb P(1,1,2,3)$ は
+$\operatorname{Proj}$ schemeの同型であり、
+重み付き射影スタックの同型ではない。
+affine coneの二次方程式だけを見た判別式では、
+$\operatorname{Proj}$ に現れる二つ目の分岐成分を捉えられない。
+また、スタック上のruling選択は依然として有限エタール二重被覆である。
+その良モジュライ像の分岐と非平坦性を区別することが本定理の要点である。
+
+第三の中心結果は、cubic開と既存GITとの比較である。
+命題~\ref{prop:qa-global-cubic-four-qubit-good-moduli}は、
+片方の積を可逆にしたchartの良モジュライを、
+既知の $\mathbb P(2,4,4,6)$ のgeometric開に同定する。
+命題~\ref{prop:qa-cubic-weighted-inversion-gluing}は二chartの重なりを
+重み付き逆行列写像で記述する。
+定理~\ref{thm:qa-global-two-ou-morphisms}では、随伴tensorによって
+全 $M^{\mathrm{rul}}$ から既存の商への二つの射を構成する。
+これらはnoncubic閉曲線を一点へ収縮するので、
+全内在的モジュライをcubic商の開として同一視する射ではない。
+
+\subsection{境界と代表例}
+
+noncubicの閉像は中央affine chartに入り、
+\[
+ \overline N=V_+(A_2,C_3)\cap D_+(D_4)\simeq\mathbb A^1_\chi,
+ \qquad \chi=\frac{B_2^2}{4D_4}
+\]
+となる。これにより、論文Bの二形式の不変量が全域商の座標に接続される。
+閉像とその逆像は区別する必要があり、
+命題~\ref{prop:qa-noncubic-good-image-noncartesian}は
+一致根対の点で逆像に厚みが残ることを示す。
+階数境界の正規化についても、
+スタックの二枝が良モジュライでどう同一視されるかを
+命題~\ref{prop:qa-global-closed-boundary-good-images}と
+系~\ref{cor:qa-rank-divisor-good-image-normal}で調べる。
+
+良モジュライ $M$ の特異点は
+$\tfrac13(1,1,2)$ 型と $\tfrac12(1,1,1)$ 型の二点だけである
+（系~\ref{cor:qa-global-h2-two-quotient-singularities}）。
+後者が上の $p_d$、すなわち $\chi=0$ のnoncubic点である。
+他方、両積が可逆な開は
+\[
+ M^{44}\simeq
+ \mathbb A^3_{b,s,v}\setminus V(s-2v,\ v-4b+8)
+\]
+となり、一本の直線を除いたaffine三次元空間である
+（系~\ref{cor:qa-both-invertible-good-moduli-affine-open}）。
+これらは、表示の階数境界と商空間の特異点とが異なる情報であることを示す。
+
+滑らかな正則半単純楕円開では、
+二つの分岐成分を異なる二捩れ条件に対応させる。
+$\eta=[L_1]-[L_0]$、$\delta_E=[L_2]-[L_0]$ とすると、
+$e=0$ は $2(\eta-\delta_E)=0$、
+$e-4ad=0$ は $2\delta_E=0$ に対応する。
+一方だけが成立する一般点のpointed慣性群はそれぞれ
+$C_4\times C_2$、$C_2^3$ となる
+（命題~\ref{prop:qa-global-ruling-branch-torsion-dictionary}）。
+二捩れの両条件の交点と局所粗分岐は
+定理~\ref{thm:qa-ou-double-torsion-intersection-local-model}で扱う。
+この楕円解釈には本文で明記する許容性・正則半単純性を課し、
+全退化型に拡大して主張しない。
+
+\subsection{先行研究との差と証明の範囲}
+
+Okawa--Ueda \cite[Theorem 1.1, \S3, (3.11)--(3.19), \S5]{OU2014} は、
+quintupleのcompact GIT商 $\mathbb P(2,4,4,6)$、
+conifold potentialの商 $\mathbb P(1,2,3,4)$ と、
+後者から前者への有限四重射を与えた。
+本稿はこれらの商や次数四そのものを新結果としない。
+既存の対象が固定した表示を分類するのに対し、
+本稿の $M$ は、構造対象だけを保つ内在的な相対スタックから得る
+良モジュライである。二つのcubic chartの比較に加え、
+両階数三のnoncubicを含む全域の商と、その境界の像を扱う。
+
+geometric quintupleからの逆構成には
+Van den Bergh \cite[Definition 5.3.1, Lemma 5.3.3, Theorem 5.5.10]{VdB2011}
+を用いる。noncubicの逆構成と体上分類、および有限窓から
+全相対族と全Isomを回復する部分は論文A・Bに依存する。
+Mori--Okawa--Ueda \cite[Theorem 1.1]{MOU2019} の関係式・幾何データの
+双有理比較から全域の相対同値を推論せず、
+必要な相対認識をBの定理として指定する。
+
+不変式環の計算では、直交群の第一基本定理と、
+二対称形式pencilの係数が全不変式環を生成する既知結果
+\cite[\S4.2]{BhargavaGrossWang2015}を使う。
+本稿で行うのは、二積に付随する向きの情報を残した上で、
+共通指標に釣り合う半群を抽出し、ruling交換の不変部分を取り、
+真正な $H_2$ 開をその $\operatorname{Proj}$ に位置付けることである。
+良モジュライの一般理論は
+Alper \cite[Proposition 7.9, Theorems 13.2, 13.6]{AlperGoodModuli2013}
+に従い、ここでは適用に必要な飽和被覆を明示する。
+個々の既知不変式定理や、その帰結の包括的な文献上の新規性を
+本稿の証明だけから主張するものではない。
+
+良モジュライは、非同型対象でも軌道閉包が交わる場合にそれらを同一視する。
+従って本稿の存在定理は、
+論文Bの全 $\mathfrak H_2$ に対する粗モジュライ不存在と両立する。
+また本稿は、任意の有限foundation候補の実現可能性、
+任意のAS/QP表示との同値、全平方根・ambientを含む忘却fiberの分類を主張しない。
+指定AS・QP表示の相対比較は論文C
+\cite{QuiverAvatarModuli2026}、OU四重射のPicard根とspectral対応の相対比較は
+論文E \cite{QuadricSpectral2026}に置く。
+両稿は本稿の主定理の証明入力ではない。
+
+\subsection{構成と規約}
+
+第~\ref{sec:gm-finite-open}節で有限square開を認識し、
+第~\ref{sec:gm-good-quotients}節で共通線形化による商を構成する。
+第~\ref{sec:qa-git-comparison}節で既存cubic表示と比較し、
+第~\ref{sec:gm-global-invariants}節で全環、境界、ruling射を決定する。
+最後に第~\ref{sec:gm-elliptic-comparison}節で楕円型の慣性と
+二つの分岐因子の意味を記述する。
+右加群規約を採用し、有限窓の積は合成順、すなわち $ab$ は先に $b$、
+次に $a$ を通る道とする。基底上での消去には係数の可逆性を要求する。
+
+\section{有限squareによる真正な開の認識}
+\label{sec:gm-finite-open}
+有限squareスタック、normal foundationとの同値、
+$\mathfrak S_{\HH}$ の全相対開埋込は論文Bの
+定理~\ref{thm:qa-square-normal-foundation-stack-equivalence}と
+系~\ref{cor:qa-h2-square-foundation-open}に従う。
+以下ではその像を二積 $f,g$ の明示条件で認識する。
+\input{good-moduli/square_explicit_h2_open}
+\input{good-moduli/square_rank_boundary_geometry}
+
+\section{共通線形化と準射影的良モジュライ}
+\label{sec:gm-good-quotients}
+\input{good-moduli/global_h2_good_moduli}
+
+\input{good-moduli/cubic_presentation_setup}
+\input{good-moduli/global_h2_cubic_git_comparison}
+\input{good-moduli/cubic_geometric_open_invariants}
+\input{good-moduli/forgetting_fibers}
+\input{good-moduli/ou_finite_quotients}
+\input{good-moduli/relative_cubic_forgetting}
+\input{good-moduli/cubic_stack_comparison}
+
+\section{全不変式環、階数境界とruling二重射}
+\label{sec:gm-global-invariants}
+\input{good-moduli/global_good_moduli_boundary_images}
+\input{good-moduli/global_h2_invariant_hull}
+\input{good-moduli/global_h2_ruling_discriminant}
+\input{good-moduli/cubic_inversion_global_morphisms}
+
+\section{楕円型のruling交換と局所粗分岐}
+\label{sec:gm-elliptic-comparison}
+\input{good-moduli/elliptic_pencil_coordinates}
+\input{good-moduli/elliptic_ruling_branch}
+
+\section*{生成AIの利用}
+本稿の証明案の検討、計算コードの作成および文章の編集には ChatGPT を用いた。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

@@ -1,11 +1,11 @@
-% !TeX root = ../nc-quadric-surface-avatar.tex
-% 2026-11-23 / v4.21 / cubic chart の貼合せと全域のGIT比較。
+% !TeX root = ../nc-quadric-surface-good-moduli.tex
+% 2026-11-29 / v0.1。
 
 \subsection{二つのcubic chartの貼合せと重み付き逆行列写像}
 \label{subsec:qa-cubic-inversion-gluing}
 
 $\mathbb W=\mathbb P(1,2,2,3)$ の座標を
-$[e_1:e_2:d:e_3]$ とし，前項の geometric 開を
+$[e_1:e_2:d:e_3]$ とし，系~\ref{cor:qa-cubic-geometric-two-complement-curves}の geometric 開を
 $\Omega=\Omega_{\mathrm{geo}}=\mathbb W\setminus(C_0\cup C_1)$ と書く。
 この式で用いる補集合は underlying closed set である。
 二つの高次式が定める閉部分をその radical と取り違えない。
@@ -144,7 +144,7 @@ $a=e_1/\sqrt d$，$b=e_2/d$，$c=e_3/d^{3/2}$ である。
 商を取ると $(u-v)(u+v)=0$ となり，被約二成分の主張を得る。
 
 $e_1=e_3=0$ では $u=v=w=0$ である。
-この直線上で前項の二式は
+この直線上で命題~\ref{prop:qa-cubic-adjugate-explicit-invariants}の二式は
 $p_{\mathrm{adj}}=(2-b)/4$，$q_{\mathrm{adj}}=0$ となるから，
 geometric 開に残る条件は $b\ne2$ である。
 
@@ -248,7 +248,7 @@ $E_1^{(f)},E_2^{(f)},D^{(f)},E_3^{(f)}$ の指標は
 この四式が同時に零にならないことを確認する。
 $f$ が可逆なら
 $T_f=(\det f)f^{-1}g$ は geometric tensor の非零スカラー倍であり，
-前節の GIT 比較により semistable である。
+命題~\ref{prop:qa-global-cubic-four-qubit-good-moduli}の GIT 比較により semistable である。
 従ってその四つの基本不変式は同時に零にならない。
 
 $\operatorname{rk}f=3$ の場合には

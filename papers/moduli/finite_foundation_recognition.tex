@@ -1,0 +1,475 @@
+% !TeX root = ../nc-quadric-surface-moduli.tex
+% 2026-11-29 / v0.1。
+\section{二つのrulingと有限foundationによる相対認識}
+\label{sec:moduli-finite-foundation-recognition}
+
+本節では、内在的な二つの normal foundation の選択を有限エタール被覆として構成し、
+その有限 End 代数が、非被約基底を含む全相対族と全同型を認識することを示す。
+有限型 smooth atlas と反 Serre 環による相対復元を入力とする。
+
+\begin{proposition}[Artin変形上の二つの内在的rulingと相対mutation]
+\label{prop:qa-ou-formal-two-ruling-lifts}
+$k$を標数零の代数閉体、
+$y=(\mathcal C,\mathcal O)\in\HHstack(k)$を任意の点とし、
+本稿の二つのnormal foundationを
+$\mathcal E^X=(\mathcal O,X,M,Z)$、
+$\mathcal E^Y=(\mathcal O,Y,M,Z')$とする。
+$(A,\mathfrak m,k)$を局所Artin $k$-代数、
+$y_A=(\mathcal C_A,\mathcal O_A)$を
+$y$の指定還元同型付きflat pointed Abel変形とする。
+このとき以下が成立する。
+\begin{enumerate}
+\item それぞれのfull geometric helix、
+従って各四項normal foundationは、
+$\mathcal C_A$にflatに持ち上がり、
+指定還元同型の下でその同型類は一意である。
+二つの持上げは互いに同型でない。
+\item 各持上げのEnd代数は階数二十四のflat
+foundation代数であり、nilpotentな基底変更に整合する。
+それぞれから始まる有限表示は、
+相対normal foundationの開$U_0$に属する。
+\item 本稿の二短完全列による相対mutation
+$\tau$は、選んだ第一の持上げを第二の持上げに移す。
+この対応は任意の局所Artin基底変更と、
+pointed変形の同型に関する二者の置換と両立する。
+\end{enumerate}
+従って一方だけが cubic となる境界でも、
+\emph{両方のnormal foundationの選択}は
+Artin形式近傍で消失せず、形式的には二つの
+互いに異なる持上げを持つ。
+ただしこれは同型類の\emph{Artin局所}での
+命題であり、任意の有限型・非被約基底上に
+この二択を有限étale代数空間として代数化したこと、
+また$\mathfrak Q_{\mathrm{fnd}}\simeq\HHstack$という
+全相対群oid同値を証明したことを意味しない。
+\end{proposition}
+\begin{proof}
+二つのnormal foundationは本稿
+\cite[\PaperRef{B}{cor:two-intrinsic-foundations}]{QuadricModuli2026}
+により存在し、その第一項は同じ$\mathcal O$、
+第二項$X,Y$は互いに非同型である。
+本稿
+\cite[\PaperRef{B}{thm:artin-foundation-lift}]{QuadricModuli2026}
+を各full helixへ独立に適用すると、
+各項のflat noetherian持上げの同型類の一意性、
+四項tilting性、前向きHomの有限自由性と
+階数二十四のEnd代数が得られる。
+二つの持上げが同型なら還元後の$X,Y$も
+同型となるため矛盾する。
+任意の局所Artin基底変更への整合性は
+この一意性と同定されたflat Homから従う。
+
+本稿
+\cite[\PaperRef{B}{prop:ruling-involution-mutation},
+\PaperRef{B}{prop:relative-ruling-involution}]{QuadricModuli2026}
+は、全normal foundationで二つの評価写像の
+全射・部分束条件が成立し、そのkernel/cokernel
+構成が任意基底変更に整合して二つのrulingを交換する
+代数的対合$\tau$となることを証明している。
+したがって各Artin持上げにも$\tau$が定義される。
+$\tau(\mathcal E_A^X)$の還元は
+$\mathcal E^Y$なので、持上げの一意性によって
+$\mathcal E_A^Y$と同型である。
+同様に二度のmutationは恒等と整合する。
+任意のpointed変形同型は各normal helixを
+二つのいずれかへ移し、その還元に対応する
+選択は一意なので、形式的な二択の置換と両立する。
+以上はArtin形式変形に限った議論である。
+\end{proof}
+
+\begin{theorem}[内在的二ruling選択の大域有限étale二重被覆]
+\label{thm:qa-global-two-ruling-etale-cover}
+標数零の内在的有限型Artinスタック$\HHstack$に対し、
+二つのnormal ruling foundationのうち一方を選ぶ
+スタック$\mathfrak H_2^{\mathrm{rul}}$が存在し、
+\[
+ \pi_{\mathrm{rul}}:
+ \mathfrak H_2^{\mathrm{rul}}\longrightarrow\HHstack
+ \tag{Rul-2}\label{eq:qa-global-ruling-cover}
+\]
+は\emph{代数空間に表現可能な有限étale次数二}の射である。
+そのcanonical deck対合は二つのnormal foundationを交換し、
+\[
+ [\mathfrak H_2^{\mathrm{rul}}/S_2]
+       \xrightarrow{\ \sim\ }\HHstack
+ \tag{Rul-quot}\label{eq:qa-global-ruling-quotient}
+\]
+が\emph{全cubic/noncubic locusを含む
+Artinスタック上}で成立する。
+
+より具体的には、本稿の有限型smooth全射atlas
+$U\to\HHstack$を取ると、その各成分には
+相対full normal foundation
+$\mathcal E^X=(\mathcal O,X,M,Z)$があり、
+相対mutationで
+$\mathcal E^Y=(\mathcal O,Y,M,Z')$
+が得られる。
+被覆~\eqref{eq:qa-global-ruling-cover}の$U$への
+引戻しは、これら二つで標識された
+$U\amalg U\to U$と同型である。
+従って非被約な任意の基底変更に対しても
+局所的に二つの選択を与える。
+
+本定理ではまず内在的な二つのnormal foundationの
+選択被覆のみを構成する。
+さらにその有限foundation表示への開埋込と
+$\HHstack$の全相対商同型を示すには
+次の定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}
+で、幾何点の全同型と双対数上の反Serre環を比較する。
+\end{theorem}
+\begin{proof}
+本稿の
+\cite[\PaperRef{B}{thm:global-h2-smooth-finite-type},
+\PaperRef{B}{thm:cubic-smooth-open},
+\PaperRef{B}{cor:noncubic-effective-smooth-neighborhood}]{QuadricModuli2026}
+により、有限型のsmooth全射
+$q:U\to\HHstack$を、各成分上にflat compactな
+full normal geometric helixを持つように取れる。
+非cubic点では有限foundation表示のétale近傍から、
+cubic点では相対geometric quintupleと可換二次曲面の
+有効近傍から得る。
+各四項窓$\mathcal E^X$は基底変更に対して
+strong exceptionalで、相対$\RHom$は有限局所自由である。
+本稿
+\cite[\PaperRef{B}{prop:relative-ruling-involution},
+\PaperRef{B}{prop:ruling-involution-mutation}]{QuadricModuli2026}
+の二つのkernel/cokernelを取れば、
+非被約な任意底変更と可換に
+もう一方の$\mathcal E^Y=\tau\mathcal E^X$を得る。
+各幾何ファイバーでは
+\[
+ \RHom(X,X)=k[0],\quad
+ \RHom(X,Y)=\RHom(Y,X)=0,\quad
+ \RHom(Y,Y)=k[0]
+ \tag{Rul-orth}\label{eq:qa-ruling-relative-orthogonality}
+\]
+である。これは同論文
+\cite[\PaperRef{B}{prop:ruling-involution-mutation}]{QuadricModuli2026}
+のmutation計算により従う。
+
+smooth groupoid $R=U\times_{\HHstack}U
+\rightrightarrows U$を取る。
+$R$上には二つの相対pointed族の
+普遍exact同型$\varphi$がある。
+$p_1,p_2:R\to U$を射影とし、
+\[
+ P=\RHom_R(\varphi(p_1^*X),p_2^*X)
+\]
+という相対導来Hom複体を考える。
+$\HHstack$の相対perfect/smooth proper性と
+foundationのflat compact性により$P$はperfectで、
+任意の基底変更と可換である。
+各幾何点で$\varphi(X)$は二つの内在的rulingの
+どちらかに同型だから、
+式~\eqref{eq:qa-ruling-relative-orthogonality}より
+$P$の導来幾何fiberは$k[0]$または$0$である。
+perfect複体の局所自由性の判定から、
+$P$は$R$上で局所的に
+$\mathcal O_R[0]$または$0$と準同型であり、
+前者の座$R_{\mathrm{same}}$と
+後者の座$R_{\mathrm{swap}}$は
+互いに補な\emph{開かつ閉}の部分空間をなす。
+ここで「すべての幾何fiberでExtが零または$k$」
+という事実だけでなく、相対perfect性と
+\emph{導来}基底変更を使っている。
+
+従って二つのrulingに対する
+普遍pointed同型の作用は、代数的で局所定数な
+写像
+\[
+ c:R\longrightarrow S_2=\{1,\tau\}
+\]
+となる。合成と恒等に関するcocycle条件は、
+三重fiber積$U\times_{\HHstack}U
+\times_{\HHstack}U$の全幾何点での
+二択の置換から従う。
+等しい開閉部分空間の判定なので、
+この条件は非被約基底上にも成立する。
+
+自明な有限étale二重被覆$U\amalg U\to U$に
+$c$で与える$R$-descent datumを置く。
+有限étale射のfppf効果的降下
+（\href{https://stacks.math.columbia.edu/tag/0BLY}
+ {Stacks Project, Tag 0BLY, Lemma 95.6.1}）
+により、これは$\HHstack=[U/R]$上の
+代数空間に表現可能な有限étale次数二射
+$\pi_{\mathrm{rul}}$へ降下する。
+$U\amalg U$上の交換対合は$c$と可換だから
+canonicalな$S_2$作用として降下し、
+各幾何fiberに自由・推移的に作用する。
+よって$\pi_{\mathrm{rul}}$は$S_2$-torsorであり、
+その商スタックは$\HHstack$と同値である。
+
+この構成は選んだatlasや基底の選択に依存しない。
+実際、共通smooth細分上では、二つの選択が
+$\{X,Y\}$として内在的に特徴付けられ、
+上の開閉分解とcocycleが一意だからである。
+また二つの選択の個別の線型化・線束twistは
+ここでは標識に加えない。
+有限代数表示との比較では、次の定理で頂点スカラーを剛体化する。
+\end{proof}
+
+\begin{theorem}[内在的$H_2$の有限foundation表示スタックへの開埋込]
+\label{thm:qa-intrinsic-h2-open-in-foundation-stack}
+本稿
+\cite[\PaperRef{B}{prop:foundation-stack},
+\PaperRef{B}{prop:relative-ruling-involution}]{QuadricModuli2026}
+の有限型滑らかな表示スタックと代数的対合を
+\[
+ \mathfrak F_0=[U_0/(\mathcal G/K)],\qquad
+ \tau:\mathfrak F_0\xrightarrow{\sim}\mathfrak F_0,\qquad
+ \mathfrak Q_{\mathrm{fnd}}=[\mathfrak F_0/S_2]
+\]
+とする。すると定理~\ref{thm:qa-global-two-ruling-etale-cover}
+の内在的ruling選択被覆から、
+相対foundationのEnd代数を取る射
+\[
+ \Xi:\mathfrak H_2^{\mathrm{rul}}
+            \longrightarrow\mathfrak F_0
+ \tag{F-open}\label{eq:qa-h2-foundation-open}
+\]
+が自然に定まり、これは\emph{開埋込}である。
+像を$\mathfrak F_{\HH}\subset\mathfrak F_0$と置くと
+$\mathfrak F_{\HH}$は$\tau$-不変の有限型開部分スタックで、
+\[
+ \boxed{\quad
+   \mathfrak H_2^{\mathrm{rul}}
+       \simeq\mathfrak F_{\HH},\qquad
+   \HHstack\simeq[\mathfrak F_{\HH}/S_2]
+   \subset\mathfrak Q_{\mathrm{fnd}}.\quad}
+ \tag{F-H2}\label{eq:qa-full-intrinsic-foundation-open}
+\]
+従って\emph{非被約有限型基底を含む全相対groupoid}について、
+実現可能なnormal foundationのlocusは
+有限foundationスタックの開部分として代数化される。
+これは任意の$\mathfrak F_0$点が内在$H_2$対象である
+という主張ではない。
+また有限foundationの\emph{開}への同定であり、
+quintuple GIT compactificationへの大域的延長や
+全$\HHstack$のgood/coarse moduliの存在は含まない。
+\end{theorem}
+\begin{proof}
+\emph{(1) 射の構成と相対降下。}
+定理~\ref{thm:qa-global-two-ruling-etale-cover}の
+atlas $U\to\HHstack$上で一方のnormal foundationを
+選び、四項窓
+$\mathcal E=(\mathcal O,E_1,M,E_3)$の
+relative End代数$\Lambda_{\mathcal E}$を取る。
+本稿の相対Hom計算は、頂点を保持して
+$\Lambda_{\mathcal E}$を階数二十四の有限局所自由な
+foundation代数と同定し、その二写像は
+$U_0$の全射・部分束条件を満たす。
+Hom束を局所自明化した上で得る
+$U\to U_0$は、基底変更を
+$\mathcal G/K$で割れば
+$U\to\mathfrak F_0$を与える。
+
+二つのchartのpointed exact同型が選んだ
+rulingを保つ重なりで、対応する二つの項を $E,E'$ とする。
+$P=\mathbf R\operatorname{Hom}(E,E')$ は perfect で、各導来幾何
+fiber は $k(\bar s)[0]$ である。従って $P$ は次数零の線束である。
+評価 $E\otimes P\to E'$ は各幾何 fiber で同型であり、その cone は
+compact なので、局所 Morita 表示で導来 Nakayama を適用すると零となる。
+これをfppf局所で自明化して得るEnd代数の同型は、
+各対象の比較同型の単元倍だけ曖昧である。
+その曖昧さは頂点スカラー共役の
+$K\simeq\Gm^3$であり、
+$\mathcal G/K$商では消える。
+三重重なりでの差も$K$に属するため
+一意な合成整合性を持つ。
+従って選択被覆上で射$\Xi$が降下する。
+本稿の相対mutationはEnd代数と
+底変更に自然なので
+\[
+ \Xi\circ\tau_{\mathrm{rul}}
+   \simeq\tau_{\mathrm{fnd}}\circ\Xi
+\]
+はcoherentに成立する。
+
+\emph{(2) 幾何点の射と一次変形。}
+まず任意の $k$ 値対象を考える。開性の判定には後で有限型スキームの
+atlas の閉点を用いる。本稿
+\cite[\PaperRef{B}{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+の全充満な関手を、指定した ruling を保つ射に制限すると、
+$\Xi(k)$ は全充満である。ここで有限代数の同型は頂点を固定し、
+各項の比較同型の変更による頂点スカラーは既に剛体化されている。
+
+$y\in\mathfrak H_2^{\mathrm{rul}}(k)$ とし、
+$D=k[\epsilon]/(\epsilon^2)$ とする。
+指定閉 fiber を持つ $y$ の一次変形のうち、その有限 foundation が
+$\Xi(y)_D$ と指定閉 fiber 上恒等で同型になるものを取る。
+この変形が自明であることを示す。
+smooth atlas の閉点での lift は $D$ 上に持ち上がるので、
+四つの foundation 項を実際に選べる。
+$D$ 上の Hom 束には枠が取れ、剛体化された有限窓の同型を
+線形な頂点保存代数同型に持ち上げられる。
+実際この持上げは $K\simeq\Gm^3$ の torsor であり、
+$\operatorname{Pic}(D)=0$ である。還元で残る頂点スカラーも
+$D^\times\to k^\times$ の全射性により調整できる。
+
+本稿
+\cite[\PaperRef{B}{prop:relative-h2-antiserre-reconstruction}]{QuadricModuli2026}
+により、二族の coherent heart を反 Serre 環から復元する。
+同環の Artin 変形に関する
+\cite[\PaperRef{B}{prop:artin-relations-flat-abelian}]{QuadricModuli2026}
+を適用すると、これらは $D$ 上の flat Abel 変形となる。
+同論文\cite[\PaperRef{B}{thm:artin-foundation-lift}(2)--(4)]{QuadricModuli2026}
+により、各族の実際の四項和は compact tilting generator で、
+その compact 圏は相対 End 代数の perfect 圏に同値である。
+従って上の頂点保存代数同型はこれらの間に Morita 同値を与え、
+標準射影 $e_0\Lambda$ に対応する両構造対象を同定する。
+相対 Serre 双対の表現対象の一意性により、この同値は
+$t=S^{-1}[2]$ と自然に可換する。
+本稿
+\cite[\PaperRef{B}{lem:foundation-relative-antiserre-perfect}]{QuadricModuli2026}
+の逆双対化複体を $n$ 回 tensor し、構造対象 $\mathcal O$ の
+成分を取ると、すべての $n\geq0$ について
+$\operatorname{Hom}(\mathcal O,t^n\mathcal O)$ の同型を得る。
+相対対角の有限射影解消によりこの比較は $D\to k$ の基底変更と可換する。
+tensor の合成が軌道積を与えるので、反 Serre 環の同型であり、
+還元は指定した恒等となる。異なる比較による次数スカラーは
+次数一の射影枠を変えない。本稿の
+\cite[\PaperRef{B}{prop:relative-h2-stack-recognition}]{QuadricModuli2026}
+を $D$ と $k$ に適用すると、元の族と定数族の間に
+閉 fiber 上恒等の pointed exact 同型が存在する。
+さらに有限 \'etale な ruling 被覆の二つの切断が等しい座は
+開かつ閉である。したがって閉点で一致する ruling も $D$ 上で一致する。
+これで同型類の一次変形の線形写像
+\[
+ T_y^0\mathfrak H_2^{\mathrm{rul}}\longrightarrow
+ T_{\Xi(y)}^0\mathfrak F_0
+\]
+の単射性が従う。ここで調べたのは既に存在する族の接変形である。
+
+\emph{(3) 開埋込と任意底での全 Isom。}
+本稿
+\cite[\PaperRef{B}{thm:global-h2-smooth-finite-type},
+\PaperRef{B}{prop:foundation-stack}]{QuadricModuli2026}
+と定理~\ref{thm:qa-global-two-ruling-etale-cover}より、両スタックは
+標数零で smooth、有限型、純次元三、対角は affine 有限表示である。
+(2) の全充満性は各 $k$ 値対象の自己同型群にも適用される。
+有限型 smooth atlas 上で相対慣性の核を取ると、これは affine
+有限型群スキームである。各閉点でその fiber は標数零の
+Cartier の定理により自明なので、相対微分の台は閉点を含まず空である。
+従って核は unramified であり、その単位切断は開埋込である。
+補集合も閉点を含まないので空である。これで $\Xi$ は表現可能となる
+（本稿 \cite[\PaperRef{B}{lem:charzero-geometric-inertia-faithful}]{QuadricModuli2026}）。
+各 $k$ 値対象では滑らかな有限型慣性群間の同型を得る。実際、その射は核が
+自明で、全 $k$-点に全射なので、標数零で同次元の滑らかな群間の
+\'etale monomorphism となり全射である。
+smooth スタックでは $\dim T^0=3+\dim\operatorname{Lie}\operatorname{Aut}$ なので、
+(2) の接写像は同型となる。本稿の
+\cite[\PaperRef{B}{lem:smooth-stack-etale-tangent-comparison}]{QuadricModuli2026}
+の Jacobian 判定を両者の smooth chart 上で適用すると、
+$\Xi$ はスキーム chart のすべての閉点で \'etale である。\'etale locus の補集合は
+有限型 chart 上の閉集合なので空である。
+
+最後に \'etale な射 $\Xi$ の相対対角は開埋込である。
+その像は (2) の全充満性により fiber 積の全 $k$-点を含む。
+有限型 smooth chart に引き戻せばこの開像の補集合も空である。
+従って対角は同型、$\Xi$ は \'etale monomorphism、すなわち開埋込である
+（\href{https://stacks.math.columbia.edu/tag/05W5}{Stacks Project, Lemma 67.51.2}）。
+特に、任意の非被約基底上でも、像の二族間の有限 foundation の同型は
+一意な ruling 保存 pointed 同型へ戻る。全相対 Isom はここで得た開埋込の帰結である。
+
+\emph{(4) 対合商。}
+$\Xi$の$\tau$-同変性から像は$\tau$-不変。
+選択被覆のcanonical $S_2$商は
+定理~\ref{thm:qa-global-two-ruling-etale-cover}により
+$\HHstack$に同値である。
+開埋込上での対合商もこの同値を保つので
+式~\eqref{eq:qa-full-intrinsic-foundation-open}が従う。
+\end{proof}
+
+\begin{corollary}[実現可能foundationの有限多項式判定の存在]
+\label{cor:qa-realizable-foundation-finite-open-criterion}
+定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}の
+実現可能開$\mathfrak F_{\HH}$を、
+二写像のパラメータ空間
+$U_0\subset\mathbb A^{64}$へ引き戻して
+$W_{\HH}\subset U_0$と書く。
+すると有限個の多項式
+\[
+ P_1,\ldots,P_m\in
+ k[\mathbb A^{64}]
+ \quad(m<\infty)
+ \tag{F-test}\label{eq:qa-foundation-finite-polynomial-open}
+\]
+が存在し、任意の幾何点$(F,G)\in U_0$について
+\[
+ (F,G)\in W_{\HH}
+ \quad\Longleftrightarrow\quad
+ \text{少なくとも一つの$P_i(F,G)$が非零}
+\]
+が成立する。これらの多項式が同時に零となる
+閉部分は$\mathcal G/K$-不変である。
+標数零では、そのイデアルの有限生成元を
+有限次元の$\mathcal G/K$-部分表現に含めることもできる。
+
+この系は\emph{有限個の多項式が存在する}という
+Noether性の帰結であり、
+実際の$P_i$の計算、次数上界、
+効率的なmembership判定、
+あるいはrelative Serre根・AS4条件の
+明示的有限認識を構成したものではない。
+square 座標における明示判定は、別稿の定理~\ref{thm:qa-square-explicit-h2-open}
+と系~\ref{cor:qa-square-h2-twenty-polynomials}に置く。
+\end{corollary}
+\begin{proof}
+$U_0$は$\mathbb A^{64}$の不変開部分であり、
+$W_{\HH}$は定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}によりその不変開部分である。
+$Z=U_0\setminus W_{\HH}$は$U_0$の閉部分なので、
+$\mathbb A^{64}$での閉包$\overline Z$について
+$\overline Z\cap U_0=Z$となる。
+多項式環はNoether環なので、$\overline Z$の
+被約閉イデアルは有限個の多項式で生成される。
+この有限個を$P_i$とすれば条件が従う。
+作用は有理的で、閉集合の不変性からそのイデアルは
+$\mathcal G/K$-不変である。
+有限個の生成元を各々含む有限次元の
+$\mathcal G/K$-部分表現の和を取れば、
+最後の主張も従う。
+\end{proof}
+
+\begin{corollary}[可換二次曲面の自己同値群における二重被覆の非自明性]
+\label{cor:qa-ruling-cover-nontrivial-commutative-gerbe}
+可換二次曲面
+$Q=\PP^1\times\PP^1$と
+$\mathcal O=\mathcal O_Q$が与える
+$\HHstack$の幾何点において、
+pointed自己同値群は
+\[
+ A=\Aut(Q,\mathcal O_Q)
+   \simeq(\PGL_2\times\PGL_2)\rtimes C_2
+\]
+であり、二つのnormal rulingを保存する部分群は
+$H=\PGL_2\times\PGL_2$である。
+定理~\ref{thm:qa-global-two-ruling-etale-cover}
+の二重被覆をこの点の自己同値gerbe
+$BA\to\HHstack$へ引き戻すと
+\[
+ BH\longrightarrow BA
+\]
+となる。これは表現可能有限étale次数二であり、
+$A$の非自明なfactor交換により二sheetを入れ替える。
+従って全$\HHstack$上のruling被覆には、
+全自己同値群と可換な大域的なruling選択sectionは存在しない。
+\end{corollary}
+\begin{proof}
+可換二次曲面のexact自己同値は
+Gabrielの再構成によりスキーム自己同型に由来し、
+$\mathcal O_Q$を保つので線束twistは自明である。
+$\Aut(\PP^1\times\PP^1)$は
+二つの因子の個別の射影変換とfactor交換からなる。
+二つのnormal rulingは
+$\mathcal O(1,0)$と$\mathcal O(0,1)$に対応する。
+個別因子を保つ部分群は両rulingを保ち、
+factor交換の剰余類は二つを交換する。
+従って選択の相対群oidは$[A/H]$の
+二元集合の作用で記述され、
+そのスタック被覆は$BH\to BA$である。
+もし全$\HHstack$に大域sectionがあれば
+$BA$上にも$A$-同変な二元集合のsectionを与えるが、
+factor交換が自由に二点を置換するため不可能である。
+\end{proof}
+

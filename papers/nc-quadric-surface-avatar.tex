@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v4.73
+% 日本語 LuaLaTeX。2026-11-29 / v5.0
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc に従う。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -54,529 +54,237 @@
 \DeclareMathOperator{\coker}{coker}
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\Supp}{Supp}
-\title{非可換二次曲面のavatarとAS正則$\mathbb Z$-代数：\\
-  八・十・十二本矢の分類と内在的忘却}
+\title{有限窓からの非可換二次曲面の再構成：\\
+  相対AS代数・avatar・重み付きQPの比較}
 \author{}
-\date{2026年11月29日\quad v4.73（有限窓・相対比較・内在的モジュライ）}
+\date{2026年11月29日\quad v5.0}
 \input{shared/paper-reference-numbers}
 \begin{document}
 \maketitle
 \begin{abstract}
-非可換二次曲面の三つの表示、すなわち最小射影分解型を指定した
-AS正則 $\mathbb Z$-代数、反標準曲線と線束による幾何データ、
-八・十・十二本矢の重み付きポテンシャルを相対的に比較する。
-成分が局所自由な指定AS族を、四頂点の有限foundationと全整数添字の
-双対線束から、同型および基底変更を含めて復元する。
-指定型の相対tailsを実際のheartとして認識し、
-標準頂点が強い $H_2$ の構造対象となる定義域を明示する。
-全整数の線束を許す族と、四周期標識付きの有限型表示を区別する。
+非可換二次曲面の有限foundation、最小射影分解型を指定した
+AS正則 $\mathbb Z$-代数、反標準avatar、および八・十・十二本矢の
+重み付きポテンシャルを相対的に比較する。
+各成分が有限局所自由な指定AS族を、四頂点の有限foundationと
+全整数添字の双対線束から、合成・全Isom・基底変更を含めて復元する。
+さらに相対tailsの実際のheartを認識し、標準頂点が強い $H_2$ の
+構造対象となる定義域と忘却のfiberを記述する。
 
-ポテンシャルの適合性とpair消去を有限窓で扱い、
-表示に残る自己同型、canonical AS完成への比較像とfiberを記述する。
-構造対象付き曲面のスタックでは、二つのrulingの順序を選ぶ操作が
-全域の有限エタール二重被覆を与える。
-二つの乗法がともに階数三となるnoncubic境界を含め、
-共通指標の半不変式から全スタックの準射影的良モジュライ空間を構成し、
-その半不変式環を決定する。
-良モジュライ上の ruling 忘却については二つの分岐因子を求め、
-noncubic の一点で非平坦となる長さ四のファイバーを記述する。
-点曲線とspectral曲線の二同種と境界での延長障害は、
-これらの表示の比較が構造対象を保つために必要な条件を具体化する。
+QP側では非被約基底と冪零massを含め、適合性・pair消去・同型を
+有限窓で判定する。消去後にも残る表示慣性と、canonical AS完成への
+比較像を明示する。平坦な曲線avatarとの比較では線束の標識を保ち、
+古典型を含む全族では向き付き二次式による表示を用いる。
+全整数の線束を許すAS族と、四周期標識付きの有限型表示を区別し、
+同じfppf被覆での周期化が失敗する例とその曲線上の判定を与える。
 \end{abstract}
 \tableofcontents
 
 \section{Introduction}
 \label{sec:qa-introduction}
 
-本稿では、構造対象 $\OO$ を指定した非可換二次曲面を、有限な代数データから
-相対的に記述する。AS正則 $\mathbb Z$-代数、反標準曲線と線束によるavatar、
-重み付きpotentialはそれぞれ異なる標識を保持するため、
-同じ幾何点を表すことだけでは、族・自己同型・境界の比較は定まらない。
-本稿の中心は、有限foundationからの復元、その表示に残る慣性の記述、
-および構造対象以外を忘れた内在的モジュライの明示化である。
+非可換二次曲面を有限個の生成元・関係式から扱うには、その表示が
+どの圏を与え、表示の同型がどの圏同値を与えるかを知る必要がある。
+AS正則 $\mathbb Z$-代数、反標準曲線と線束によるavatar、
+重み付きpotentialは異なる標識を保持する。
+幾何点の同型類が対応しても、非被約基底上の族、全Isom、
+構造対象の位置までが自動的に対応するわけではない。
 
-以下の三つの主題をこの順に扱う。
-第一に、有限窓と全整数添字の線束から相対AS代数とそのheartを復元する。
-第二に、八・十・十二本矢の表示の比較を、消去可能性と自己同型を含めて定式化する。
-第三に、適合開を内在的スタックへ同定し、noncubic境界を含む良モジュライを構成する。
-点曲線とspectral曲線の二同種、Brauer降下、Fricke対応は、
-これらの比較が何を保存し、どの境界で障害を持つかを具体化する。
+本稿の問いは、四頂点の有限foundationから全次数の代数と相対heartを
+どこまで復元できるか、そしてavatar・QPの各表示がその復元に何を加えるか、である。
+中心となる三つの結果は、全整数添字の線束を含むAS復元、
+重み付きQPからの比較像と表示慣性、および構造対象を選ぶ標準頂点の認識である。
+内在的な族そのものの構成は論文B\cite{QuadricModuli2026}を入力とする。
+全 $H_2$ 適合開の明示判定には、論文D\cite{QuadricGoodModuli2026}の
+定理~\ref{thm:qa-square-explicit-h2-open}を用いる。
+Dのこの有限開定理は論文A/Bの結果から証明され、本稿の全次数AS完成を入力としない。
+明示的good moduliの幾何とspectral対応は、それぞれD、Eで扱う。
+以下では、本稿で復元するデータと、忘却して得る対象を区別して述べる。
 
-\subsection{有限foundationから相対AS代数とheartへの復元}
+\subsection{有限foundationから全整数AS代数とheartを復元する}
 
-体上の出発点は、
-\emph{avatarと、最小射影分解型を指定したAS正則$\mathbb Z$-代数}
-の同型類の全単射である。
-その証明は第~\ref{sec:qa-as-avatar-classification}節に、
-十本矢の独立ASクラスとQP表示の正確な関係、
-rank-three壁、mutation後のNoether性・商圏同値は
-第~\ref{sec:qa-as10-mutation-classification}節に置く。
-同節では二重壁のscheme-theoretic横断性と
-非零二捩れの相対有限étale三次も記述する。
-二つのmutation壁の交点と、cubic型への到達不能性の完全判定は
-第~\ref{sec:qa-as-cubic-obstruction}節で証明する。
-最小分解からの有理Hilbert級数の導出と
-AS--Gorenstein性の証明を別の論理段階として扱う。
+指定する型はsquare、rotated square、cubic、および独立な最小十本矢型である。
+相対AS族の定義~\ref{def:qa-relative-as-flat-stack}では、最小射影分解型と
+各成分の有限局所自由性を課す。
+この範囲では命題~\ref{prop:qa-relative-as-perfectness-automatic}により、
+有限対角と単純の相対perfectな解消が自動的に得られる。
+系~\ref{cor:qa-relative-as-line-decorated-foundation}は、四項の有限foundationと
+全整数添字の双対線束から、全成分・合成・全Isomを基底変更と整合して回復する。
+有限窓を固定しても、窓の外の線束の自由度は残る。
+したがって、全指定AS族と四周期標識付きの表示を同じstackとして扱わない。
 
-相対的な主張では、定義~\ref{def:qa-relative-as-flat-stack}の指定最小分解型と
-各成分の有限局所自由性を課す。系~\ref{cor:qa-relative-as-line-decorated-foundation}は、
-このAS族を四頂点の有限foundationと全整数添字の双対線束から、
-全Isomと基底変更を含めて復元する。
-有限窓だけを固定しても、これらの線束の自由度は残る。
-特に、全AS族のstackと四周期標識付きの有限型表示を区別する。
-滑らかな連結射影曲線の冪零肥厚では、
-局所四周期化の必要十分条件は、被約曲線上の双対線束の類が
-有限生成部分群を生成することである
+この差は族において現れる。
+命題~\ref{prop:qa-as-infinite-lines-no-common-atlas}は、
+各幾何fiberでは周期化できても、一つのfppf被覆上で全整数の線束を
+同時に周期化できない例を与える。
+滑らかな連結射影曲線の冪零肥厚では、被約曲線上の双対線束の類が
+有限生成部分群を生成することが、局所四周期化の必要十分条件となる
 （系~\ref{cor:qa-curve-local-period-criterion}）。
+この障害と、周期標識付きの有限型表示の存在は両立する。
 
-この復元は代数の成分と積の同定にとどまらない。
-定理~\ref{thm:qa-all-relative-square-as-heart}と
-系~\ref{cor:qa-all-relative-as-type-hearts}は、square、rotated square、
-cubic/AS10混合型について相対tailsの実際のheartを認識する。
-構造対象に選べる標準頂点は定理~\ref{thm:qa-all-as-relative-h2-pointing-fibers}の
-行列式開で決まり、回転・mutation後の零番頂点が自動的に適合するわけではない。
-この区別が、表示の分類を構造対象付き曲面の分類へつなぐために必要となる。
+代数の復元に続いて、定理~\ref{thm:qa-all-relative-square-as-heart}と
+系~\ref{cor:qa-all-relative-as-type-hearts}が、指定型の相対tailsを
+実際のheartとして認識する。
+ここでは導来Morita同値だけでなく、標準heartと構造対象を追う必要がある。
+相対Artin--Zhang再構成のample条件は
+命題~\ref{prop:qa-relative-flat-foundation-az}の二段presentationから、
+一般End環のNoether条件とHomの有限生成性は
+補題~\ref{lem:qa-relative-az-endring-finiteness}から得る。
+用いる一般再構成定理は
+\cite[Theorem 4.5(1)]{AZ1994}\cite[Theorem 7.3]{OACU2026}である。
+任意基底変更の比較と、左右Noether性の確認には本稿の相対証明を用いる。
 
-\subsection{八・十・十二本矢の比較と表示慣性}
+反対側への適用ではpointingの位置が本質的である。
+有限squareの反対代数は四交差の適合開を保つが、逆順にしたnormal四項の
+零番頂点は、一重rank-three壁で強い $H_2$ の構造対象にならない
+（命題~\ref{prop:qa-q12-opposite-normal-rank-three-obstruction}）。
+左Noether性の証明では、正しいdual heartに逆順双対normal四項を置き、
+その第二頂点が構造対象であることを使う
+（補題~\ref{lem:qa-q12-opposite-normal-dual-heart-az}）。
+このように、有限窓の対称性と構造対象を保つheartの比較を分けて扱う。
 
-三次元 AS 正則 $\mathbb Z$-代数の四周期表示では、同じ幾何的構成に対して
-八本、十本、十二本の矢を持つ箙が現れる。
-これらを別々の分類集合として並べるだけでは、
-生成元と関係が同時に消去される変形や、異なる foundation の比較を捉えられない。
-本稿は、まず共通の有限代数のモジュライを構成し、その上の二つの開条件と
-二つの階数低下条件として矢数を整理する。
-さらにgeometric cubic部分の隣接四重tensorの非退化性は
-四次4式・六次16式の明示的多項式判定へ書き換える。
-加えて第~\ref{subsec:qa-two-mass-finite-gerbe}節では、
-raw八・十・十二矢potentialの非最小表示を同じ有限foundationに対応させ、
-全二mass（nilpotentを含む）で余剰ゲージ慣性を明示する。
-有限表示の相対同型層と、全次数AS完成や心の一致は別の問題として扱う。
-次に反標準 avatar の幾何的 chart を比較し、
-第~\ref{subsec:qa-two-mass-rigidification-ruling-glue}節では
-明示$H_2$開上の全QP表示をmass/頂点scalarsで剛体化し、
-Serre完成を経て二rulingを相対mutationで貼る。
-通常のright-equivalenceを全heartの同値と混同しない。
-この全相対認識での左右Noether性には非対称な注意が必要である．
-有限squareの反対代数は四交差$H_2$開を保つが，
-逆順にした\emph{normal}四項の零番頂点は
-一重rank-three壁では強い$H_2$ pointingとならない．
-その具体的障害を命題~
-\ref{prop:qa-q12-opposite-normal-rank-three-obstruction}で示す．
-左Noether性は，反対squareの正しいdual heartに
-逆順双対normal四項を置き，
-その\emph{第二}の頂点が構造対象$Q_0$であることを使って
-Artin--Zhangのample条件を証明する
-（補題~\ref{lem:qa-q12-opposite-normal-dual-heart-az}）．
-相対AZ2の二段presentationとNoetherianな一般End環の仮定は
-命題~\ref{prop:qa-relative-flat-foundation-az}，
-補題~\ref{lem:qa-relative-az-endring-finiteness}で確認する．
-AZ再構成の原理は既知入力
-\cite[Theorem 4.5(1)]{AZ1994}
-\cite[Theorem 7.3]{OACU2026}であり，
-本稿の主張は適合pointingの選択・相対Extと境界を含む具体的適用である．
-最後に構造対象付き Abel 圏への忘却に必要な条件を分離し、
-Okawa--Ueda の quintuple/potential GIT と比較する。
-特に滑らかな楕円型の稠密開では二つのnormalized rulingが
-有限étale二重忘却の二sheetになり、そのstack商として
-内在的モジュライを記述できる。
-さらに二捩れ特別座では、内在的慣性の法表現を求め、
-OU不変量による粗分岐式と交点の横断$A_1$局所型まで計算する。
-これらを既知のpotential/quintupleの次数四射や
-Picard根の四選択とは区別して扱う。
-複素乗法で$j=0,1728$となっても二cubic開では追加の交換はなく、
-一cubic境界ではfiberのsheetを一つ失うことも区別する。
+\subsection{八・十・十二本矢の比較像と表示慣性}
 
-\paragraph{比較する対象と同型}
-
-表示から内在的モジュライへの射では、次の三つの水準を区別する
-（第~\ref{sec:qa-git-comparison}節）。
-\begin{enumerate}
-\item \emph{有限表示のモジュライ。}
-  四頂点間の Hom 次元と結合律を固定した代数スタックは有限型 Artin である。
-  隣接する二つの乗法が両方とも同型である部分、一方が同型である二つの部分、
-  双方に一次元の欠損を許す部分を比較する。
-  これが八本・十本・十二本の開部分の正確な有限代数版である。
-\item \emph{AS 代数と avatar。}
-  四周期の全 AS 条件と幾何的 avatar の対応には、有限 foundation の分類に加えて
-  全単純分解、noetherian 性、相対平坦性、降下が必要である。
-  指定型の体上分類から出発し、以下の相対復元によって全同型層と基底変更を扱う。
-\item \emph{内在的な対象。}
-  構造対象 $\OO$ だけを指定した $\HHstack$ は、選んだ箙、potential、
-  foundation、平方根、ambient を忘れる。
-  しかしそれらの存在条件を失うわけではない。
-  特に AS3 正則性や $\Sigma_2$ という有限表現モジュライだけから、
-  $\HHstack$ の全相対条件は導けない。
-\end{enumerate}
-
-有限代数版では、二種類の十本矢 chart の交わりが八本矢 chart である。
-二つの十本矢 chart の和集合の補集合が最小十二本矢の層となる。
-これに対し、各 chart の内部で正確に十本が最小生成矢として残る部分は
-八本矢部分の境界である。
-このため、本稿では上限を許す chart と最小本数が一定の層を同じ記号で表さない。
-
-直積型 collection
+同じ四項の幾何から、八本、十本、十二本の矢を持つ周期表示が現れる。
+本稿では共通の有限foundationにおける二つの乗法の階数を用い、
+二つの十本矢chartとその交わりである八本矢chart、
+両chartの外にある最小十二本矢層を比較する。
+chart内で消去可能な矢を含めて表示することと、最小矢数が一定であることは異なる。
+例えば直積型collection
 \[
  (\OO,\OO(1,0),\OO(0,1),\OO(1,1))
 \]
-そのものの有限箙は八本、四本の最小関係の双対を加えた relation QP は十二本である。
-固定した一頂点 mutation により、八本と一方の十本を含む chart が得られる。
-従って直積型と十本矢 chart の対応は mutation を介した対応であり、
-元の箙の矢数を十本と数えるという意味ではない。
+の有限箙は八本であり、四本の最小関係の双対を加えたrelation QPは十二本となる。
+十本矢chartとの比較は指定頂点でのmutationを介する。
 
-\subsection{内在的モジュライの明示化}
+第~\ref{subsec:qa-two-mass-finite-gerbe}節は、二つのmassが冪零である場合も含めて
+非最小QP表示を同じfoundation上で比較する。
+消去に必要なのは係数の可逆性であり、幾何fiberで非零かどうかだけではない。
+さらに、可縮pairを消去しても表示stackの慣性が消えるとは限らない。
+命題~\ref{prop:qa-raw-qp-isom-equations}は重み付き通常右同値の全同型を
+有限個の道の係数方程式で記述し、
+定理~\ref{thm:qa-raw-qp-as-finite-type}は有限窓を補助変数とする
+AS適合QPの有限型表示を与える。
 
-構造対象だけを指定した強い非可換二次曲面のスタックを $\HHstack$ と書く。
-その体上分類と相対代数性は論文A、Bを入力とする。
-本稿は指定AS族からこの標的への射の定義域とfiberを決定し、
-有限squareの二つの積がともに階数三となるnoncubic部分を含めて
-全対象を同じ表示空間で扱う。
-全域のruling選択は有限エタール二重被覆であるが、
-これを既存のpotential/quintupleのGIT射と同一視しない。
+定理~\ref{thm:qa-open-qp-canonical-as-image}の比較先は、
+canonical AS完成と所定の線束の自明化を備えた部分である。
+全整数の任意の線束を許すAS族を、無条件にraw QPで被覆する定理ではない。
+固定周期Jacobian上の表示fiberでは、massと頂点scalarに由来する余剰慣性を保持する。
+第~\ref{subsec:qa-two-mass-rigidification-ruling-glue}節は、適合開上の剛体化を
+Serre完成と比較し、二つのrulingを相対mutationで貼り合わせる。
+通常の右同値、有限窓の同型、導来同値、pointedなheartの同値は
+それぞれ異なる射として扱う。
 
-全体の良モジュライについては、定理~\ref{thm:qa-global-h2-quasiprojective-good-moduli}が
-三本の同じ指標の半不変式による構成を与える。
-四次行列$M$の左右kernel条件を
-$P(M)=\det M$と$Q(M)=e_3(JM^{\mathrm{t}}JM)$でまとめ、
-二つの交差縮約から同一指標の三式を作る。
-各非消滅開はアフィンで、二式の比は不変な正則関数になるので、
-局所商の重なりは飽和している。
-線型簡約群のアフィン商と飽和開の貼合せ自体は
-\cite[Proposition 7.9, Theorems 13.2 and 13.6]{AlperGoodModuli2013}の既知の原理である。
-本稿はこの原理を全$H_2$開へ適用するための半不変式と共通指標を明示する。
-この被覆に用いる三式と、共通指標に関する半不変式環の生成元は役割が異なる。
-定理~\ref{thm:qa-global-h2-full-semiinvariant-ring} は、後者を ruling 順序付きで
-五生成一関係式、順序を忘れると重み $(2,2,3,4)$ の四変数多項式環と決定する。
-その二次Veroneseから、スキームとして $\mathbb P(1,1,2,3)$ の開に
-良モジュライを表示できる。順序付きから非順序への射は
+固定Jacobianでの負巡回類の比較も、この表示の区別に沿って行う。
+有限窓のcotangent表示でCasimir類を移し、一般raw表示では
+内在的な重み四の負巡回直線の枠を比較する。
+この正規化を、任意のraw右同値がcotangent表示から来ることや、
+一般のCY構造の分類へ拡張したとはしない。
+
+\subsection{幾何avatar、降下、および構造対象の認識}
+
+体上のavatarと指定AS型の分類は、第~\ref{sec:qa-as-avatar-classification}節に
+証明を置く。独立AS10型、rank-three壁と相対mutationは
+第~\ref{sec:qa-as10-mutation-classification}節、
+cubic型への到達不能性は第~\ref{sec:qa-as-cubic-obstruction}節で扱う。
+最小分解からのHilbert級数の計算とAS--Gorenstein性の証明は別の段階である。
+十二矢表示からの逆復元と四層の体上の辞書は
+定理~\ref{thm:qa-avatar-presented-field-dictionary}および
+系~\ref{cor:qa-avatar-four-stratum-dictionary}にまとめる。
+古典型、負断面の三つの場合、二massの消去と全次数復元の証明も本文に保持する。
+
+相対的な幾何の構成では、非被約因子と垂直成分を含むコホモロジーを用いて
+再埋め込みとPicard並進を定める
+（命題~\ref{prop:qa-pushforward}、定理~\ref{thm:qa-translation}）。
+定理~\ref{thm:qa-flat-curve-avatar-cross-equivalence}は、平坦な曲線開で
+元の標識と全Isomを回収する。
+古典曲面型を含む全族では、平坦曲線avatarだけでは足りず、
+向き付き二次式によって点表示の変形を扱う。
+この区別は、幾何fiberでmassが零であることと、構造層上でmassが零であることの
+違いにも現れる。
+
+構造対象を選ぶには、さらに標準頂点の適合性が必要である。
+第~\ref{sec:qa-general-vertex-az}節は、頂点を周期的に消した商の有限性を
+AZ豊富性と結び付け、非被約曲線と古典型を含む体上の全標準頂点を判定する。
+定理~\ref{thm:qa-relative-vertex-determinant-open}はこの条件を
+任意基底変更に適合する行列式開として表す。
+定理~\ref{thm:qa-all-as-relative-h2-pointing-fibers}と
+系~\ref{cor:qa-open-qp-h2-pointing-fibers}は、相対 $H_2$ への忘却の定義域と
+2-fiberを、指定AS族とQP表示の双方で記述する。
+回転やmutation後の零番頂点が自動的に構造対象となるわけではない。
+
+Noncubicの点曲線からは、MCM行列のkernelを使って二pencilを回収し、
+有限Endの全Homと積を比較する。
+標準頂点の位置を追うことで、全noncubic点のpointed認識
+（定理~\ref{thm:qa-point-all-noncubic-pointed}）を得る。
+根対の順序とスカラーを忘れる際のpencilのBrauer障害を明示し、
+対称四項へのmutationと重みの相殺から、通常の有限代数を降下させる。
+相対Serre完成を経たpointed heartの比較は
+定理~\ref{thm:qa-symmetric-relative-pointed-heart}による。
+全内在的 $H_2$ 上では
 \[
- v^2=e(e-4ad),\qquad \deg(a,b,d,e,v)=(1,1,2,3,3)
+ T^{\mathrm{can}}=\bigoplus_{i=0}^3
+ E_i\otimes\operatorname{Hom}(\OO,E_i)^\vee
 \]
-で記述される（命題~\ref{prop:qa-ruling-veronese-double-cover}）。
-スタック上の射が有限エタールでも、この射は二因子で分岐し、
-noncubic の $\chi=0$ の点で非平坦となる。
-そのスキーム論的ファイバーの長さ四と、$\chi\ne0$ に沿う横断 $A_1$ 型を
-命題~\ref{prop:qa-ruling-branch-and-nonflat-fiber}、
-系~\ref{cor:qa-ruling-transverse-a1-noncubic} で記述する。
-滑らかな楕円型で二つの分岐因子を見分けるには、二つの二次元因子の順序が効く。
-命題~\ref{prop:qa-global-ruling-branch-torsion-dictionary} は、正則半単純な cubic 窓で
-$e=0$ が $2([\mathcal L_1]-[\mathcal L_2])=0$ に、
-$e-4ad=0$ が $2([\mathcal L_2]-[\mathcal L_0])=0$ に対応することを示す。
-いずれか一方のみを満たす一般点では、構造対象を保つ慣性群もそれぞれ
-$C_4\times C_2$ と $C_2^3$ で見分けられる。
+を用い、局所重複度 $(1,2,2,4)$ の階数81の有限代数とそのcanonical完成を構成する
+（命題~\ref{prop:qa-universal-h2-square-morita81}、
+定理~\ref{thm:qa-universal-h2-rank81-completion}）。
+階数81の最小性を主張するものではない。
 
+\subsection{既知入力と本稿の追加部分}
 
-\subsection{幾何的帰結と境界}
+有限箙の関係式をmoduli stackとして扱う枠組みは
+Abdelgadir--Okawa--Ueda
+\cite[Definitions 3.5, 4.1; Propositions 3.6, 4.2]{AOU2014}による。
+本稿では四頂点のHom次元と結合律を具体化し、その有限窓から全次数とheartを復元する。
+Van den Bergh\cite[Theorem 5.5.10]{VdB2011}のcubic分類と、
+大川--植田の日本語草稿v7\cite{AvatarVSeven2026}にある
+square/rotatedの体上分類・独立AS10型・相対mutationは先行する結果である。
+これらの体上の辞書やmutation自体を新しい発見として扱わない。
+本稿は必要な証明を展開し、成分局所自由な族でのperfect性の自動性、
+全整数線束の復元、非被約基底の全Isom、表示慣性とpointingを比較する。
+未公刊の十二矢分類・再埋め込みに対応する内容も、前記の内部証明から読める。
 
-\paragraph{avatarの復元と点曲線}
-幾何avatarとの対応は、同型類の辞書とモジュライ間の射の双方を用いて記述する。
-特に、potentialの頂点と四項foundation、avatarの二ruling、
-内在的な構造対象$\OO$をそれぞれ区別して忘却を行う。
-滑らかな楕円cubicの三線束辞書と$r_1$商、
-共有根・根対一致を含む全noncubic境界の二捩れavatarと二根対の
-幾何的全単射、およびrank-one torsion-free spectral中間射と
-可逆Picard延長障害を本稿の具体的な比較定理とする。
-幾何的基礎は第~\ref{sec:qa-self-contained-foundations}節と
-第~\ref{sec:qa-self-contained-helix}節で自己完結に証明し、
-同型類・相対spectral射の証明は
-第~\ref{sec:qa-avatar-charts}節に置く。
-共有根の最小解消と奇偶障害、
-さらに二次積のscheme-theoretic欠損と三型の
-正規化極限・固定曲線上の慣性・
-二次積付きtorsion-free相対groupoidへの射は
-第~\ref{sec:qa-nodal-resolution-parity}節で証明する。
-曲線型の全相対Isom比較は
-定理~\ref{thm:qa-flat-curve-avatar-cross-equivalence}の平坦曲線開に適用する。
-古典曲面型を含む全基底の表示には向き付き二次式を使い、
-平坦な曲線avatarだけで全族を表せるとはしない。
+Derksen--Weyman--Zelevinsky\cite[Theorem 4.6; Section 5]{DWZ2008}は
+完備道代数上でpotentialのsplittingとmutationを構成した。
+本稿の重み四の消去は有限回の三角変換で済むため、通常の道代数と
+任意の許容基底に同じ式を適用できる。
+一方、可縮pairの残す慣性と固定Jacobian上の表示fiberは別に計算する。
+Kellerの非変形completionとその訂正\cite{KellerDeformedCY2011,KellerErratumCY2018}は
+Serre完成と負巡回類の一般的な入力であり、指定窓・重み・基底変更との
+整合性を本稿で確認する。
 
+線束の重みを相殺して局所対象を降下させる方法は、
+Lieblich\cite[Lemma 2.1.1.13]{LieblichTwisted2007}
+\cite[Lemma 3.1.1.7]{LieblichPeriodIndex2008}の既知の原理に属する。
+古典的な二次曲面のtwisted formにおけるruling blockの降下は
+Antieau--Elmanto\cite[Section 5.3, Proposition 5.7]{AntieauElmanto2021}と比較する。
+本稿の具体化は、指定構造対象、ruling交換、canonical Serre完成、
+actual tailsと全許容基底変更を同時に追うことである。
+既知の一般原理と、指定AS/QP族におけるこれらの比較を区別する。
 
-noncubic 二形式に自然な点曲線$E_f$と
-spectral 曲線$C_q$が2-isogenousだが一般に非同型であることを
-第~\ref{sec:qa-point-spectral-isogeny}節で説明し、
-全noncubic幾何点では$E_f$の二conicファイバー積と
-二pencilを用いて、mutation後のAS heartとの
-pointed認識を証明する。
-第~\ref{sec:qa-point-spectral-isogeny}節では
-MCM行列kernelから二pencilを回収し、
-四頂点Endの全Homと積を点曲線への制限で同定する。
-標準頂点$H_0$でなくshift後の$H_1$に構造対象を対応させる。
-順序付き分解の普遍族では、有限graded End代数の比較を
-任意の非被約基底変更へ延長する。
-第~\ref{sec:qa-root-descent-brauer}節では
-根対内の順序交換の厳密な降下と、
-因子のスカラー変換も忘れた一般二次形式では
-conicのBrauer類が非零となりpencilの線束降下を妨げること、
-分岐根選択による次数四の\'{e}tale分裂被覆、
-およびBrauer gerbe上の相対avatarと根対相互交換の
-ruling対合を証明する。
-さらに第~\ref{sec:qa-twisted-morita-weights}節で
-determinant補正後の四項のBrauer重みを計算し、
-Azumaya双加群の有向Morita圏を係数空間へ構成し、
-階数54の通常の有限代数としても明示する。
-一般点のruling交換は頂点固定Moritaでは実現できない。
+\subsection{内在的モジュライへの接続と五稿の分担}
 
-この障害を越えるため、第~\ref{sec:qa-symmetric-morita-descent}節では
-$(\mathcal O,X_c,X_d,\mathcal O(1))$への相対mutationを構成する。
-二形式交換が中間二頂点を交換する対称表示を使い、
-共通座標表現による増幅で全商$[P/G]$へ階数$45$の通常代数を降下させる。
-実際のspinor generatorとの比較により、
-構造対象を零頂点に固定したcompact Morita同値を得る。
-第~\ref{sec:qa-relative-serre-completion}節は有限separable対角bar解消を用いて
-全tensor次数の相対Serre完成と任意基底変更を扱い、
-零頂点の反Serre角によって元の相対pointed heartを回収する。
-ここで二形式交換の符号指標$\varepsilon$を含むcanonical Serre作用を計算し、
-論文Bの正規化表示との次数線束捩れを明示する。
+論文A\cite{QuadricIntrinsic2026}は、構造対象だけを保つ体上の
+pointed exact分類を与える。
+論文B\cite{QuadricModuli2026}は、内在的な相対スタック $\HHstack$ の代数性、
+noncubic境界、および有限foundationの実現可能開による認識を証明する。
+本稿Cはこの標的に対し、指定AS族・avatar・QP表示からの射の定義域と
+fiberを求める。有限foundationの実現可能性と、指定AS型の全整数成分の復元は
+異なる主張であり、両者の仮定を分けて用いる。
 
-第~\ref{sec:qa-spinor-pointing-obstruction}節では全point schemeを
-曲線成分と二つの孤立点の非交和として直接計算し，spinorの生成障害を得る．
-第~\ref{sec:qa-general-vertex-az}節は，頂点を周期的に消した商の有限性を
-AZ豊富性と同定し，二つのmutation壁と論文Aのcubic逆構成を用いて
-全標準頂点のH2所属を決定する．この体上判定には非被約曲線も含む．
-楕円base locus外の点加群やfat pointが現れること自体，および
-MCM加群の生成性をtrace商で検出する方法には既知の類例がある
-\cite[\S10.5]{SVdB2013}\cite[Lemma~6.6 and proof of Proposition~6.10]{RogalskiSierraStafford2020}．
-本稿では中央二重平方表示の二周期二点と，指定標準頂点の全反Serre軌道を扱う．
-これらの具体的判定の包括的新規性比較は未完了である．
+論文D\cite{QuadricGoodModuli2026}は、同じ有限表示の適合開から
+共通指標の半不変式を構成し、全 $H_2$ の準射影的good moduli、
+全半不変式環、rulingを忘れる射の分岐と非平坦fiberを記述する。
+既存のpotential/quintupleのGIT四重射と、内在的rulingの二重被覆との
+比較もDで行う。
+これらは表示の全Isomを復元する本稿の問題と、商空間の幾何を区別して読むための分担である。
 
-\paragraph{spectral対応とその延長障害}
-第~\ref{sec:qa-spectral-pointed-atkin-lehner}節では、
-spectral曲線のavatarに対して同じ指定AS実現を行うと、
-一般に元と異なるpointed対象が得られることを証明する。
-二同種の商公式\cite[III, Example~4.5]{SilvermanAEC2009}と
-点曲線型の逆構成を組み合わせると、smooth幾何同型類上の対応は
-$\chi\mapsto\chi/(\chi-1)$となる。
-自己双対点は正確に$\chi=0,2$であり、
-曲線の$j$値だけではpointed同値を判定できない例も示す。
-さらに共有根と一致根対の双方への退化で像の$\chi$に極が現れ、
-noncubic境界の閉性により、H2全体へも族として延長不能となる。
-これは固定spectral曲線上のPicard線束の延長障害より強い主張である。
-二同種の双対化そのものは古典的であり、
-本稿の追加部分は指定pointingとの同定と内在的境界への適用である。
-この適用の新規性について網羅的な文献調査は未完了である。
-
-相対構成は第~\ref{sec:qa-spectral-relative-nonfaithful-map}節で与える。
-二つのinvolutionの商から順序付き二conic被覆を作ると、
-その逆構成のfiberは二捩れPicard類を実際の二次線束へ持ち上げる
-$\mu_2$-gerbeである。順序忘却を合成した幾何fiberは
-$B\mu_2\amalg B\mu_2$となる。
-一般慣性の中心の二次分裂体を比較し、
-粗対合を覆ういかなる射も一般点で表現可能にはならないことも示す。
-さらに両境界に対する平坦な代数表示を構成し、
-周期解消から特殊fiberの全高次Extを計算する。
-この計算は二重根または零形式を持つ全中央二重平方表示へ適用され、
-その有界coherent導来圏の右Serre関手の不存在を与える。
-
-
-\paragraph{半周期と四重被覆の区別}
-第~\ref{sec:qa-half-period-ruling}節ではsmooth locus上で
-$2t=P$の次数四有限étale torsorを作り、平行移動による
-二pencilと有限Endの幾何比較に加え、
-Brauer差のindex四と点曲線のperiod二・index四、
-半周期torsorが二conicを同型化する最小次数四の分裂被覆であることを証明する。
-分岐根を選ぶもう一つの四重被覆とは同型でないことも、
-全根が分裂した三変数族の二同種模型で直接示す。
-同じ模型で独立平方根の符号変更と根対内部交換を合成し、
-半周期torsorの一般$D_4$ monodromyを確定する。
-OU側の一般$S_4$ monodromyは非零二捩れを選ぶ
-次数三の標識被覆で$D_4$へ減少するが、
-さらに二乗固有値の二対分割を持つ共通incidence基底上に
-OUのspectral曲線とnoncubicの$C_q$を同定する。
-そこでは両四重射のmonodromyは共に$D_4$だが、
-全固有値体への引戻しでOU側のみ分裂するため非同型と証明する。
-さらに二torsion局所系$J(C_q)[2]$と$J(E_f)[2]$も
-その体上で非同型である。
-自然な二同種のKummer写像
-$\phi[2]_*:H^1(J(C_q)[2])\to H^1(J(E_f)[2])$で
-OUの四重射を押し出しても、
-noncubicの半周期Kummer類とは一致しない。
-点曲線側の相対mutation・pointed heartへの降下は上記の構成で得られるが、
-全指定AS族の同型層の認識と、任意のraw QPの右同値とは別の比較である。
-ここでは有限directed foundation、relation-dual QP、
-underlying AS代数、O-marked内在的heartの四水準を混同しない。
-
-\paragraph{相対認識と境界模型の証明への案内}
-境界比較の具体的な構成は，第~\ref{sec:qa-spectral-boundary-models}節の
-共通正則模型，pencilの多重次数，四捩れ補正の全torsorを経て，
-第~\ref{sec:qa-global-fricke-boundary}節の大域的Fricke射へ進む．
-blowup，形式関数定理，最小正則模型の一意性は既知の一般結果
-\cite{StacksBlowups,StacksFormalFunctions,StacksMinimalModels}を用いる．
-本稿で直接証明する部分は，指定された二模型の比較，入力二捩れの全有限分岐後の障害，
-全表示群に対する出力作用とその降下，および線束境界上の全fiberである．
-節点境界で用いる二重被覆の基底は巡回被覆の商表示
-\cite[Theorem~4.1]{ArsieVistoli2004} の $(n,r,d)=(1,2,2)$ の開部分である。
-体上の被約二重被覆で traceable 加群が階数一の torsion-free 層と一致することは
-\cite[Theorem~6.1(2)]{ErmanWood2017} による。本稿ではさらに完全な対称積を指定し、
-分岐因子の補集合から trace の消滅を非被約底へ延ばす。
-自己双対性から $h^0\leq1$ と直像の二つの分裂型を得て、
-balanced 部分の商を認識する
-（補題~\ref{lem:qa-tf-trace-zero}、\ref{lem:qa-tf-uniform-boundedness}、
-定理~\ref{thm:qa-tf-balanced-quotient-recognition}）。
-
-一般square曲線族の相対比較には，二つの乗法行列式を用いる．
-定理~\ref{thm:qa-relative-vertex-determinant-open} は全標準頂点の幾何適合開を
-非被約底変更まで記述し，命題~\ref{prop:qa-relative-universal-cartier-walls} は
-普遍楕円Picard上の二壁のscheme構造を決定する．
-さらに定理~\ref{thm:qa-relative-square-e0-e3-h2} は，実際のconeによる
-rank十六からrank二十四へのnormal窓を通じて，零番・三番頂点の
-相対$\HH$族とpointed compact Morita同値を構成する．
-さらに定理~\ref{thm:qa-relative-all-vertex-h2-open} は，中間二頂点も同じ相対heart内で認識し，
-命題~\ref{prop:qa-relative-cubic-from-avatar-window} は二つの適合開で実際の全次数cubic族を回復する．
-全相対square ASの$\qgr$ heartとの比較は，
-定理~\ref{thm:qa-all-relative-square-as-heart}の仮定の下で成立する．
-
-\subsection{先行研究と依存関係}
-
-有限箙の関係式を moduli stack として扱う一般的枠組みは
-Abdelgadir--Okawa--Ueda \cite[Definitions 3.5, 4.1; Propositions 3.6, 4.2]{AOU2014}
-による。本稿は四頂点の Hom 次元を固定して結合律を具体的な行列方程式で書き、
-二つの乗法の階数が最小箙に与える影響を計算する。
-これは一般論の新しい証明を主張するものではない。
-Derksen--Weyman--Zelevinsky \cite[Theorem 4.6; Section 5]{DWZ2008}
-は完備道代数の potential の splitting と mutation を構成した。
-ここで必要な消去は内部次数四のため有限回の三角変換で済み、
-通常の道代数にも任意基底にも同じ式を適用できる。
-ただし pair の消去と quotient stack の慣性の消去は別の操作である。
-
-AS 正則 quadric の cubic 型については Van den Bergh \cite{VdB2011}、
-その幾何的データと potential のモジュライについては
-Okawa--Ueda \cite[Theorem 1.1]{OU2014} が基礎となる。
-同定理 (4) の有限射の向きと、本稿で扱う二段の忘却を次に示す。
-上段の $M$ は複素数体上のコンパクト GIT 商、下段は標数零の代数閉体上で
-共通の稠密開に制限した有効表示スタックと構造対象付きスタックである。
-\[
- \begin{aligned}
- M_{\mathrm{pot}}=\mathbb P(1,2,3,4)
-   &\xrightarrow{\ 4\ } M_{\mathrm{qui}}=\mathbb P(2,4,4,6),\\
- \mathfrak P^{\circ}
-   &\xrightarrow{\ 4\ } \mathfrak Q^{\circ}
-    \xrightarrow{\ 2\ } \mathfrak H_2^{\circ}.
- \end{aligned}
-\]
-下段で一つの構造対象付き曲面の上にある二点は二つの normal ruling の選択、
-それぞれの上の四点はその quintuple を与える potential の選択である。
-上段の古典 conifold の像では、系~\ref{cor:qa-ou-classical-scheme-fiber} が
-長さ一の点と長さ三の非被約点を与える。全域で有限エタールに延びる ruling の被覆と、既存 GIT 商への大域射の
-区別は noncubic 曲線に現れる。後者の二射はこの曲線をそれぞれ一点に送る
-（定理~\ref{thm:qa-global-two-ou-morphisms}）。
-
-表示側の四次元スカラー慣性の核を命題~\ref{prop:qa-ou-scalar-gerbe}、
-剛体化後にも残る一般有限慣性を命題
-~\ref{prop:qa-ou-generic-quintuple-finite-inertia}で計算する。
-OUの一般安定化群という表現は単位連結成分と全慣性を区別して読む。
-また、potential$\to$quintupleの既知GIT次数四射を
-定理~\ref{thm:qa-ou-rigid-potential-quintuple-generic-etale}で
-一般の表現可能有限étaleスタック射へ強める。
-さらに命題~\ref{prop:qa-ou-generic-inertia-faithful-to-h2}では
-点曲線の点対象からpointed忘却の一般慣性単射を証明する。
-論文Bの普遍smoothnessと合わせた一般étale性・KS同型は
-定理~\ref{thm:qa-quintuple-h2-generic-etale}、
-一般次数二とpotential合成の次数八は
-系~\ref{cor:qa-quintuple-h2-generic-degree-two}と
-系~\ref{cor:qa-potential-h2-generic-degree-eight}に示す。
-さらに稠密開でのスタック的な商同型は
-定理~\ref{thm:qa-h2-generic-ruling-quotient}で与える。
-Artin形式変形上の二normal foundationの一意持上げは
-命題~\ref{prop:qa-ou-formal-two-ruling-lifts}に示す。
-さらに全H2のnormal ruling選択の有限étale二重被覆は
-定理~\ref{thm:qa-global-two-ruling-etale-cover}、
-finite foundationの実現可能開への開埋込と
-全相対$S_2$商同型は
-定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}に与える。
-有限多項式判定の存在は系~\ref{cor:qa-realizable-foundation-finite-open-criterion}に、
-全square表示上での四組・計二十式以内の具体的判定は
-定理~\ref{thm:qa-square-explicit-h2-open}と
-系~\ref{cor:qa-square-h2-twenty-polynomials}に示す。
-被覆の可換gerbe上での非自明性は系
-~\ref{cor:qa-ruling-cover-nontrivial-commutative-gerbe}で確認する。
-二捩れ特別座のspectral方程式と粗局所分岐は
-命題~\ref{prop:qa-ou-spectral-torsion-divisors}、
-定理~\ref{thm:qa-ou-special-reflection-coarse-branch}、
-系~\ref{cor:qa-ou-coarse-branch-invariant-equations}に、
-交点の慣性・横断$A_1$モデルは
-定理~\ref{thm:qa-ou-double-torsion-intersection-local-model}に示す。
-片側二捩れ特別座の全慣性群型は
-命題~\ref{prop:qa-elliptic-special-inertia-group-types}に示す。
-特殊ruling交換の正確な二捩れ条件は
-命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}に証明する。
-特別点の2-fiberは命題
-~\ref{prop:qa-special-ruling-two-fiber-no-stack-ramification}に示す。
-square・rotated square の反標準 avatar と十本矢 mutation については、
-大川--植田の日本語草稿 v7 \cite{AvatarVSeven2026}も参照されたい。
-本稿では、指定十二矢表示から幾何avatarへの体上の逆復元と
-四層の分類を定理~\ref{thm:qa-avatar-presented-field-dictionary}と
-系~\ref{cor:qa-avatar-four-stratum-dictionary}で証明する。
-相対再埋め込みと並進は命題~\ref{prop:qa-pushforward}および
-定理~\ref{thm:qa-translation}で構成する。
-全mass配置の相対比較に用いる階数、消去、有限窓の再構成も本文で証明する。
-
-構造対象付き $\HH$ の体上の分類は \cite{QuadricIntrinsic2026}、
-相対スタック $\HHstack$ の代数性と境界の幾何は \cite{QuadricModuli2026}
-を用いる。本稿ではこれらの結果を表示からの忘却射の標的に適用する。
-全 $\HHstack$ の代数性と既存の相対開埋込は論文Bの入力であり、
-本稿の定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack} は、
-この相対族を有限窓へ送る射の開埋込み性を示す。
-定理~\ref{thm:qa-square-explicit-h2-open} はその像を四つの kernel 条件で記述する。
-そこで初めて共通指標の飽和被覆
-（命題~\ref{prop:qa-h2-common-character-saturated-cover}）を使い、
-良モジュライの射を得る。
-指定AS型の全相対族の認識は、前述の成分局所自由性と有限窓の条件の下で行う。
-raw QPからの比較像はcanonical完成と線束の自明化に制限される
-（定理~\ref{thm:qa-open-qp-canonical-as-image}）。
-公刊に向けた包括的な新規性確認は未完了である。
-
-\paragraph{固定表示のモジュライとの比較}
-四量子ビットの不変式環と重み付き射影商は
-\cite[\S3, (3.9)--(3.16)]{OU2014}の既知結果である．
-Mori--Okawa--Ueda の関係式スタックと elliptic quadruple の双有理比較でも，
-四因子 tensor と三次元の自明 scalar 核が明示されている
-\cite[Theorem 1.1, \S5.3, (5.24)--(5.26)]{MOU2019}．
-また固定 helix 型の marked AS surface は，very strong helix を標識に持つ
-potential stack の AS-regular 開として扱われ，elliptic tuple との比較は双有理である
-\cite[Definition 1.1, Theorem 6.4]{OU2025MarkedAS}．
-従って，固定表示の商を作ること自体や，その AS 開の存在を本稿の成果とはしない．
-本稿の対象は構造対象を保つ完全同値を射とする全相対 strong $H_2$ であり，
-二つの積がともに階数三となる noncubic 部分も含む．
-前記の良モジュライ定理はこの全開を覆い，cubic chart では既存商との
-比較を命題~\ref{prop:qa-global-cubic-four-qubit-good-moduli}で与える．
-さらに命題~\ref{prop:qa-cubic-adjugate-explicit-invariants}と
-系~\ref{cor:qa-cubic-geometric-two-complement-curves}では，
-$e_i=e_i(JT^{\mathrm{t}}JT)$，$d=\det T$ により二半不変式と被約補曲線を明示する．
-命題~\ref{prop:qa-cubic-weighted-inversion-gluing}と
-系~\ref{cor:qa-both-invertible-good-moduli-affine-open}は，
-この開の二つのコピーを貼り合わせ，両積可逆な非順序商を
-三次元 affine 空間の直線の補として記述する．
-定理~\ref{thm:qa-global-two-ou-morphisms}は全域の既存 GIT 商への二射を与えるが，
-noncubic 曲線を収縮するため，全良モジュライの埋込みではない．
-この具体的な相対範囲の比較と，包括的な新規性の確認は区別する．
-
-\paragraph{既知の降下原理と本稿の具体化}
-局所対象を Hom の双対で増幅してスカラーの曖昧さを消す操作は，
-twisted sheaf における重みの相殺と重み零の降下という既知の原理に属する
-\cite[Lemma 2.1.1.13]{LieblichTwisted2007}
-\cite[Lemma 3.1.1.7]{LieblichPeriodIndex2008}．
-増幅した対象の対角 End が Azumaya 代数となり得ることも，
-同じ理論の基本的な現象である
-\cite[Proposition 3.1.2.1 and its proof]{LieblichPeriodIndex2008}．
-また古典的な $\mathbb P^1\times\mathbb P^1$ の twisted form については，
-二つの中間 ruling を一つの block にまとめた分解の降下と，
-順序付き square への精密化を妨げる二重被覆が
-Antieau--Elmanto により記述されている
-\cite[Section 5.3, Proposition 5.7]{AntieauElmanto2021}．
-本稿で行うのは，これらの原理を $\mathfrak H_2$ の内在的 square に適用し，
-指定対象 $\mathcal O$，ruling 交換および全許容基底変更と整合する
-\[
- T^{\mathrm{can}}
-   =\bigoplus_{i=0}^3
-       E_i\otimes\operatorname{Hom}(\mathcal O,E_i)^\vee
-\]
-を古典型も含む全 $\mathfrak H_2$ 上で具体的に構成することである．
-局所重複度 $(1,2,2,4)$ は階数 $81$ の通常の有限代数を与え，
-その canonical Serre 完成の各非負次数の局所自由性と，
-指定 $\mathcal O$ を保つ actual tails の認識までを証明する
-（命題~\ref{prop:qa-universal-h2-square-morita81}，
-定理~\ref{thm:qa-universal-h2-rank81-completion}）．
-一般の降下原理そのものや，階数 $81$ の最小性を新規な主張とはしない．
-
+論文E\cite{QuadricSpectral2026}は、点曲線とspectral曲線の二同種を起点に、
+粗対合を誘導する非忠実な相対射、そのgerbeと一般慣性の障害、
+$H_2$への境界非延長、および二次積付きtorsion-free標的へのFricke延長を扱う。
+本稿で構成するpointedな有限窓はその入力となるが、
+spectral対応をAS/avatar/QPの無条件な同値として解釈しない。
+五稿を通じて、幾何点の分類、相対groupoid、表示慣性、good/coarse moduliを区別する。
 
 \subsection{規約}
 
@@ -610,106 +318,55 @@ $\kk$ は標数零の代数閉体とする。
 \input{quiver-avatar/relative_square_opposite}
 \input{quiver-avatar/relative_square_unfolding}
 \input{quiver-avatar/relative_square_foundation_stack}
-\input{quiver-avatar/square_explicit_h2_open}
-\input{quiver-avatar/square_rank_boundary_geometry}
-\input{quiver-avatar/global_h2_good_moduli}
-\input{quiver-avatar/global_h2_cubic_git_comparison}
-\input{quiver-avatar/cubic_geometric_open_invariants}
-\input{quiver-avatar/cubic_inversion_global_morphisms}
-\input{quiver-avatar/global_good_moduli_boundary_images}
-\input{quiver-avatar/global_h2_invariant_hull}
-\input{quiver-avatar/global_h2_ruling_discriminant}
+\input{quiver-avatar/explicit_h2_atlas_square_as}
 \input{quiver-avatar/universal_h2_square_morita}
 \input{quiver-avatar/relative_rotated_mutated_tails}
-\input{quiver-avatar/spectral_atkin_lehner}
-\input{quiver-avatar/spectral_relative_correspondence}
-\input{quiver-avatar/half_period_ruling}
-\input{quiver-avatar/nodal_resolution_obstruction}
-\input{quiver-avatar/torsion_free_spectral_recognition}
-\input{quiver-avatar/spectral_boundary_models}
-\input{quiver-avatar/fricke_boundary_descent}
 \input{quiver-avatar/intrinsic_forgetting}
-\input{quiver-avatar/git_comparison}
 
-\section{全相対AS・幾何avatar・QPの比較}
+\section{比較の到達範囲と残る自由度}
 \label{sec:qa-remaining}
 \label{prob:qa-all-relative-as-avatar-qp-stacks}
 
-基礎体は標数零の代数閉体とし、局所有限型schemeのfppf siteで
-指定のsquare、rotated square、cubic、最小十本矢型を扱う。
-相対ASには各成分の有限局所自由性を課し、
-QPの射は頂点と重みを保つ全right-equivalenceとする。
-最小十本矢の幾何fiber条件と、その最小矢束が線束となる
-scheme壁は、非被約基底では異なる。
+本稿の相対比較は、標数零代数閉体上の局所有限型schemeのfppf siteで、
+指定のsquare、rotated square、cubic、最小十本矢型を対象とする。
+相対ASには各成分の有限局所自由性と指定最小分解型を課し、
+QPの射には頂点と重みを保つ通常の全right-equivalenceを用いる。
+最小十本矢の幾何fiber条件と、その最小矢束が線束となるscheme壁は
+非被約基底で一致するとは限らない。
 
-成分局所自由な全指定型AS族では、命題~
-\ref{prop:qa-relative-as-perfectness-automatic}により
-有限対角と単純の非最小相対解消が自動的に存在する。
-系~\ref{cor:qa-relative-as-line-decorated-foundation}は
-有限foundationと双対線束から全整数成分、合成、
-全Isomを復元する。系~\ref{cor:qa-curve-local-period-criterion}により、
-滑らかな連結射影曲線の冪零肥厚上で局所四周期化できる必要十分条件は、
-被約曲線上の双対線束の類が有限生成部分群を生成することである。
-raw QPについては、命題~
-\ref{prop:qa-raw-qp-isom-equations}が全重み付き同型を、
-命題~\ref{prop:qa-qp-as-matrix-recognition}が
-全頂点差を使ったAS適合性の判定を与える。
-定理~\ref{thm:qa-raw-qp-as-finite-type}は有限窓を補助変数に
-AS適合QPの有限型表示を与える。
-定理~\ref{thm:qa-all-relative-square-as-heart}と
-系~\ref{cor:qa-all-relative-as-type-hearts}は
-全指定AS族の相対heartを復元する。
-曲線型の元の標識と全Isomは定理~
-\ref{thm:qa-flat-curve-avatar-cross-equivalence}で回収し、
-平坦な点表示が失敗する変形には向き付き二次式を用いる。
-全標準頂点の相対$H_2$開とファイバー、QP比較像と余剰慣性は
-定理~\ref{thm:qa-all-as-relative-h2-pointing-fibers}、
-\ref{thm:qa-open-qp-canonical-as-image}および
-系~\ref{cor:qa-open-qp-h2-pointing-fibers}に記述する。
-独立した数学監査と文献照合の範囲は研究ノートに記録する。
+有限foundationと双対線束からの全整数復元は
+系~\ref{cor:qa-relative-as-line-decorated-foundation}、
+実際の相対heartの認識は定理~\ref{thm:qa-all-relative-square-as-heart}と
+系~\ref{cor:qa-all-relative-as-type-hearts}による。
+曲線型の元の標識と全Isomは
+定理~\ref{thm:qa-flat-curve-avatar-cross-equivalence}で回収し、
+平坦な点曲線表示が失敗する変形には向き付き二次式を用いる。
+これらの復元と、標準頂点の適合性を与える
+定理~\ref{thm:qa-all-as-relative-h2-pointing-fibers}を組み合わせることで、
+構造対象付きの相対曲面への忘却を定義する。
 
+QPのAS適合性と重み付き同型は有限方程式で扱えるが、
+その比較像はcanonical完成と線束の自明化を備えた部分である
+（定理~\ref{thm:qa-open-qp-canonical-as-image}）。
+固定Jacobian上に残る表示慣性は、pointedな圏同値の慣性と同一ではない。
+raw表示を剛体化した後のruling交換は相対mutationの比較となり、
+個々のpotential間の右同値は
+命題~\ref{prop:qa-raw-qp-isom-equations}の方程式で別に判定する。
 
-点曲線側の全noncubic相対族については、定理~\ref{thm:qa-symmetric-relative-pointed-heart}により
-構造対象を保つ比較が成立した。
-smooth spectral側の指定pointingについても、
-定理~\ref{thm:qa-spectral-avatar-pointed-involution}と
-命題~\ref{prop:qa-spectral-atkin-lehner-chi}で像の幾何同型類は決定した。
-このsmooth対応は定理~\ref{thm:qa-spectral-relative-nonfaithful-map}と
-命題~\ref{prop:qa-spectral-relative-quadratic-gerbe}により、
-非忠実な相対射とその二次線束gerbeとして記述できた。
-定理~\ref{thm:qa-spectral-no-stack-autoequivalence}は、別の構成でも
-一般点で表現可能なliftを得られないことを示す。
-第~\ref{sec:qa-spinor-pointing-obstruction}節はnoncubic由来の全四位相を判定し，
-rotated零番頂点と最小十本矢型零番頂点を反Serre生成障害で排除する．
-第~\ref{sec:qa-general-vertex-az}節は，非被約曲線・古典型を含む
-全分類AS型の標準頂点へ体上判定を拡張する．
-第~\ref{sec:qa-relative-vertex-determinants}節はこの判定を任意底変更に適合する二行列式開へ移し，
-第~\ref{sec:qa-relative-avatar-pointed-recognition}節はflat曲線型square族の零番・三番頂点の実際の相対$\HH$族を構成する．
-第~\ref{sec:qa-relative-avatar-heart-comparison}節は中間二頂点も同じheartで認識し，
-適合開上の実際のcubic族を復元する．全指定AS族の同じ相対heartとの比較は系~\ref{cor:qa-all-relative-as-type-hearts}で与える。
-系~\ref{cor:qa-spectral-involution-no-h2-extension}により、
-spectral対応を全noncubic境界からH2へ延長する目標は成立しない。
-境界を含む比較にはH2の外側に標的を広げ、
-二次積付きtorsion-free spectral対象などの適切なcompactificationを選ぶ必要がある。
-命題~\ref{prop:qa-spectral-flat-singular-boundary}は二つの平坦代数モデルを与えるが、
-その特殊fiberは周期Extを持つため、smoothなH2とは異なる境界対象である。
-第~\ref{sec:qa-tf-quad-artin}節では節点TF標的の有限型Artin性と
-balanced部分の群商表示、元のnoncubicの全忠実な開埋込みまで証明した。
-第~\ref{sec:qa-spectral-boundary-models}節では，二境界traitのgraph閉包を
-正則な$I_2/I_4$模型として構成し，有限\'etaleな符号被覆と二次線束を延長した．
-根対一致型には四捩れtranslationで補正した別の模型同型も存在するが，
-二conicの順序を交換する．入力二捩れの平方根障害は，任意の有限分岐後の
-最小正則模型にも残る．第~\ref{sec:qa-global-fricke-boundary}節では，
-全表示groupoidの正規化と平方根選択の比較から，自然な順序付きFricke射を
-全noncubicからbalanced標的へ延長し，線束境界上の全2-fiberと慣性を決定した．
-この標的の拡張はH2延長不能の結論と両立する．
-全整数ASの線束標識には有限型Artin表示の障害がある。
-命題~\ref{prop:qa-as-infinite-lines-no-common-atlas}は、
-重み付き表示が全整数ASをfppf局所にも被覆できない例を与える。
-一方、周期標識付きの許容窓とAS適合QPは有限型に表示される。
-raw QPの余剰慣性を除いた後のruling交換は相対mutationの比較である。
-個々のraw potential間の右同値は
-命題~\ref{prop:qa-raw-qp-isom-equations}の方程式で判定する。
+全整数ASの線束標識は、有限型表示には収まらない自由度を持つ。
+命題~\ref{prop:qa-as-infinite-lines-no-common-atlas}の障害により、
+幾何点ごとの周期化から一つのfppf被覆上での全整数の周期化を導くことはできない。
+曲線基底の冪零肥厚では系~\ref{cor:qa-curve-local-period-criterion}の判定があり、
+周期標識付きの許容窓とAS適合QPは有限型に表示される。
+この有限型部分と全AS族の区別は、表示を忘れた後にも残る。
+
+内在的な族と有限foundationの橋渡しは論文B、
+そこから得られるgood moduliとruling射の幾何は論文D、
+spectral双対化とその境界は論文Eに置く。
+Eの $H_2$ 非延長とtorsion-free標的への延長は、
+本稿のAS/heart認識の適用範囲を変えずに比較する別の標的の問題である。
+全平方根・ambientを含む忘却fiberの分類や、一般のraw表示群oidに対する
+cotangent Morita比較・CY構造の一般化は、本稿の結論に含めない。
 
 \section*{生成AIの利用}
 本稿の証明案の検討、計算コードの作成および文章の編集には ChatGPT を用いた。

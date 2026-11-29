@@ -1,0 +1,675 @@
+% !TeX root = ../nc-quadric-surface-spectral.tex
+% 2026-11-29 / v0.1。
+\section{OU四重射とPicard平方根の比較}
+\label{sec:qa-ou-picard-comparison}
+
+本節では、良モジュライ稿の命題~\ref{prop:qa-ou-fourfold-s4-monodromy}
+で固定した $G=V\rtimes S_4^{\mathrm{coord}}$ と $H=S_4^{\mathrm{coord}}$、
+および式~\eqref{eq:qa-ou-fourfold-diagonal}の有限四重射を用いる。
+点曲線のpencil表示とruling符号は同稿の命題~\ref{prop:qa-ou-pointcurve-quadric-pencil}、
+補題~\ref{lem:qa-ou-hodge-ruling-sign}を入力とする。
+
+\begin{proposition}[OU四重射の自然なtwisted $V$-torsor構造]
+\label{prop:qa-ou-twisted-fourfold-torsor}
+$X\subset\PP^3$ を、上の $G$ が自由に作用する
+非空な $G$-不変開部分とし、$B=X/G$、
+$Y=X/H$ と置く。
+$G$ の $V$ への線型作用
+$(v,\sigma):u\mapsto\sigma(u)$ を使い、
+$B$ 上の有限 étale 群スキーム
+\[
+ \mathcal V=X\times^{G}V_{\mathrm{lin}}
+ \tag{OU-V}\label{eq:qa-ou-twisted-sign-local-system}
+\]
+を定める。このとき $Y\to B$ は有限 étale 次数四であり、
+自然に $\mathcal V$-torsorである。
+特に、単なる四点集合ではなく、OU四重射には
+$\mathcal V$-torsor class
+\[
+ [Y]\in H^1_{\acute et}(B,\mathcal V)
+ \tag{OU-class}\label{eq:qa-ou-torsor-class}
+\]
+が定義される。
+一般に$\mathcal V$は定数群スキームではなく、
+その線型monodromyは $S_3\simeq\GL_2(\mathbb F_2)$ である。
+\end{proposition}
+\begin{proof}
+有限群の自由作用の商 $X\to B$ は有限 étale
+$G$-torsorである。
+$G/H\simeq V$ の同一視の下で
+$g=(v,\sigma)\in G$ は $V$ に
+$u\mapsto v+\sigma(u)$ で作用する。
+従って $Y\simeq X\times^G V_{\mathrm{aff}}$ である。
+$V$ の平行移動作用
+$(t,u)\mapsto t+u$ は、$G$ の線型作用とアフィン作用に対し
+\[
+ g(t+u)=\sigma(t)+g(u)
+\]
+を満たすから、$X$から降下して
+$\mathcal V\times_B Y\to Y$ を与える。
+$X$ 上でこの作用は四元集合 $V$ への自由かつ推移的な
+平行移動作用であるため、降下後もtorsorになる。
+$\mathcal V$ の線型monodromyは
+$G\to\GL(V)$ の像であり、前命題より $S_3$ である。
+\end{proof}
+
+\begin{proposition}[OU §5 と楕円四つ組 §4 の有限群の対]
+\label{prop:qa-ou-sign-elliptic-groups-pair}
+前命題の $G=V\rtimes S_4^{\mathrm{coord}}$ と
+$H=S_4^{\mathrm{coord}}$ に対し、
+$S_4^{\mathrm{coord}}$ の四座標のうち一つを指定する。
+その座標の安定化群を
+$S_3^{\mathrm{mark}}\subset S_4^{\mathrm{coord}}$ とすると
+\[
+ S_4^{\mathrm{coord}}=K_4\rtimes S_3^{\mathrm{mark}},
+ \qquad
+ G=(V\oplus K_4)\rtimes S_3^{\mathrm{mark}}.
+ \tag{OU-split}\label{eq:qa-ou-pair-splitting}
+\]
+$V$ と $K_4$ は共に $\mathbb F_2^2$ 上の
+標準的な $\mathrm{GL}_2(\mathbb F_2)$-作用を持つ。
+従ってOUの楕円四つ組表示
+\cite[\S4, (4.11)--(4.13)]{OU2014} の
+\[
+ G_{\mathrm{ell}}=
+ (\mathbb F_2^2{}_{z_1}\oplus
+  \mathbb F_2^2{}_{z_2})
+     \rtimes\mathrm{GL}_2(\mathbb F_2)
+\]
+に対し、次の\emph{抽象的な有限群と部分群の対}の同型が存在する。
+\[
+ (G,H)\simeq
+ \left(G_{\mathrm{ell}},
+       \mathbb F_2^2{}_{z_1}
+         \rtimes\mathrm{GL}_2(\mathbb F_2)\right).
+ \tag{OU-pair}\label{eq:qa-ou-elliptic-finite-pair}
+\]
+この同型では $V$ を $z_2$ の平行移動群へ、
+$K_4$ を $z_1$ の平行移動群へ送れる。
+従って双方の有限商表示に次数四の中間被覆という
+\emph{同じ群論的な型}が現れる。
+
+ただし、同型は座標の選択と二つの平行移動因子の区別を用いており、
+OU §4 の楕円四つ組空間と §5 の対角potential空間の間の
+$G$-同変双有理写像を構成したものではない。
+従って相対torsor classの一致はまだ結論しない。
+\end{proposition}
+\begin{proof}
+$K_4$ は二重互換からなる正規Klein四元群である。
+指定座標の安定化群 $S_3^{\mathrm{mark}}$ は
+$K_4$ と自明に交わり、位数は6であるから
+$S_4^{\mathrm{coord}}=K_4\rtimes S_3^{\mathrm{mark}}$。
+$K_4$ は $V$ 上に自明に作用する
+（$S_4^{\mathrm{coord}}\to\mathrm{GL}(V)$ の核だから）
+ので式~\eqref{eq:qa-ou-pair-splitting} が成り立つ。
+
+$V$ の非零三元は二対分割
+$12|34$, $13|24$, $14|23$ に対応する。
+$K_4$ の非単位三元は対応する二重互換
+$(12)(34)$, $(13)(24)$, $(14)(23)$ なので、
+これらを対応させると $S_4^{\mathrm{coord}}$-同変な
+群同型 $V\simeq K_4$ が得られる。
+$S_3^{\mathrm{mark}}$ は各三非零元を置換するため、
+両因子への作用は標準的な
+$\mathrm{GL}_2(\mathbb F_2)$-作用である。
+OU §4の式~(4.11)--(4.13) は
+$z_1,z_2$ の独立した二捩れ平行移動と、
+双方に対角的に作用する$\mathrm{SL}_2(\mathbb F_2)$
+（$\mathrm{SL}_2(\mathbb F_2)=\mathrm{GL}_2(\mathbb F_2)$）
+の半直積として書かれている。
+$K_4$ を $z_1$ 因子、$V$ を $z_2$ 因子へ
+送れば部分群 $H=K_4\rtimes S_3^{\mathrm{mark}}$
+まで含めて所望の同型を得る。
+指定座標の安定化群の選択を必要とするので、
+具体的な幾何的torsorの同型を含意しない。
+\end{proof}
+
+\begin{remark}[四点分岐曲線の二捩れ局所系との対応]
+\label{rem:qa-ou-ramification-2torsion-local-system}
+対角値 $x_1,\ldots,x_4$ を順序付けた開 $X$ 上では、
+四点分岐を持つ種数一曲線
+$E_{\mathrm{raw}}:\ y^2=\prod_{i=1}^4(t-x_i)$
+を考えられる（各 $x_i$ が相異なる開に制限する）。
+この曲線の $2$-torsion は
+四分岐点の偶数個の部分集合を全体集合との補集合で
+同一視した $V$ と一致し、
+$S_4^{\mathrm{coord}}$ が三つの非零点を置換する作用も
+式~\eqref{eq:qa-ou-projective-effective-group} と一致する。
+従ってpotential側で座標の符号変更を固定した後の
+OU符号局所系には、この未降下のraw四分岐曲線の$E_{\mathrm{raw}}[2]$という抽象模型がある。
+しかし偶数符号変更は一般に分岐点集合
+$\{x_1,\ldots,x_4\}\subset\PP^1$ 自体を変える。
+従って、この\emph{曲線}を何の比較もなく
+quintuple側の $B$ に降下させたり、
+論文Bの geometric quintuple の点曲線 $C$ と
+同一視したりしてはならない。
+確定したのは符号群の線型局所系 $\mathcal V$ である。
+\end{remark}
+
+
+\begin{theorem}[対角OU四重被覆の明示的spectral Kummer表示]
+\label{thm:qa-ou-spectral-kummer}
+標数零の体上で前命題の $G=V\rtimes S_4^{\mathrm{coord}}$ と
+$H=S_4^{\mathrm{coord}}$ を考える。
+$G$ が自由に作用し、$x_i\ne0$ と $x_i^2\ne x_j^2$ を満たす
+$\PP^3$ の $G$-不変稠密開をさらに縮めて $X^\circ$ とする。
+$B^\circ=X^\circ/G$、$Y^\circ=X^\circ/H$ と置く。
+このとき $B^\circ$ 上に、次の性質を持つ自然な相対楕円曲線
+$\mathcal E_{\mathrm{sp}}$ と二つのsectionが存在する。
+対角表示 $[x_1:\cdots:x_4]$ 上では、相対曲線は
+\[
+ E_{\mathrm{sp}}:\quad
+ y^2=\prod_{i=1}^{4}(t-x_i^2),\qquad
+ O=\infty_+,\qquad P_+=(0,c),\quad c=\prod_i x_i
+ \tag{OU-sp}\label{eq:qa-ou-spectral-elliptic}
+\]
+である。ただし $\infty_\pm$ は $y/t^2\to\pm1$ で指定する
+二つの無限遠点であり、$O$ を群法則の原点とする。
+このとき $B^\circ$ 上の有限 étale 四重被覆について
+\[
+ Y^\circ \ \xrightarrow{\ \sim\ }\
+ [2]^{-1}(P_+)
+ :=B^\circ\times_{\mathcal E_{\mathrm{sp}},P_+,[2]}
+                \mathcal E_{\mathrm{sp}}
+ \tag{OU-Kum}\label{eq:qa-ou-spectral-kummer}
+\]
+という同型がある。特に群局所系の同型
+$\mathcal V|_{B^\circ}\simeq\mathcal E_{\mathrm{sp}}[2]$ の下で
+\[
+ [Y^\circ]=\delta_{[2]}(P_+)
+ \quad\text{in }H^1_{\acute et}
+                  (B^\circ,\mathcal E_{\mathrm{sp}}[2]).
+ \tag{OU-Kum-class}\label{eq:qa-ou-spectral-kummer-class}
+\]
+論文Bの $[-2]$-規約では、同じ四重torsorは
+$[-2]^{-1}(-P_+)$ と書ける。
+\end{theorem}
+\begin{proof}
+$x_i$ を同時に $\lambda$ 倍すれば
+$t\mapsto\lambda^2t$、$y\mapsto\lambda^4y$ で曲線と
+$O,P_+$ は同型になる。この重み二・四の変換は射影座標の
+変更と両立する。偶数符号変更は $x_i^2$ と $c$ を保ち、
+座標置換は四つの因子を並べ替えるので、
+曲線、二つの無限遠点、$P_+$ は $G$-同変に降下する。
+$x_i^2$ が相異なるため、曲線は滑らかな種数一曲線である。
+
+$\prod_{i=1}^4(z-x_i)=
+ z^4-s_1z^3+s_2z^2-s_3z+c$ と置き、
+\[
+ q(t)=t^2+s_2t+c,\qquad \ell(t)=s_1t+s_3
+\]
+とする。恒等式
+\[
+ \prod_i(t-x_i^2)=q(t)^2-t\ell(t)^2
+ \tag{OU-factor}\label{eq:qa-ou-spectral-factorization}
+\]
+が多項式環で成り立つ。
+$s_1\ne0$ の開では
+\[
+ t_0=-s_3/s_1,\qquad
+ Q_x=(t_0,-q(t_0))\in E_{\mathrm{sp}}
+ \tag{OU-half-explicit}\label{eq:qa-ou-spectral-halfpoint}
+\]
+が定まる。必要ならすべての偶数符号変更について
+$s_1\ne0$ となる $G$-不変開へ縮める。
+$P_-=(0,-c)$ と書けば、一般点で
+\[
+ \operatorname{div}(y+q(t))
+   =P_-+2Q_x-2\infty_+-\infty_-,
+ \qquad
+ \operatorname{div}(t)
+   =P_++P_- -\infty_+-\infty_- .
+\]
+第一式は、式~\eqref{eq:qa-ou-spectral-factorization} により
+$y+q$ が $t=t_0$ で二重に消え、$t=0$ で単純に消えることと、
+両無限遠点での極位数がそれぞれ二・一であることから従う。
+二つの主因子の差を取ると
+$2(Q_x-O)\sim P_+-O$ なので、$[2]Q_x=P_+$ である。
+
+$s_i$ は座標置換に不変である。
+同時符号反転は $(s_1,s_3)\mapsto(-s_1,-s_3)$、
+$(s_2,c)\mapsto(s_2,c)$ と作用し、$Q_x$ は不変である。
+従って式~\eqref{eq:qa-ou-spectral-halfpoint} は
+$H$-不変であり、$Y^\circ\to[2]^{-1}(P_+)$ を定める。
+一般点でこの射は四つの異なる半点を与える。
+実際、$x=(1,2,3,5)$ とし、全体符号反転を除いた四つの
+偶数符号選択を取ると、$t_0$ の値は
+\[
+ -61/11,\qquad29/5,\qquad19/3,\qquad-11
+\]
+であり相異なる。この計算は
+\path{computations/verify_ou_spectral_halving.py} でも確認できる。
+従って有限 étale 次数四の両被覆の射は、
+さらに適切な $G$-不変稠密開に縮めれば同型となる。
+
+四つの根の差は $\mathcal E_{\mathrm{sp}}[2]$ に属する。
+符号変更による四つの半点の推移的な作用から
+$V\simeq\mathcal E_{\mathrm{sp}}[2]$ が得られ、
+座標置換による三つの非零元の作用とも両立する。
+これは四分岐点の偶数部分集合を全体集合で割った
+標準的な $S_4$-加群の同型に等しい。
+よって同型は有限群局所系およびそのtorsor作用を保ち、
+Kummer列から最後の式が従う。
+\end{proof}
+
+\begin{proposition}[分岐点の四重射は別のtorsorである]
+\label{prop:qa-ou-spectral-branch-not-sign}
+同じ $B^\circ$ 上で、
+$E_{\mathrm{sp}}$ の四つの分岐点
+$R_i=(x_i^2,0)$ が定める次数四の有限 étale 被覆を
+$R\to B^\circ$ とする。原点を $P_+$ に取り直すと
+\[
+ R\simeq [2]^{-1}(P_--P_+)
+\]
+であるが、一般に $R$ とOUの $Y^\circ$ は
+$B^\circ$ 上の被覆として同型でない。
+前者の $G$-monodromyの核は $V$、後者の核は $K_4$ である。
+\end{proposition}
+\begin{proof}
+$t-x_i^2$ と $t$ の主因子の比較から
+$2R_i\sim P_++P_-$、従って
+$2(R_i-P_+)\sim P_--P_+$ である。
+一方、$G$ の符号変更群 $V$ は各 $x_i^2$ を固定し、
+$R_i$ の四枚には自明に作用する。
+その四枚の置換群は座標群 $S_4^{\mathrm{coord}}$ 全体で、
+monodromyの核は $V$ である。
+OU四重被覆の核は前命題の $K_4$ であり、$V\ne K_4$。
+同じ連結Galois被覆 $X^\circ\to B^\circ$ により
+trivializeされる二つの有限被覆が同型なら
+対応する $G$-集合も同型でなければならない。
+しかし作用核が異なるので同型ではない。
+\end{proof}
+\begin{remark}[spectral Kummerとquintupleの相対比較の区別]
+\label{rem:qa-ou-spectral-vs-quintuple}
+定理~\ref{thm:qa-ou-spectral-kummer} の主張は
+OU四重射自身のspectral Kummer同型である。
+これをquintupleの点曲線のPicard根へ同定するには、
+後続の命題~\ref{prop:qa-ou-pointcurve-quadric-pencil}
+による二quadric鉛筆とrulingの認識に加え、
+補題~\ref{lem:qa-ou-hodge-ruling-sign} による
+$P_+\leftrightarrow\mathcal L_2$ の符号が必要である。
+それらを合わせて定理
+~\ref{thm:qa-ou-diagonal-picard-torsor} は
+滑らかな対角一般開での実際のtorsor同型を与え、
+系~\ref{cor:qa-ou-relative-regular-semisimple-potential}
+は正則半単純potentialの相対版を与える。
+一般geometric quintupleへの群oid比較と
+pointed忘却の全慣性・fiberはここから自動的には従わない。
+\end{remark}
+
+
+\begin{theorem}[滑らかな対角開でのOU四重射とPicard根の同一視]
+\label{thm:qa-ou-diagonal-picard-torsor}
+定理~\ref{thm:qa-ou-spectral-kummer} の$G$-自由な
+稠密開を、$C$が滑らか、$x_i\ne0$、
+$x_i^2$が相異なる開へ縮める。
+$\mathcal L_0$ を原点とするruling対応は
+\[
+ \Theta:E_{\mathrm{sp}}\xrightarrow{\sim}\operatorname{Pic}^0(C),
+ \qquad z\longmapsto\mathcal M_z\mathcal L_0^{-1},
+ \qquad \Theta(P_+)=N:=\mathcal L_2\mathcal L_0^{-1}
+\]
+を満たし、従って
+\[
+ [2]^{-1}(P_+)\xrightarrow[\ Q\mapsto-\Theta(Q)\ ]{\sim}
+ [-2]^{-1}(N)
+ \tag{OU-Pic}\label{eq:qa-ou-generic-picard-identification}
+\]
+は $\Theta[2]$ に関してtorsor同型である。
+Jacobian、指定点$N$、このtorsor同型は
+偶数符号変更、$S_4$座標置換、同時スカラーに同変であり、
+対角商の滑らかな稠密開に降下する。
+これは\emph{Jacobianと指定点・torsorの降下}であって、
+粗GIT全体へのuniversal曲線の降下や
+全quintuple表示スタックの同値ではない。
+\end{theorem}
+\begin{proof}
+命題~\ref{prop:qa-ou-pointcurve-quadric-pencil} の
+ruling被覆と前補題より $\Theta(P_+)=N$。
+定理~\ref{thm:qa-ou-spectral-kummer} では $[2]Q_x=P_+$、
+従って $[-2](-\Theta(Q_x))=N$。
+$-v=v$（$v$は二捩れ）なのでtorsor作用も保つ。
+
+偶数符号変更は $X\mapsto D_\epsilon X$、
+$D_\epsilon\in SO(q)$（target側）で実現される。
+$q\circ X$ と$C$、二quadricの第一rulingを保つため
+$\mathcal L_0,\mathcal L_2,N$は不変である。
+座標置換 $\sigma$ は行列式$+1$の符号付き置換
+$R_\sigma\in SO(q)$を取り、
+$(X,u)\mapsto(R_\sigma XR_\sigma^{-1},R_\sigma u)$
+で実現する。両側とも$SO(q)$なので第一rulingを保つ。
+異なる$R_\sigma$の差は、対角の偶数符号行列で
+各$q_t$と可換、各rulingを個別に保つ。
+よって$\operatorname{Pic}^2(C)$上の誘導射は選択に依存せず
+合成にも整合する。半点$Q_x$は$x_i$の対称式であり置換不変、
+偶数符号群は二捩れ平行移動で作用する。
+同時スカラーは$(X,t,y)\mapsto
+(\lambda X,\lambda^2t,\lambda^4y)$を誘導し、
+$C$、指定ruling、torsor式を保つ。
+以上の降下データから有限étale降下で結論を得る。
+\end{proof}
+
+\begin{corollary}[正則半単純potentialの非対角・相対Hodge構成]
+\label{cor:qa-ou-relative-regular-semisimple-potential}
+$k$ は代数閉体、$\operatorname{char}k=0$とする。
+$S$ を任意の$k$-スキーム、$(U,q)$ を
+第一rulingの向きを付けた相対Segre型の
+階数四の非退化二次束とする。
+$q$-自己随伴な$X\in\End_S(U)$ が可逆で、
+$f(t)=\det(tI-X^2)$ の判別式が可逆、
+相対曲線
+\[
+ C=\{q(u)=q(Xu)=0\}\subset\PP_S(U)
+\]
+が滑らかであると仮定する。
+このとき相対的なruling被覆
+$\mathcal E_{\mathrm{sp}}\to S$ と
+$\Pic^2_{C/S}$ は
+$\infty_+\mapsto\mathcal L_0$、
+$(0,\det X)\mapsto\mathcal L_2$ の下で
+任意の基底変更と可換に同型となる。
+特に $\mathcal E_{\mathrm{sp}}\simeq\Pic^0_{C/S}$
+は群スキーム同型であり、
+$P_+=(0,\det X)$ は
+$N=\mathcal L_2\mathcal L_0^{-1}$ に対応する。
+
+$X$の特性多項式を
+\[
+ \det(zI-X)=z^4-s_1z^3+s_2z^2-s_3z+c
+\]
+とし、$s_1$が可逆な開で
+$t_0=-s_3/s_1$ と置く。
+必要なら $f(t_0)$ が可逆な開へ縮める。
+この開上で、特性係数だけを使うsection
+\[
+ Q_X=\bigl(t_0,-(t_0^2+s_2t_0+c)\bigr)
+ \in\mathcal E_{\mathrm{sp}}(S)
+ \tag{OU-relative-half}\label{eq:qa-ou-relative-halfpoint}
+\]
+は$[2]Q_X=P_+$を満たす。
+従って $a_X=-\Theta(Q_X)$ は
+$[-2]a_X=N$ という相対Picard根を与える。
+このsectionは$SO(q)$共役と任意の基底変更に自然である。
+\end{corollary}
+\begin{proof}
+$X$ の固有値の二乗が相異なるので、有限étale局所に
+その固有線が分解する。$q$-自己随伴性により
+異なる固有線は直交し、$q$の非退化性から各固有線は
+非等方的である。さらにétale局所に長さ一の
+固有ベクトルを選び、向きを合わせれば
+$SO(q)$-正規直交基底で$X$を対角化できる。
+この表示上のruling二重被覆とPicardの同定は
+命題~\ref{prop:qa-ou-pointcurve-quadric-pencil} と
+補題~\ref{lem:qa-ou-hodge-ruling-sign} による。
+異なる対角化の差は$SO(q)$であり、
+その作用は第一rulingを保つため
+同型がétale降下して任意の底変更と可換になる。
+$\det X$ の符号も向きを保つ基底変更で不変である。
+
+次に$X$の特性係数は対角化後の$x_i$の基本対称式で、
+従って恒等式
+\[
+ \det(tI-X^2)
+   =(t^2+s_2t+c)^2-t(s_1t+s_3)^2
+\]
+は$S$上で成立する。
+式~\eqref{eq:qa-ou-relative-halfpoint} が相対曲線上のsection
+であることと、$[2]Q_X=P_+$は
+定理~\ref{thm:qa-ou-spectral-kummer} の除数計算を
+étale局所に適用して得られる。
+これらは相対Picard群におけるsectionの等式なので
+降下し、基底変更とも可換である。
+特性係数は$SO(q)$共役不変だからsectionの自然性も従う。
+\end{proof}
+
+\begin{remark}[偶数符号群と残る比較]
+\label{rem:qa-ou-ruling-orientation}
+奇数個の符号変更は$\det X$を反転させ、
+$P_+\leftrightarrow P_-$、
+$\mathcal L_2\leftrightarrow H_C\mathcal L_2^{-1}$を交換する。
+従って指定点を保つ商には偶数符号群が必要である。
+定理は対角の滑らかな一般開に限る。
+非対角quintupleの全相対族、全GIT compactification、
+剛体化後の慣性・微分・pointed fiber、
+nodal・cuspidal境界への延長は未解決である。
+\end{remark}
+
+\begin{corollary}[OU classとPicard Kummer classの正確な比較条件]
+\label{cor:qa-ou-picard-h1-criterion}
+$S\to B$ を滑らかな非線型geometric quintupleの
+有限型基底への射とし、その相対点曲線のJacobianを
+$E=\Pic^0_{C/S}$、$N=\mathcal L_2\mathcal L_0^{-1}$ とする。
+$S$ 上の有限 étale 群スキームの\emph{実際の同型}
+\[
+ \varphi:\mathcal V_S\xrightarrow{\sim}E[2]
+\]
+が構成された場合には、OU四重射の引戻しと
+適合Picard根空間 $T_N$ が$E[2]$-torsorとして
+同型となる必要十分条件は
+\[
+ \varphi_*([Y]|_S)=\delta_{[-2]}(N)
+ \quad\text{in }H^1_{\acute et}(S,E[2]).
+ \tag{OU-vs-PR}\label{eq:qa-ou-vs-picard-h1}
+\]
+この同型$\varphi$の構成と等式の検証は未解決であり、
+OUの次数四とH2への忘却次数の同一性も含意しない。
+\end{corollary}
+\begin{proof}
+前命題はOU側の $\mathcal V$-torsor classを、
+補題~\ref{lem:qa-picard-kummer-torsor} はPicard側の
+$E[2]$-torsor classを与える。
+群スキーム同型$\varphi$で前者の構造群を移すと、
+二つのtorsorが同型であることと、
+それらの $H^1$ class が一致することは同値である。
+\end{proof}
+
+\begin{lemma}[potential側で検証できる同変半点の判定]
+\label{lem:qa-ou-equivariant-halfpoint-test}
+系~\ref{cor:qa-ou-picard-h1-criterion} の状況で、
+$P=Y\times_BS$ をOU四重torsorとし、
+$\varphi:\mathcal V_S\xrightarrow{\sim}E[2]$ を
+群スキームの同型とする。
+$P$ の $\mathcal V_S$-作用を $p\mapsto p+v$ と書く。
+このときOU四重torsorと相対Picard根torsor $T_N$ が
+$\varphi$ に関して同型であることは、
+\emph{potential側への引戻し} $E_P\to P$ 上に
+section $a\in E(P)$ が存在し、
+\[
+ [-2]a=N|_P,\qquad
+ a(p+v)=a(p)+\varphi(v)
+ \quad
+ (p\in P,\ v\in\mathcal V_S)
+ \tag{OU-half}\label{eq:qa-ou-equivariant-halfpoint}
+\]
+を満たすことと同値である。
+ここで第二式は $P\times_S\mathcal V_S$ 上の
+二つのsectionの等式として読む。
+従って「potential表示が適合Serre根を自然に選ぶ」
+という予想を証明するには、単に各幾何点で四つの根が
+存在することでは足りず、式~\eqref{eq:qa-ou-equivariant-halfpoint}
+の\emph{相対的かつ同変}な半点を構成する必要がある。
+\end{lemma}
+\begin{proof}
+求めるtorsor同型 $P\to T_N$ を $T_N\subset E$ に
+合成したものが section $a$ を与える。
+$T_N$は$E[2]$の平行移動で作用するtorsorなので、
+その同変性は第二式に等しい。
+逆にそのような $a$ があれば
+$p\mapsto(p,a(p))$ は $S$ 上の射 $P\to T_N$ を定め、
+第二式により$\varphi$-equivariantである。
+torsor間の同変射はfppf局所で
+群の平行移動に帰着し、必ず同型となる。
+\end{proof}
+
+\begin{proposition}[適合Picard平方根の幾何fiberの濃度]
+\label{prop:qa-picard-roots-degeneration-count}
+論文Bの非線型geometric cubic quintupleの相対曲線
+$C\to S$ と $N\in\Pic^0_{C/S}(S)$ を考え、
+同論文 \cite[\PaperRef{B}{lem:picard-halves}]{QuadricModuli2026}
+の平方根空間
+\[
+ T=S\times_{\Pic^0_{C/S},[-2]}\Pic^0_{C/S}
+ \tag{PR-4}\label{eq:qa-picard-root-torsor}
+\]
+を取る。これは $S$ 上 étale 全射である。
+滑らかな楕円曲線の locus $S_{\mathrm{sm}}$ 上では
+$T_{S_{\mathrm{sm}}}\to S_{\mathrm{sm}}$ は
+$\Pic^0_{C/S}[2]$-torsorであり、有限 étale 次数四である。
+各代数閉幾何点での平方根の個数は、曲線が
+滑らかな楕円曲線、既約一節点の種数一曲線、
+既約一尖点の種数一曲線である場合、それぞれ
+\[
+ \begin{array}{c|ccc}
+ C_{\bar s}&\text{smooth elliptic}&\text{nodal}&\text{cuspidal}\\ \hline
+ \Pic^0(C_{\bar s})&E&\mathbb G_m&\mathbb G_a\\
+ \#T_{\bar s}&4&2&1
+ \end{array}
+ \tag{PR-count}\label{eq:qa-picard-root-count}
+\]
+となる。従って滑らかなfiberと節点fiberが同じ連結基底族に
+現れるとき、$T\to S$ はその族上で有限 étale
+\emph{次数四のまま}延長することはできない。
+\end{proposition}
+\begin{proof}
+$\Pic^0_{C/S}$ は滑らかな相対一次元可換群代数空間で、
+$[-2]$ は étale 全射であることを論文Bの
+\cite[\PaperRef{B}{lem:picard-halves}]{QuadricModuli2026} が示す。
+滑らかな種数一のfiberのPicard零成分は楕円曲線の
+相対Jacobianであり、$[-2]$ は有限 étale
+次数 $2^{2}=4$ のisogenyである。
+そのpullbackは四点の$E[2]$-torsorとなる。
+
+一節点曲線の正規化は $\PP^1$ で、節点の二つの原像の
+fiberの貼合せスカラーにより
+$\Pic^0\simeq\mathbb G_m$ となる。
+$[-2]$ は $z\mapsto z^{-2}$ なので、
+代数閉体の各非零値の逆像は二点である。
+一尖点曲線では正規化との貼合せの一次jetの加法群から
+$\Pic^0\simeq\mathbb G_a$ となる。
+$[-2]$ は $z\mapsto-2z$、従って一意の平方根を持つ。
+いずれも標数零では étale である。
+最後の主張は有限 étale 射の次数が連結基底上で
+局所定数となることから従う。
+\end{proof}
+
+\begin{corollary}[節点退化へのOU有限射とPicard根空間の同一視は不可能]
+\label{cor:qa-ou-nodal-compactification-obstruction}
+$S$ を連結な局所有限型 $k$-スキームとし、
+滑らかな楕円曲線のfiberと既約一節点のfiberを含む
+非線型geometric cubic曲線族 $C\to S$ と
+$N\in\Pic^0_{C/S}(S)$ を取る。
+さらに $S\to\overline M_{\mathrm{qui}}$ が定義され、
+OUの有限GIT射
+$\overline M_{\mathrm{pot}}\to\overline M_{\mathrm{qui}}$
+を $S$ へ基底変更した有限射を $Y_S\to S$ とする。
+このとき $Y_S$ とPicard根空間
+\[
+ T_N=S\times_{\Pic^0_{C/S},[-2]}\Pic^0_{C/S}
+\]
+は、\emph{基底$S$上のスキームまたは代数空間として同型でない}。
+従って一般の滑らかなlocus上で両torsorを同一視できたとしても、
+節点fiberを含む基底全体へ同じ$\Pic^0[-2]$空間のままで
+その同型を延長することはできない。
+\end{corollary}
+\begin{proof}
+OUの射は有限なので任意基底変更 $Y_S\to S$ も有限である。
+一方、論文B \cite[\PaperRef{B}{lem:picard-halves}]{QuadricModuli2026}
+により$T_N\to S$はétale全射である。
+もし両者が同型なら$T_N\to S$は有限étaleとなり、
+連結基底上では一定次数を持つ。
+しかし前命題~\ref{prop:qa-picard-roots-degeneration-count} により、
+smooth elliptic fiberでは4点、既約nodal fiberでは2点である。
+これに矛盾する。
+\end{proof}
+
+\begin{remark}[有限被覆のtorsorと慣性の別々の比較]
+\label{rem:qa-ou-picard-fourfold-not-identical}
+OUの$\mathcal V$と相対Jacobianの$E[2]$の
+抽象的な四元性だけではtorsor classは同定できない。
+滑らかな対角一般開でのclass一致は
+定理~\ref{thm:qa-ou-diagonal-picard-torsor} により
+Hodge符号を用いて証明した。
+正則半単純potentialの相対版は
+系~\ref{cor:qa-ou-relative-regular-semisimple-potential}
+にあるが、元の一般quintupleのすべての族に
+拡張された相対群oid同値ではない。
+加えて命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+の残留$\mu_2^2$慣性は根の四同型類を固定するが、
+根torsorの$E[2]$構造群は根を推移的に動かす。
+節点・尖点における式~\eqref{eq:qa-picard-root-count}
+はPicard根空間のfiber数であり、
+OU有限射の分岐fiberや内在的$\HHstack$の
+忘却fiberの数ではない。
+\end{remark}
+
+\begin{proposition}[OU楕円四つ組の $z_2$ と適合Picard根]
+\label{prop:qa-ou-elliptic-half-coordinate}
+滑らかな楕円曲線 $E$ に原点 $o$ を取り、
+Okawa--Ueda \cite[\S4, (4.12)--(4.13)]{OU2014}
+の楕円四つ組を
+\[
+ (E,\mathcal L_0,\mathcal L_1,\mathcal L_2)
+ =
+ (E,\OO_E(2o),\OO_E(2z_1),\OO_E(2z_2))
+\]
+と書く。論文Bの
+$N=\mathcal L_2\mathcal L_0^{-1}\in\Pic^0(E)$ に対する
+$a^{-2}=N$ の解集合は
+\[
+ \left\{
+ \OO_E(o-z_2)\otimes\xi:\xi\in E[2]
+ \right\}
+ \tag{OU-PR}\label{eq:qa-ou-elliptic-half-coordinate}
+\]
+である。従ってOUの楕円四つ組の birational 表示において、
+$\mathcal L_0,\mathcal L_1,\mathcal L_2$ を固定したまま
+$z_2$ に2-torsionを加える操作は、
+\emph{対応するPicard平方根の四つの選択}に一致する。
+これは式~(4.13)の $(\mathbb Z/2)^4$ のうち
+$z_2$ に作用する一つの $(\mathbb Z/2)^2$ の因子である。
+
+ただし、式~\eqref{eq:qa-ou-fourfold-diagonal} の
+potential GITからquintuple GITへの次数四の
+\emph{四つのsheet}がこの $z_2$ 因子のtorsorと同型であることは、
+この命題の結論ではない。
+\end{proposition}
+\begin{proof}
+$N=\OO_E(2z_2-2o)$ であるから
+$a_0=\OO_E(o-z_2)$ は
+$a_0^{\otimes(-2)}=N$ を満たす。
+二つの根$a,a_0$の比は二乗が自明な
+$\Pic^0(E)[2]=E[2]$ の元であり、逆にその全元は解を与える。
+$z_2$ の取り換え $z_2\mapsto z_2+t$（$2t=0$）は
+$\OO_E(2z_2)$ を変えず、$a_0$ を
+$\OO_E(-t)$ 倍する。従って四つの選択と自由かつ推移的に対応する。
+OUの式~(4.11)--(4.13)は $z_1,z_2$ の独立した
+2-torsion平行移動を含むので、最後の因子の同定も従う。
+\end{proof}
+
+\begin{lemma}[Picard平方根のKummer class]
+\label{lem:qa-picard-kummer-torsor}
+滑らかな楕円曲線の相対族 $E\to S$ と
+$N\in E(S)$ に対し、平方根空間
+$T_N=S\times_{E,[-2]}E$ の
+$E[2]$-torsor class は、étale siteのKummer列
+\[
+ 0\longrightarrow E[2]\longrightarrow E
+ \xrightarrow{[-2]}E\longrightarrow0
+\]
+から得られる連結写像による
+$\delta_{[-2]}(N)\in H^1_{\mathrm{\acute et}}(S,E[2])$
+である。
+従って、同じ基底上でOUの四重射に
+$E[2]$-torsor構造を与える局所系の同型を
+別途構成できた場合に限り、そのtorsorとPicard根空間が同型となる
+必要十分条件は二つの $H^1$ class の一致である。
+\end{lemma}
+\begin{proof}
+$[-2]$ は滑らかな楕円群スキーム上の有限étale isogenyで
+核は$E[2]$なので、示した短完全列はétale層として完全。
+$N$ の局所持上げの差から得るČech 1-cocycleこそ
+$T_N$ のtorsor classである。
+比較先にも同じ構造群スキームを同定した後は、
+torsorの同型類の分類が$H^1$で与えられることから従う。
+\end{proof}
+

@@ -1,0 +1,761 @@
+% !TeX root = ../nc-quadric-surface-good-moduli.tex
+% 2026-11-29 / v0.1。
+\subsection{楕円rulingの慣性と局所粗分岐}
+
+\begin{proposition}[楕円型のruling交換自己同値の正確な二捩れ条件]
+\label{prop:qa-elliptic-ruling-swap-two-torsion}
+$k$を標数零の代数閉体とし、
+滑らかな楕円許容四つ組$U=(E,L_0,L_1,L_2)$の
+$\eta=[L_1]-[L_0]$、$\delta=[L_2]-[L_0]$が
+\[
+ \delta\ne0,\quad \eta\notin\{0,\delta,2\delta\}
+\]
+を満たすとする。特に$U$とruling交換後の
+$R(U)$は両方ともgeometric cubic表示を持つ。
+このとき、次の条件は同値である。
+\[
+ \begin{gathered}
+ \text{$U$と$R(U)$が曲線同型を介して同型な四つ組である},\\
+ \text{対応するpointed対象に二つのnormal foundationを
+ 交換する自己同値がある},\\
+ \delta\in E[2]\quad\text{または}\quad
+ \eta-\delta\in E[2].
+ \end{gathered}
+ \tag{OU-swap-locus}\label{eq:qa-ou-elliptic-ruling-swap-locus}
+\]
+したがって一般二重忘却の二つのsheetは、
+少なくとも幾何同型類の上ではこの二つの閉条件で
+一致し得る。しかし、これだけから
+スタック射の分岐や有限étale性の失敗は結論しない。
+
+さらに上の条件を満たす点が
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}の
+正則半単純領域にも属するとき、
+内在的pointed自己同値群は、
+指定foundationを保つ$\mu_2^2$を指数二の部分群として持つ。
+従って全幾何的慣性の位数は八である。
+群拡大の分裂型や法方向への作用は
+この命題では決定しない。
+\end{proposition}
+\begin{proof}
+論文B
+\cite[\PaperRef{B}{lem:elliptic-two-reflections}]{QuadricModuli2026}
+によるruling交換は
+$(\eta,\delta)\mapsto(2\delta-\eta,\delta)$である。
+任意の楕円曲線の自己同型はtranslationと
+$\epsilon\in\Aut(E,0)$の合成であり、
+translationは$\Pic^0(E)$の差に自明に作用する。
+従って二四つ組が同型なら
+\[
+ \epsilon(\delta)=\delta,\qquad
+ \epsilon(\eta)=2\delta-\eta
+ \tag{OU-swap-eq}\label{eq:qa-ou-ruling-swap-epsilon}
+\]
+が必要である。
+逆にこの条件が成立すれば、まず
+$[2]:E\to E$の全射性でtranslationを選んで
+最初の次数二線束を一致させる。
+二つの差が一致しているため残りの次数二線束も一致し、
+四つ組同型が得られる。
+補題~\ref{lem:qa-ou-cm-no-extra-two-cubic-automorphisms}
+により、追加の複素乗法自己同型はこの条件を満たさない。
+よって$\epsilon\in\{\pm1\}$であり、
+$\epsilon=1$なら式~\eqref{eq:qa-ou-ruling-swap-epsilon}
+は$2(\eta-\delta)=0$と同値、
+$\epsilon=-1$なら同式は$2\delta=0$と同値である。
+よって第三条件と第一条件は同値となる。
+
+第一条件と第二条件の同値は、論文Bの
+\cite[\PaperRef{B}{cor:two-intrinsic-foundations},
+\PaperRef{B}{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+による。二つのnormal foundationは全ての候補を尽くし、
+その相対mutationは実際のpointed exact同値に対応する。
+四つ組同型はnormal helixの全窓を復元するから、
+ruling交換自己同値を与える。
+逆にそのような自己同値は二四つ組の同型を誘導する。
+
+最後に正則半単純領域で指定foundationを保つ自己同値群は、
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}と
+上記groupoidの全充満性から$\mu_2^2$である。
+ruling交換成分は存在するときこの部分群とは異なる
+一つの剰余類となるため、全慣性は位数八である。
+\end{proof}
+
+\begin{proposition}[spectral座標での二つの二捩れ特別座の方程式]
+\label{prop:qa-ou-spectral-torsion-divisors}
+命題~\ref{prop:qa-ou-pointcurve-quadric-pencil}の
+正則半単純な対角potentialで
+$x_i\ne0$、$x_i^2$が互いに異なるとする。
+$x_i^2$の基本対称式を$e_1,e_2,e_3,e_4$、
+$c=\prod_i x_i$（従って$e_4=c^2$）と書く。
+$\infty_+$を原点とする
+$E_{\mathrm{sp}}:y^2=\prod_i(t-x_i^2)$上で
+$O_-=\infty_-$、$P_\pm=(0,\pm c)$と置く。
+すると前述のruling同型
+$\Theta:E_{\mathrm{sp}}\simeq\Pic^0(C)$に関して
+\[
+ \Theta(O_-)=\eta:=\mathcal L_1\mathcal L_0^{-1},
+ \quad \Theta(P_+)=\delta:=\mathcal L_2\mathcal L_0^{-1},
+ \quad \Theta(P_-)=\eta-\delta.
+\]
+さらに、
+\[
+ \begin{split}
+ \delta\in\Jac(C)[2]&\ \Longleftrightarrow\
+                  e_3+e_1c=0,\\
+ \eta-\delta\in\Jac(C)[2]&\ \Longleftrightarrow\
+                  e_3-e_1c=0 .
+ \end{split}
+ \tag{OU-torsion-div}\label{eq:qa-ou-torsion-divisors}
+\]
+従って$e_1c\ne0$の正則半単純開では
+二つの特別座は互いに交わらない。
+実際、$x=(1,2,3,-6)$は前者に、
+$x=(1,2,3,6)$は後者に属し、
+どちらも$e_1=50$で$x_i^2$は相異なる。
+この二例の曲線は同じ$j$-不変量
+$135487869158881/51438240000\ne0,1728$を持つ。
+\end{proposition}
+\begin{proof}
+$\infty_\pm$は$t=\infty$の二ruling、
+$P_\pm$は$t=0$の二rulingである。
+命題~\ref{prop:qa-ou-pointcurve-quadric-pencil}と
+補題~\ref{lem:qa-ou-hodge-ruling-sign}により、
+それぞれ$\mathcal L_0,\mathcal L_1$、
+$\mathcal L_2,\mathcal L_0\mathcal L_1\mathcal L_2^{-1}$
+に対応する。原点を$\mathcal L_0$に取れば
+初めの三式を得る。
+
+$f(t)=t^4-e_1t^3+e_2t^2-e_3t+c^2$とし、
+\[
+ b=-e_1/2,\qquad d=e_2/2-e_1^2/8,\qquad
+ u=y+t^2+bt+d,\quad v=tu
+\]
+と置く。$\infty_+$で$u,v$の極位数は$2,3$であり、
+$\infty_-$では両者正則なので、
+原点$\infty_+$の一般化Weierstrass座標を与える。
+直接展開すると
+\[
+ v^2+buv-(bd+e_3/2)v
+   =\frac12u^3-du^2+\frac{d^2-c^2}{2}u .
+ \tag{OU-W}\label{eq:qa-ou-spectral-weierstrass}
+\]
+$P_\pm$は$(u,v)=(d\pm c,0)$に移る。
+このWeierstrass曲線で点が二捩れである条件は、
+負元を取る対合に固定されること、すなわち
+$2v+bu-(bd+e_3/2)=0$である。
+$P_\pm$に代入すれば左辺は
+$-(e_3\pm e_1c)/2$になるので二条件が従う。
+
+両方成立すれば$e_3=0=e_1c$であり、
+$c\ne0$だから$e_1=0$を強制する。
+最後の例では$e_3=1800$、
+$c=\mp36$、$e_1=50$であり、各方程式を満たす。
+四つの根$1,4,9,36$の相異性と、
+式~\eqref{eq:qa-ou-quintuple-j}による
+$j$の値も直接計算できる。
+\end{proof}
+
+\begin{proposition}[二つの二捩れ特別座での全pointed慣性群の型]
+\label{prop:qa-elliptic-special-inertia-group-types}
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}の
+滑らかな許容楕円四つ組が、正則半単純な
+quintuple開に属するとする。
+$\delta,\eta-\delta$の二捩れ性が次のいずれか
+一方だけ成立する場合、対応するpointed対象$y$の
+全幾何的自己同値群はそれぞれ
+\[
+ \begin{array}{c|c}
+ \eta-\delta\in E[2]\setminus\{0\},\
+ \delta\notin E[2] &\Aut_{\HHstack}(y)\simeq C_4\times C_2\\
+ \delta\in E[2]\setminus\{0\},\
+ \eta-\delta\notin E[2] &\Aut_{\HHstack}(y)\simeq C_2^3 .
+ \end{array}
+ \tag{OU-special-I}\label{eq:qa-ou-special-inertia-group-types}
+\]
+ここで$C_m$は位数$m$の巡回群である。
+両二捩れ条件が同時に成り立つ部分は
+この命題の対象外である。
+$j(E)=0,1728$も、補題
+~\ref{lem:qa-ou-cm-no-extra-two-cubic-automorphisms}
+により指定の二cubic開上では同じ結論に含まれる。
+
+この群型はスタックのpointed慣性群の抽象型であり、
+その法表現や粗モジュライ空間上の分岐型はまだ指定しない。
+\end{proposition}
+\begin{proof}
+選んだnormalized foundationを保つ自己同値群は、
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}より
+$H\simeq E[2]$であり、楕円点曲線上では二捩れ平行移動として
+忠実に作用する。群oidの全充満性により、これが
+全自己同値群$A$の指数二部分群である。
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}は、
+二つのfoundationを交換する成分が
+\[
+ \epsilon(\delta)=\delta,\qquad
+ \epsilon(\eta)=2\delta-\eta,\qquad \epsilon\in\{1,-1\}
+\]
+で特徴付けられることを示す。
+
+まず$\eta-\delta$が非零二捩れで
+$\delta\notin E[2]$の場合、$\epsilon=1$しかない。
+ruling交換を誘導する曲線自己同型はtranslation
+$t_v$であり、最初の次数二線束
+$L_0\mapsto L_0L_1L_2^{-1}$の比較から
+$2v=\pm(\eta-\delta)\ne0$である。
+よって$v$は位数四で、$v^2$に相当する二倍点
+$2v$は$E[2]$の非零元である。
+この交換自己同値と$H=E[2]$は全てtranslationなので
+可換であり、生成する位数八の群は
+$C_4\times C_2$となる。
+
+次に$\delta$が非零二捩れ、
+$\eta-\delta\notin E[2]$の場合は$\epsilon=-1$しかない。
+交換自己同値の曲線上の作用は$t_v\circ[-1]$であり、
+その二乗は恒等である。
+$E[2]$の平行移動と共役したときの線型作用は
+$-1$だが、$E[2]$上では恒等である。
+したがってその交換自己同値は$H$と可換で、
+位数二を持つ。
+以上の曲線作用がpointed自己同値を忠実に検出することを
+確認する。$H$上の作用は平行移動の忠実性で検出できる。
+もし$A$の元が曲線上恒等でありながらfoundationを交換するなら、
+対応する四つ組$U$と$R(U)$が恒等曲線射によって同型となるが、
+その第一線束はそれぞれ$L_0$と$L_0L_1L_2^{-1}$で、
+$\eta\ne\delta$により同型でない。
+従って核は存在しない。
+この忠実性から反転型の交換自己同値は実際にも
+二乗が恒等であり、$A\simeq C_2^3$が従う。
+\end{proof}
+
+\begin{theorem}[特殊ruling慣性の法表現と局所粗二重分岐]
+\label{thm:qa-ou-special-reflection-coarse-branch}
+命題~\ref{prop:qa-elliptic-special-inertia-group-types}の
+二つの片側二捩れ特別座の点$x$を取る。
+$\delta,\eta$は上記の楕円差パラメータとし、
+$\prod_i x_i\ne0$、$x_i^2$は相異なり、
+$e_1=\sum x_i^2\ne0$とする。
+幾何的quintupleから内在的$\HHstack$への忘却の
+正則半単純開上で、
+\[
+ H=\Aut_{\mathfrak Q_{\mathrm{geo}}^{\mathrm{rig}}}(x)
+   \simeq E[2],\qquad
+ A=\Aut_{\HHstack}(\overline{\mathcal F}_{\mathrm{geo}}(x)),
+ \quad [A:H]=2 .
+\]
+このとき、三次元の相対変形接空間における
+$H$の作用は自明であり、
+$A/H\simeq C_2$の非自明元の固有値は
+\[
+ \left(1,1,-1\right).
+ \tag{OU-reflection}\label{eq:qa-ou-special-normal-representation}
+\]
+特に二つの特別座はいずれも
+\emph{余次元一のpseudo-reflection}の固定座である。
+
+より詳しく、$x$が閉じた点として表される
+tame Deligne--Mumford局所商chart（あるいはその
+形式完成）を取る。源と標的の\emph{局所粗モジュライ
+germ}の完成局所環は、非標準的な形式座標$s,w,z$によって
+\[
+ \widehat{\mathcal O}_{\mathrm{coarse}(\mathfrak Q),\bar x}
+  \simeq k[[s,w,z]],\qquad
+ \widehat{\mathcal O}_{\mathrm{coarse}(\HHstack),\bar y}
+  \simeq k[[s,w,z^2]],
+ \tag{OU-branch}\label{eq:qa-ou-special-coarse-branch}
+\]
+と表せる。粗空間に誘導された二重射の局所方程式は
+$Z=z^2$であり、特別座の一般点で分岐指数は二、
+両粗germは滑らかな三次元である。
+一方、スタックの忘却射そのものは
+定理~\ref{thm:qa-quintuple-h2-generic-etale}により
+\emph{表現可能étaleのまま}である。
+
+$A\simeq C_4\times C_2$であるtranslation型と
+$A\simeq C_2^3$である反転型は
+\emph{抽象群型は異なるが、この三次元接表現と
+粗二重分岐の局所型は同じ}である。
+ここでは局所粗germのみを扱い、
+$\HHstack$全体のgood moduliは
+定理~\ref{thm:qa-global-h2-quasiprojective-good-moduli}で別に構成する。
+幾何同型類を分類するcoarse moduliの不存在とは区別する。
+\end{theorem}
+\begin{proof}
+smoothな楕円曲線と三つの次数二線束の
+変形は、最初の線束$L_0$をtranslationで
+規格化すると、局所的に$(E,\eta,\delta)$で
+記述できる。$[2]:E\to E$はétaleなので
+$L_0$の規格化はétale局所に可能である。
+$j(E)=0,1728$のときには$j-j_0$は
+局所座標でないことに注意する。
+補題~\ref{lem:qa-ou-cm-level-two-deformation-coordinate}
+のlevel-two標識をétale局所に取れば、
+曲線変形パラメータ$s=\lambda-\lambda_0$と
+$\eta,\delta$の相対形式群座標を使える。
+通常の$j$の点でも同じ座標を使ってよい。
+従って三次元の形式versal baseが得られる。
+$H=E[2]$は点曲線を二捩れ平行移動で動かすが、
+線束の差$\eta,\delta$と$j$を固定する。
+そのため$H$の接作用は自明である。
+$H$は標数零で有限だから、形式座標を平均して
+高次にも$H$の作用を自明化できる。
+
+$\eta-\delta=\tau\in E[2]\setminus\{0\}$、
+$\delta\notin E[2]$のtranslation型では
+非自明な$A/H$の元は
+\[
+ R:(\eta,\delta)\longmapsto(2\delta-\eta,\delta)
+\]
+で表される。$\tau$は有限étale群$E[2]$の
+局所sectionとして一意に延長できる。
+相対形式群のlogarithmを使って
+$z=\log_E(\eta-\delta-\tau)$と置くと
+$R(z)=-z$であり、$j$と$\delta$の変形を固定する。
+従って接作用は$(1,1,-1)$である。
+
+$\delta=\sigma\in E[2]\setminus\{0\}$、
+$\eta-\delta\notin E[2]$の反転型では、
+二つのfoundationの比較同型の楕円線型部が
+$\epsilon=-1$であり、対応する変換は
+\[
+ (-1)\circ R:(\eta,\delta)
+        \longmapsto(\eta-2\delta,-\delta).
+\]
+この変換は$\eta-\delta$を保つ。
+$z=\log_E(\delta-\sigma)$は$z\mapsto-z$となり、
+$j,\eta-\delta$の変形を固定する。
+いずれも形式的な法座標$z$の反射だけである。
+
+一般点の忘却射は表現可能étaleなので、
+源の三次元versal接空間は標的の接空間と
+同型であり、標的慣性の作用は上記の
+$A/H$を通じた反射となる。
+$A$は有限で標数零のため線型簡約である。
+局所商としての形式変形空間の記述には
+Alper--Hall--Rydh
+\cite[Theorem 1.2]{AlperHallRydh2020}の
+smooth閉点・線型簡約安定化群に対する
+étale sliceを用いる。正則半単純な対象は
+geometric stable quintupleの閉軌道を持ち、
+同定したスタックの局所chartで閉点を選べる。
+有限群の形式作用は線型化できるので、
+源の$H$-不変式環は$k[[s,w,z]]$、
+標的の$A$-不変式環は
+\[
+ k[[s,w,z]]^A=k[[s,w,z^2]]
+\]
+となる。これは式~\eqref{eq:qa-ou-special-coarse-branch}
+を与え、$Z=z^2$の分岐指数は二である。
+局所粗空間の分岐とスタック射のétale性は
+異なる主張であり、矛盾しない。
+\end{proof}
+
+\begin{corollary}[OU GIT不変量による粗忘却の分岐方程式]
+\label{cor:qa-ou-coarse-branch-invariant-equations}
+系~\ref{cor:qa-ou-quintuple-j-invariants}の
+OU不変量$f_2,f_4,f_6,g_4$を使い、
+重み六の同次式
+\[
+ D_\pm=
+ f_2^3-3f_2f_4+2f_6\ \pm 6f_2g_4
+ \tag{OU-Bpm}\label{eq:qa-ou-coarse-branch-invariants}
+\]
+を定める。
+正則半単純な滑らかな楕円一般開
+（$g_4\ne0$、$f_2\ne0$、
+四つの$x_i^2$相異）では、
+剛体化quintupleから内在的$\HHstack$への
+一般二重忘却について、局所粗モジュライ上の
+\emph{単純分岐のramification座}は
+\[
+ D_+D_-=0
+ \tag{OU-Bdiv}\label{eq:qa-ou-coarse-ramification-divisor}
+\]
+で与えられる（源の粗空間上の式）。
+$D_+=0$は$\delta\in E[2]$、
+$D_-=0$は$\eta-\delta\in E[2]$に対応する。
+二つの成分は$f_2g_4\ne0$の開で交わらず、
+各成分の一般点で粗射の分岐指数は二である。
+
+この式は\emph{指定した稠密開上}のもので、
+$D_+D_-$を全GIT compactificationやnoncubic境界の
+分岐判別式と同一視するものではない。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:qa-ou-quintuple-j-invariants}の
+Newton恒等式は
+\[
+ e_1=f_2,\qquad
+ 6e_3=f_2^3-3f_2f_4+2f_6,\qquad c=g_4
+\]
+を与える。
+よって$D_\pm=6(e_3\pm e_1c)$であり、
+命題~\ref{prop:qa-ou-spectral-torsion-divisors}から
+二つの二捩れ座の同定が従う。
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}
+により、指定した開で非自明なruling交換
+自己同値が存在するのはこの二座に限る。
+定理~\ref{thm:qa-ou-special-reflection-coarse-branch}
+では、その各点での局所粗射が
+$Z=z^2$と同型であることを証明した。
+従ってこの二座は源側の粗射の分岐座であり、
+それ以外の点では一般有限étale二重射の
+粗射も非分岐である。
+$f_2g_4\ne0$から$D_+$と$D_-$の零点は交わらない。
+相対$E[2]$が有限étaleであるため、
+二捩れsectionの指定条件は局所的には滑らかな
+Cartier因子であり、一般点で重複しない。
+\end{proof}
+
+\begin{theorem}[二つの二捩れ座の交点：増大慣性と$A_1$型粗二重被覆]
+\label{thm:qa-ou-double-torsion-intersection-local-model}
+$k$を標数零の代数閉体とし、
+$U=(E,\mathcal L_0,\mathcal L_1,\mathcal L_2)$を
+滑らかな許容楕円四つ組とする。
+$\delta=\mathcal L_2\mathcal L_0^{-1}$と
+$\tau=\eta-\delta$が
+\emph{相異なる非零}二捩れ点であると仮定する。
+さらに対応するquintupleが
+滑らかなgeometric cubicのclosed stable点を
+定めるとする。
+この場合、quintupleの有効表示スタックでの
+幾何的慣性$H$と内在的pointed慣性$A$は
+\[
+ H\simeq C_2^3,\qquad
+ A\simeq D_8\times C_2,\qquad [A:H]=2.
+ \tag{OU-double-I}\label{eq:qa-ou-double-torsion-inertia}
+\]
+$D_8$は位数八の二面体群である。
+この点のquintupleから$\HHstack$への
+相対忘却は、慣性単射と論文Bのsmoothnessから
+表現可能étaleである。
+
+二つのスタックの局所的な三次元形式変形に対し、
+非標準的な形式座標$s,u,v$を選ぶと、
+$H$の接表現は
+\[
+ (s,u,v)\longmapsto(s,-u,-v)
+\]
+で生成され、$A$の接表現の像は
+\[
+ (s,u,v)\longmapsto(s,-u,v),\qquad
+ (s,u,v)\longmapsto(s,u,-v)
+\]
+で生成される。
+したがって局所粗モジュライgermの完成環と
+粗忘却射は
+\[
+ \begin{aligned}
+ \widehat{\mathcal O}_{\mathrm{coarse}(\HHstack),\bar y}
+   &\simeq k[[s,a,c]],\\
+ \widehat{\mathcal O}_{\mathrm{coarse}(\mathfrak Q),\bar x}
+   &\simeq k[[s,a,b,c]]/(b^2-ac),\\
+ \widehat{\mathcal O}_{\mathrm{coarse}(\HHstack),\bar y}
+   &\longrightarrow
+     \widehat{\mathcal O}_{\mathrm{coarse}(\mathfrak Q),\bar x},
+      \quad a\mapsto a,\ c\mapsto c .
+ \end{aligned}
+ \tag{OU-double-A1}\label{eq:qa-ou-double-torsion-a1-cover}
+\]
+すなわち粗射は有限平坦次数二、
+分岐式は$ac=0$で、源は横断的な
+$A_1$型二次錐特異点を持ち、
+標的は滑らかな三次元である。
+これは\emph{粗射の分岐}であり、
+pointed忘却のスタック射はétaleのままである。
+
+OU spectral座標では、この交点は
+$e_1=e_3=0$（$c\ne0$）と等価である。
+例えば対角値$x=(1,2,\iota,2\iota)$、
+$\iota^2=-1$の場合、二乗固有値
+$(1,4,-1,-4)$は相異なり、
+$e_1=e_3=0$、$c=-4$であり、
+\[
+ j(E)=\frac{111284641}{50625}\ne0,1728.
+\]
+従ってこの特異な局所型は滑らかな
+quintuple locusにも実際に現れる。
+\end{theorem}
+\begin{proof}
+両二捩れ条件と$\eta\ne0$から
+$\sigma=\delta$、$\tau=\eta-\delta$は
+$E[2]$の異なる非零元である。
+$\eta=\sigma+\tau$は第三の非零二捩れ点となる。
+$\mathcal L_0\simeq\mathcal O_E(2o)$となる原点$o$を
+取る。補題~\ref{lem:qa-ou-cm-no-extra-two-cubic-automorphisms}
+により、許容二cubic開では$j(E)=0,1728$でも
+追加の複素乗法自己同型は三線束を保存しない。
+従って三つの線束を個別に保存する元は、
+翻訳部分$w\in E[2]$の四元と、
+それぞれに$[-1]$を付けた四元である。
+$[-1]$は$E[2]$に自明に共役するので、
+sourceの安定化群は$H\simeq C_2^3$となる。
+
+二つのnormalized foundationを交換するには
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}
+の$R(U)$への同型が必要十分である。
+$\eta-\delta=\tau\ne0$に対する交換translation
+$t_v$を一つ選び、$2v=\tau$とする。
+$v$は四捩れ点であり、
+$T=\langle E[2],v\rangle\simeq C_4\times C_2$は
+位数八の翻訳群である。
+これと$[-1]$を合わせた全群は
+$T\rtimes\langle[-1]\rangle$で、
+反転は$C_4$上で逆元を取り、$C_2$上で自明に作用する。
+よって$A\simeq D_8\times C_2$、$[A:H]=2$。
+VdBの点曲線商から得る
+$\coh E\hookrightarrow\qgr D$のfully faithful性により、
+これらの異なる楕円自己同型は異なるpointed自己同値を定める。
+従って源慣性$H\to A$は単射である。
+論文Bの普遍非線型cubic smooth atlasによって
+忘却射はsmooth相対次元零なので、
+この点でも表現可能étaleとなる。
+
+次に形式変形座標を求める。
+補題~\ref{lem:qa-ou-cm-level-two-deformation-coordinate}
+により、$j=0,1728$も含めて
+フルlevel-twoのLegendre座標
+$s=\lambda-\lambda_0$を曲線変形座標とする。
+有限étaleな$E[2]$の二section
+$\sigma,\tau$をétale局所に延長する。
+相対楕円形式群のlogarithmを用いて
+\[
+ u=\log_E(\eta-\delta-\tau),\qquad
+ v=\log_E(\delta-\sigma)
+\]
+と取る。$E[2]$のtranslationはこの二差を変えず、
+sourceの$[-1]$は$(u,v)\mapsto(-u,-v)$となる。
+一方ruling交換$R$は
+$(\eta,\delta)\mapsto(2\delta-\eta,\delta)$なので
+$(u,v)\mapsto(-u,v)$となる。
+この二作用の合成から$(u,v)\mapsto(u,-v)$も得る。
+従って$H$と$A$の接表現は表示した通りである。
+
+源・標的ともsmoothな有限慣性の
+Deligne--Mumford局所stackであり、
+Alper--Hall--Rydh
+\cite[Theorem 1.2]{AlperHallRydh2020}
+のétale sliceと標数零の形式線型化により、
+局所粗germの完成環は三次元形式versal環
+$k[[s,u,v]]$のそれぞれの不変式環となる。
+$H$では同時符号反転だけが有効なので
+\[
+ k[[s,u,v]]^H
+   =k[[s,u^2,uv,v^2]]
+   \simeq k[[s,a,b,c]]/(b^2-ac).
+\]
+$A$では$u$と$v$の独立な符号変更が有効であり
+$k[[s,u,v]]^A=k[[s,u^2,v^2]]$となる。
+不変式環の包含が式
+~\eqref{eq:qa-ou-double-torsion-a1-cover}を与える。
+$1,b$を基底とする階数二の自由加群なので有限平坦、
+判別式は$4ac$である。
+非零標数零の下で分岐式は$ac=0$となる。
+
+最後に命題~\ref{prop:qa-ou-spectral-torsion-divisors}より
+二条件の同時成立は$e_1=e_3=0$と等価である。
+表示した例では
+$\prod_i(t-x_i^2)=t^4-17t^2+16$なので
+根は$1,4,-1,-4$で相異なり、
+$j$は式~\eqref{eq:qa-ou-quintuple-j}から計算できる。
+\end{proof}
+
+\begin{remark}[trace零交点で現れる追加のOU直交対称性]
+\label{rem:qa-ou-trace-zero-extra-stabilizer}
+前定理の例を
+$D=\operatorname{diag}(1,2,\iota,2\iota)$
+（$\iota^2=-1$）と書き、
+$P$を添字$(1\,3)(2\,4)$の置換行列とする。
+\[
+ h=P,\qquad g=\iota^{-1}DPD^{-1}
+\]
+と置くと$g,h\in\SO_4$であり、
+\[
+ \iota\,gDh^{\mathsf T}=D,\qquad
+ (g,h,\iota)^2=(-I,I,-1)\in Z
+\]
+が成り立つ。ここで$Z$は命題
+~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+の有効群の中心核である。
+従って$(g,h,\iota)$は有効quintuple慣性の
+位数二の\emph{新しい}元を与える。
+一般の$e_1\ne0$の証明では、traceによって
+$\lambda^2=1$を強制してこの元を排除していた。
+$e_1=e_3=0$の対称分岐点集合では
+$D^2$の固有値集合が$a\mapsto-a$で不変となり、
+この追加対称性が可能になる。
+この計算は、二重二捩れ交点が
+単に二つの一般反射の横断交叉ではなく、
+source自身の慣性増大を伴うことを示す。
+\end{remark}
+
+\begin{proposition}[ruling交換特別点のstack的2-fiberは二点のまま]
+\label{prop:qa-special-ruling-two-fiber-no-stack-ramification}
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}の
+許容楕円四つ組$U$がさらに
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}の
+正則半単純・非線型geometric開に属し、
+二つのnormalized foundationがともにgeometric cubicであるとする。
+$\delta\in E[2]$または$\eta-\delta\in E[2]$ならば、
+$\overline{\mathcal F}_{\mathrm{geo}}$の
+$y=(\mathcal C,\mathcal O)$における幾何的2-fiberは
+\emph{自明な自己同型群を持つ二つの対象}からなる。
+ただしこのとき源のquintupleの同型類は一つだけであり、
+二つの2-fiber対象は、その同じquintuple表示から
+$y$への二つの相異なるpointed比較同型によって区別される。
+
+また、この点で$\overline{\mathcal F}_{\mathrm{geo}}$は
+表現可能étaleであるため、\emph{スタック射として分岐しない}。
+二つのfoundationを交換する自己同値が作る固定点から、
+粗モジュライ空間上の二重商の分岐を自動的に結論することはできない。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:qa-elliptic-ruling-swap-two-torsion}と
+論文Bの二foundation full groupoid比較により、
+二つのnormalized foundationは一つのquintuple同型類に属する。
+同じ結果から標的の自己同値群$A=\Aut_{\HHstack}(y)$は、
+指定foundationを保存する部分群
+$H=\Aut_{\mathfrak Q_{\mathrm{geo}}^{\mathrm{rig}}}(U)
+\simeq\mu_2^2$を指数二で含む。
+したがって$|A|=8$、$|H|=4$である。
+
+命題~\ref{prop:qa-forgetful-homotopy-fiber}の
+式~\eqref{eq:qa-fiber-cosets}を適用する。
+源の同型類が一つなので、
+相対2-fiberの同型類は$A/H$の二つの剰余類である。
+点対象への作用から$H\to A$は単射
+（命題~\ref{prop:qa-ou-generic-inertia-faithful-to-h2}）。
+よって相対2-fiberのどの対象の慣性も
+$\ker(H\to A)=1$である。
+従って二つの離散的な対象が残る。
+
+同じ慣性単射の成立する正則半単純openでは
+定理~\ref{thm:qa-quintuple-h2-generic-etale}により
+忘却射は表現可能étaleであるから、
+この特別点でもスタック射自体は非分岐である。
+粗空間上での分岐は、慣性とその変形方向への作用を
+別途計算して判定すべき問題である。
+\end{proof}
+
+\begin{theorem}[内在的H2の稠密開のquintuple商表示]
+\label{thm:qa-h2-generic-ruling-quotient}
+系~\ref{cor:qa-quintuple-h2-generic-degree-two}の
+非空な開を必要に応じて縮めると、
+$\HHstack$の稠密開部分スタック
+$\mathfrak H_2^\circ$と、
+その上のquintuple剛体化表示の逆像
+$\mathfrak Q^\circ$に対し
+\[
+ \mathfrak Q^\circ\longrightarrow
+ \mathfrak H_2^\circ
+ \quad\text{は有限étaleな}\quad S_2\text{-torsor},\qquad
+ [\mathfrak Q^\circ/S_2]\xrightarrow{\ \sim\ }
+ \mathfrak H_2^\circ
+ \tag{OU-H2-quot}\label{eq:qa-h2-generic-ruling-quotient}
+\]
+が\emph{Artinスタックとして}成立する。
+ここで$S_2$はquintupleの四つの線型因子を
+形式的に任意置換する群ではなく、
+有限étale二重被覆のcanonical deck対合として作用する。
+各幾何点では、これは二つの内在的normalized ruling
+foundationの交換に一致する。
+
+この主張は、有限型・smoothな全$\HHstack$と
+既存GIT compactificationの大域同値、
+特殊cubic点のdeck固定点と境界の分岐を含まない。
+\end{theorem}
+\begin{proof}
+前系~\ref{cor:qa-quintuple-h2-generic-degree-two}は、
+表現可能有限étale次数二の射を与える。
+一般に任意の基底上の有限étale次数二代数$A/B$には
+標準対合
+\[
+  \iota(a)=\operatorname{Tr}_{A/B}(a)-a
+\]
+がある。étale局所に$A=B\times B$と分裂させると
+$\iota(a,b)=(b,a)$であり、互換操作なので
+標準対合は基底変更・降下と整合する。
+有限étale二重射が代数空間に表現可能であるため、
+この操作を任意のtest schemeのfiberへ適用して
+$\mathfrak Q^\circ$上のcoherentな$S_2$作用を得る。
+分裂したétale局所では
+$\mathfrak Q^\circ\times_{\mathfrak H_2^\circ}
+\mathfrak Q^\circ\simeq
+\mathfrak Q^\circ\amalg\mathfrak Q^\circ$であり、
+二つの成分は恒等と$\iota$のgraphである。
+従って有限étale$S_2$-torsorとなり、
+その商スタックは$\mathfrak H_2^\circ$と同値である。
+
+各幾何fiberの二つの対象は前系の証明により
+二つのnormalized foundationの選択に対応する。
+$\iota$は恒等でないsheetの一意の交換だから、
+その幾何点での作用はruling交換と一致する。
+特殊点を含めたmutation functorの相対的同定や
+分岐記述は、この一般開のtorsorからは導かない。
+\end{proof}
+
+\begin{corollary}[potential表示から内在的pointed対象への一般次数八]
+\label{cor:qa-potential-h2-generic-degree-eight}
+定理~\ref{thm:qa-ou-rigid-potential-quintuple-generic-etale}
+の有効potential表示スタックから
+$\HHstack$への、quintuple表示を経由する合成射を考える。
+系~\ref{cor:qa-quintuple-h2-generic-degree-two}の
+非空稠密開とその逆像を取り、さらに必要なら縮めると、
+この合成は表現可能な有限étale次数八の射となる。
+幾何的一般点の八つのliftは
+\emph{二つのnormalized ruling foundation}と、
+各foundationのquintuple表示に対する
+\emph{四つのpotential表示}の選択からなる。
+これはpotentialからquintupleへの次数四と
+quintupleからpointed対象への次数二の積であり、
+四つのSerre平方根の標識や
+内在的$\HHstack$の一般自己同値群の位数を
+八とする主張ではない。
+\end{corollary}
+\begin{proof}
+両射は定理
+~\ref{thm:qa-ou-rigid-potential-quintuple-generic-etale}と
+系~\ref{cor:qa-quintuple-h2-generic-degree-two}により、
+指定した開上で表現可能な有限étale射となる。
+その合成も表現可能な有限étale射であり、
+次数の乗法性により$4\cdot2=8$である。
+各幾何fiberの記述は二射の構成と、
+同じpointed対象の二つのfoundationが
+一般には同型でないことから従う。
+\end{proof}
+
+\begin{remark}[pointed射の慣性とroot deck群]
+\label{rem:qa-ou-stack-fourfold-not-h2-forgetting}
+定理~\ref{thm:qa-ou-rigid-potential-quintuple-generic-etale}
+が記述するのは有効\emph{表示}スタック間の
+四重射であり、$\mathfrak H_2$への忘却射
+~\eqref{eq:qa-geometric-cubic-rigid-map}ではない。
+その$\mu_2^2$慣性がpointed自己同値で忠実に残ることは
+命題~\ref{prop:qa-ou-generic-inertia-faithful-to-h2}で証明した。
+さらに定理~\ref{thm:qa-quintuple-h2-generic-etale}と
+系~\ref{cor:qa-quintuple-h2-generic-degree-two}により
+一般開でのétale性・全慣性・pointed fiberの二点性を決定した。
+定理~\ref{thm:qa-global-two-ruling-etale-cover} の normal ruling 被覆は
+特殊点を含めて有限エタールである。特殊点での粗空間の分岐は
+定理~\ref{thm:qa-ou-special-reflection-coarse-branch} で扱う。
+表示側の$\mu_2^2$は楕円点曲線の翻訳自己同型として
+Picard根の同型類を固定する。
+これに対して四重被覆のdeck型の$E[2]$作用は
+四つの根を推移的に動かす。両作用の
+区別は、一般の相対群oid比較に必要である。
+\end{remark}
+
+\begin{remark}[GITの次数と慣性を混同しない]
+\label{rem:qa-ou-degree-four-not-root}
+Okawa--Ueda \cite[Theorem 1.1(4)]{OU2014} の次数四は、
+compact GIT 商の有限射の一般ファイバーの次数である。
+式~\eqref{eq:qa-ou-scalar-kernel} の群は
+quintuple表示の自己同型に既に存在し、
+pointed忘却では消える。
+したがってその次数四を、標識を忘れた
+$\HHstack$ の一般ファイバーの位数、
+あるいは可換点でのSerre平方根の個数と同一視できない。
+適合する族の範囲、表示側の剛体化、全pointed同型の像と核、
+および閉軌道の選択が別途必要である。
+\end{remark}
+

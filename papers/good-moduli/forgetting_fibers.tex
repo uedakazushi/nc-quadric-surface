@@ -1,0 +1,44 @@
+% !TeX root = ../nc-quadric-surface-good-moduli.tex
+% 2026-11-29 / v0.1。
+\subsection{相対ファイバーの群oidとしての公式}
+
+\begin{proposition}[忘却射の幾何ファイバーと慣性核]
+\label{prop:qa-forgetful-homotopy-fiber}
+$F:\mathfrak X\to\mathfrak Y$ を $k$-上の groupoid stack の射とし、
+$y\in\mathfrak Y(k)$ を取る。
+幾何ファイバーの groupoid
+$\mathfrak X_y=\mathfrak X\times_{\mathfrak Y}\operatorname{Spec}k$
+の対象は、$x\in\mathfrak X(k)$ と同型
+$\alpha:F(x)\xrightarrow{\sim}y$ の組である。
+その点 $(x,\alpha)$ の自己同型群は
+\[
+ \operatorname{Aut}_{\mathfrak X_y}(x,\alpha)
+ =\ker\bigl(\operatorname{Aut}_{\mathfrak X}(x)
+       \longrightarrow\operatorname{Aut}_{\mathfrak Y}(F(x))\bigr).
+ \tag{Fib-I}\label{eq:qa-fiber-inertia}
+\]
+さらに、$F(x)\simeq y$ となる $\mathfrak X(k)$ の同型類を
+一つずつ選ぶと、$\mathfrak X_y(k)$ の同型類の集合は
+\[
+ \coprod_{[x]:\,F(x)\simeq y}
+ \operatorname{Aut}_{\mathfrak Y}(y)\Big/
+  \alpha\,F(\operatorname{Aut}_{\mathfrak X}(x))\,\alpha^{-1}
+ \tag{Fib-C}\label{eq:qa-fiber-cosets}
+\]
+と同一視される。右辺は群の商ではなく、一般には剰余\emph{集合}である。
+従って同型類のファイバーの濃度、スタックの相対慣性、
+GITの有限射の次数はそれぞれ異なる量である。
+\end{proposition}
+\begin{proof}
+二つの対象 $(x,\alpha),(x',\alpha')$ の間の射は
+$f:x\to x'$ で $\alpha'F(f)=\alpha$ を満たすものである。
+$x=x'$、$\alpha=\alpha'$ とすれば
+式~\eqref{eq:qa-fiber-inertia} が直ちに従う。
+固定した $x$ について同型 $\alpha:F(x)\to y$ を一つ選ぶと、
+他の全ての同型は $g\alpha$、
+$g\in\operatorname{Aut}_{\mathfrak Y}(y)$ の形である。
+二つの選択は $\operatorname{Aut}_{\mathfrak X}(x)$ の像による作用で
+同型になるため、式~\eqref{eq:qa-fiber-cosets} が得られる。
+\end{proof}
+
+

@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v0.47
+% 日本語 LuaLaTeX。2026-11-29 / v0.48
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc で指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -29,7 +29,9 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\HH}{\mathcal H_2}
 \newcommand{\HHstack}{\mathfrak H_2}
+\newcommand{\Gm}{\mathbb G_m}
 \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\RHom}{RHom}
 \DeclareMathOperator{\End}{End}
 \DeclareMathOperator{\Ext}{Ext}
 \DeclareMathOperator{\coh}{coh}
@@ -47,7 +49,7 @@
 \DeclareMathOperator{\length}{length}
 \title{構造対象付き非可換二次曲面の内在的モジュライ：\\代数性と noncubic 境界}
 \author{}
-\date{2026年11月29日\quad v0.47}
+\date{2026年11月29日\quad v0.48}
 
 \input{shared/paper-reference-numbers}
 \begin{document}
@@ -65,6 +67,8 @@
 被約 noncubic 境界の滑らかな余次元二の閉埋込み、
 二形式表示商との相対同値、慣性、
 good/coarse moduli と一致根対の形式局所構造を記述する。
+さらに有限foundationの実現可能開で内在的な族を認識し、
+rulingの順序選択を全域の有限エタール二重被覆として構成する。
 
 三次関係式空間では、構造対象を保つ自己同値による Zhang twist が開近傍をなし、
 標準の反 Serre 偏極はその中の恒等切断として局所閉に表される。
@@ -138,14 +142,35 @@ DM開の粗モジュライと全$\HHstack$の粗モジュライ代数空間の�
 good moduliが三次元でsmoothであることは、
 $\HHstack$のZariski開全体へのgood moduliの降下を意味しない。
 全$\HHstack$の準射影的good moduliは、本稿の相対開認識を入力とする
-別稿C\cite[\PaperRef{C}{thm:qa-global-h2-quasiprojective-good-moduli}]{QuiverAvatarModuli2026}
-で、明示半不変式の飽和被覆から構成される。
+論文D\cite{QuadricGoodModuli2026}の
+定理~\ref{thm:qa-global-h2-quasiprojective-good-moduli}で、
+明示半不変式の飽和被覆から構成される。
 
 第三に、定理~\ref{thm:unmarked-diagonal} は構造対象を忘れる際の障害を与える。
 非可算な標数零代数閉体上で、二点の像の同型と基礎 Abel 圏の線形 exact 同値が
 同値になるなら、分類射の標的の対角は準コンパクトでない。
 有限型 atlas 上で、像が指定対象と同型になる点と、各 pointed 同型類を表す点が
 ともに構成可能になることを使う。これは上記の pointed 粗モジュライの問題とは異なる。
+
+\paragraph{有限foundationによる認識と後続稿}
+内在的な族を有限代数の表示へ送る橋渡しも本稿で証明する。
+定理~\ref{thm:qa-global-two-ruling-etale-cover}は、二つのnormal rulingの
+順序選択が全域の有限エタール二重被覆を与えることを示す。
+定理~\ref{thm:qa-intrinsic-h2-open-in-foundation-stack}は、
+rulingを選んだ相対族を有限foundationの実現可能開に同定し、
+順序を忘れた内在的スタックをその交換作用の商として回復する。
+この認識は幾何点の対応だけでなく、全Isomと相対変形を比較する。
+
+五稿のうち、論文A\cite{QuadricIntrinsic2026}は体上の分類を与える。
+本稿Bが相対族と有限foundationとの橋渡しを担い、
+論文C\cite{QuiverAvatarModuli2026}はそこから指定AS型の全整数成分・heartと
+avatar・QP表示を復元する。
+論文D\cite{QuadricGoodModuli2026}は、有限表示に共通線形化を与えて
+全good moduliとruling射の幾何を求める。
+論文E\cite{QuadricSpectral2026}は、noncubic表示を起点にspectral対応の
+相対射・慣性・境界を調べる。
+本稿のatlasと有限foundationの認識は、これら後続稿の商計算やspectral延長を
+証明の入力としない。
 
 \subsection{既知入力と本稿の追加部分}
 Artin--Zhang \cite{AZ1994} の再構成、
@@ -249,6 +274,8 @@ $\mathfrak N^{\mathrm{pres}}=[P/G]$ を与える。
 
 \input{moduli/noncubic_boundary_comparison}
 \input{moduli/noncubic_polarization_coordinates}
+\input{moduli/finite_foundation_recognition}
+\input{moduli/square_foundation_stack}
 \input{moduli/marking_forgetting}
 
 \section{残る比較問題}\label{sec:moduli-remaining}

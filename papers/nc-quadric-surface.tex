@@ -1,4 +1,4 @@
-% 日本語 LuaLaTeX。2026-11-29 / v1.74
+% 日本語 LuaLaTeX。2026-11-29 / v1.75
 % エンジン、出力先、SyncTeX は repo ルートの .latexmkrc で指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -47,7 +47,7 @@
 \DeclareMathOperator{\length}{length}
 \title{構造対象を指定した非可換二次曲面：\\平方根と二次 AS 正則表示の忘却}
 \author{}
-\date{2026年11月29日\quad v1.74}
+\date{2026年11月29日\quad v1.75}
 
 \input{shared/paper-reference-numbers}
 \begin{document}
@@ -126,16 +126,24 @@ Van den Bergh \cite{VdB2011} を入力とするが、
 rank one torsion-free な最初の軌道対象を圏内で一意に定めるため、
 この既知の関係式を平方根の選択によらない二行列判定に使える。
 
-\subsection{相対モジュライ別稿との分担}
+\subsection{五稿の分担と体上分類の範囲}
 
+本稿を論文Aとし、体上の構成・全被覆・pointed exact同値判定を扱う。
 局所有限型基底の内在的相対 $\mathfrak H_2$ の有限型smooth Artin性、
-cubic/noncubic 族の相対効果性、framed 実現、
-被約noncubic境界の群商・慣性・good/coarse moduli と形式局所商は
-別稿 \cite{QuadricModuli2026} で扱う。
+cubic/noncubic族の相対効果性、framed実現、被約noncubic境界の群商・慣性と
+形式局所構造は、論文B\cite{QuadricModuli2026}の対象である。
+Bでは有限foundationによる内在的族の認識と、
+構造対象を忘れた分類射の標的に対する対角の障害も扱う。
 体上の分類だけから非被約基底の相対結論は従わない。
-本稿の分類の定理と補助結果は後続の各節にまとめた。
-別稿の相対結果は分類主定理の証明には用いず、背景・後続問題として引用する。
-別稿Bでは無標識の分類射の標的に対する対角の障害も扱う。
+
+論文C\cite{QuiverAvatarModuli2026}は、有限foundationと全整数添字の線束からの
+AS代数・heartの復元、およびavatarと八・十・十二本矢のQP表示の比較を行う。
+論文D\cite{QuadricGoodModuli2026}は、全内在的スタックの明示的good moduli、
+rulingを忘れる射、その分岐とnoncubic境界を扱う。
+論文E\cite{QuadricSpectral2026}は、spectral双対化の相対射・慣性と
+境界での延長障害、および二次積付きtorsion-free標的への延長を扱う。
+これらの後続結果は本稿の分類主定理の証明には用いない。
+本稿に必要な分類の定理と補助結果は、以下の各節に証明を置く。
 
 \subsection{先行研究と本稿の範囲}
 
@@ -202,10 +210,12 @@ noncubic境界の相対groupoidは別稿
 De Deken--Lowen \cite{DeDekenLowen2011}、
 Polishchuk--Positselski \cite{PolishchukPositselski2005}の
 既知定理と相対効果性を区別する。
-八・十・十二本矢の表示とavatarは別稿
-\cite{QuiverAvatarModuli2026} の対象とする。
+八・十・十二本矢の表示とavatarは論文C
+\cite{QuiverAvatarModuli2026}、明示的な商とrulingの幾何は論文D
+\cite{QuadricGoodModuli2026}、spectral対応とその退化は論文E
+\cite{QuadricSpectral2026}の対象とする。
 本稿は体上の分類に必要な証明を保持し、
-B固有の相対主定理を分類の証明に循環して用いない。
+後続稿固有の相対主定理を分類の証明に循環して用いない。
 
 \section{構造対象と存在条件}
 \label{sec:definition}

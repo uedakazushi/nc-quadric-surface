@@ -1,0 +1,880 @@
+% !TeX root = ../nc-quadric-surface-good-moduli.tex
+% 2026-11-29 / v0.1。
+\subsection{Quintupleの慣性と内在的忘却}
+
+\begin{proposition}[一般quintupleの有限慣性と三次元の接slice]
+\label{prop:qa-ou-generic-quintuple-finite-inertia}
+$k$を標数零の代数閉体とし、
+$G_{\mathrm{eff}}=\widetilde G/K$ を
+命題~\ref{prop:qa-ou-scalar-gerbe} の有効quintuple表示群とする。
+一般のquintuple $t$ を、Okawa--Ueda
+\cite[\S3, (3.9)--(3.16)]{OU2014} の
+$SO_4\times SO_4$表示で
+$X=\operatorname{diag}(x_1,x_2,x_3,x_4)$ と書く。
+\[
+ \prod_i x_i\ne0,\qquad
+ \prod_{i<j}(x_i^2-x_j^2)\ne0,\qquad
+ \sum_i x_i^2\ne0
+ \tag{OU-gen}\label{eq:qa-ou-stabilizer-generic-open}
+\]
+を仮定すると、その\emph{剛体化後の}幾何的慣性は
+\[
+ \operatorname{Stab}_{G_{\mathrm{eff}}}(t)
+ \simeq
+ \{\operatorname{diag}(\epsilon_1,\ldots,\epsilon_4):
+       \epsilon_i^2=1,\ \prod_i\epsilon_i=1\}
+       /\langle -I_4\rangle
+ \simeq\mu_2^2 .
+ \tag{OU-inertia}\label{eq:qa-ou-generic-finite-inertia}
+\]
+特に$K\simeq\Gm^4$を消しても
+一般quintupleの全慣性は自明にはならない。
+
+さらに$\mathfrak M_{\mathrm{qui}}^{\mathrm{rig}}
+=[\mathscr G^{\mathrm{nl}}/G_{\mathrm{eff}}]$
+の一般点における
+接空間は三次元で、上記の有限慣性はこれに
+\emph{自明に}作用する。
+対角sliceでは
+\[
+ T_{[t]}\mathfrak M_{\mathrm{qui}}^{\mathrm{rig}}
+ \simeq
+ \bigoplus_{i=1}^4 k\,E_{ii}\big/
+          k\cdot\operatorname{diag}(x_1,\ldots,x_4).
+ \tag{OU-tangent}\label{eq:qa-ou-generic-rigid-tangent}
+\]
+対応する点曲線
+$C=\{\sum u_i^2=\sum x_i^2u_i^2=0\}\subset\PP^3$
+が滑らかな場合、有限慣性の非単位元はすべて$C$上
+固定点を持たず、作用は
+$\operatorname{Jac}(C)[2]$の全平行移動群に一致する。
+これらの平行移動は$\Pic^0(C)$上では恒等に作用する。
+従って適合Picard根の\emph{同型類の四点集合}上では
+この有限慣性は各点を固定するが、
+Picard根torsorの構造群$E[2]$は四点を推移的に動かす。
+両者を抽象群の位数が同じという理由だけで
+同一のdeck作用とみなしてはならない。
+\end{proposition}
+\begin{proof}
+四重テンソルへの$\widetilde G$作用は、両側の
+$\GL_2\times\GL_2$から$\mathrm{GSO}_4$への写像によって
+$\widehat G=\SO_4\times\SO_4\times\Gm$の
+$(g,h,\lambda)\cdot X=\lambda gXh^{\mathsf T}$
+として表される。体$k$が代数閉なので、この表示の像は
+$G_{\mathrm{eff}}$の像と一致する。
+$\widehat G$から作用群への核は
+\[
+ Z=\{(\epsilon I_4,\eta I_4,\epsilon\eta):
+              \epsilon,\eta\in\mu_2\}
+ \simeq\mu_2^2 .
+\]
+従って安定化群を$\widehat G$で計算して
+最後に$Z$で割ればよい。
+
+$\lambda gXh^{\mathsf T}=X$ならば
+$h(X^{\mathsf T}X)h^{\mathsf T}
+=\lambda^{-2}X^{\mathsf T}X$となる。
+双方のtraceを取ると
+$\sum_i x_i^2\ne0$より$\lambda^2=1$。
+$Z$の元を掛けて$\lambda=1$に正規化する。
+$x_i^2$が相異なるので、
+$h$は対角符号行列であり$\det h=1$を満たす。
+さらに$gX=Xh$と全$x_i\ne0$から$g=h$。
+八個の偶数符号行列を同時反転$-I_4$で割ると
+式~\eqref{eq:qa-ou-generic-finite-inertia}の四元が得られる。
+これは標数零で有限étaleなので無限小慣性は零である。
+
+$\mathfrak{so}_4\oplus\mathfrak{so}_4\oplus k$の
+接軌道写像は
+\[
+ (A,B,\alpha)\longmapsto AX-XB+\alpha X.
+\]
+対角成分は$\alpha x_i$、
+各$i<j$の非対角二成分に対する線型写像は
+\[
+ \begin{pmatrix}x_j&-x_i\\-x_i&x_j\end{pmatrix}
+ \begin{pmatrix}A_{ij}\\B_{ij}\end{pmatrix},
+\]
+その行列式は$x_j^2-x_i^2\ne0$である。
+よって軌道接空間は全十二個の非対角方向と
+対角線$kX$からなり、次元$12+1=13$。
+残る対角三次元に対する
+$(D,D)$の共役作用は自明だから、接空間と
+有限慣性作用は表示の通りである。
+
+非単位の偶数符号行列の代表を
+$D=\operatorname{diag}(-1,-1,1,1)$
+（添字を適宜交換）とする。
+その$\PP^3$上の固定点は
+$u_3=u_4=0$または$u_1=u_2=0$のどちらかにある。
+前者では$C$の二式
+$u_1^2+u_2^2=x_1^2u_1^2+x_2^2u_2^2=0$
+の行列式が$x_2^2-x_1^2\ne0$であり、
+後者も同様だから、$C$との交わりは空である。
+したがって有限慣性の各非単位元は
+滑らかな種数一曲線の固定点を持たない位数二自己同型で、
+非零二捩れ点による平行移動に等しい。
+位数四の忠実作用なので全$\operatorname{Jac}(C)[2]$となる。
+楕円曲線の平行移動は$\Pic^0$上で恒等となるので、
+四つの根の同型類を各々固定する。
+これは同型類の作用であり、線束の線型化や
+スタック上の二射の一意性を主張しない。
+\end{proof}
+
+\begin{remark}[OU2014の「一般安定化群」の読み方]
+\label{rem:qa-ou-generic-inertia-source-audit}
+Okawa--Ueda \cite[Theorem 1.1(1)]{OU2014} には
+quintuple表示のgeneral stabilizerを$\Gm^4$とする
+記載がある。これを\emph{全}幾何慣性と解釈すると
+前命題の$\mu_2^2$と一致しない。
+$\Gm^4$は一般安定化群の単位連結成分であり、
+剛体化後にも有限四元群が残る、と区別するのが正確である。
+従って原論文の「剛体化後はGIT商とbirational」を
+スタックの一般安定化群が自明という意味で直接使わない。
+GITの粗空間の有理同値に関する主張とは別である。
+この有限慣性が本稿のpointed忘却射で
+忠実に保存されるかは、point対象への作用を含む
+相対groupoid比較として別途検証する。
+\end{remark}
+
+\begin{theorem}[potentialからquintupleへの一般四重射のスタック的エタール性]
+\label{thm:qa-ou-rigid-potential-quintuple-generic-etale}
+標数零の代数閉体$k$上、$U$を四次元非退化二次空間とする。
+SO表示に関する有効作用群
+\[
+ P=\bigl(\SO(U)\times\Gm\bigr)/
+           \langle(-I,1)\rangle,\qquad
+ Q=\bigl(\SO(U)\times\SO(U)\times\Gm\bigr)/Z
+\]
+を考える。ただし$Z$は命題
+~\ref{prop:qa-ou-generic-quintuple-finite-inertia}の証明に
+現れる位数四の中心核であり、
+$P$と$Q$はそれぞれpotential表示
+$\operatorname{Sym}^2U$とquintuple表示
+$\operatorname{End}U$に忠実に作用する群である。
+同じ二次形式で同一視した対称行列の包含と、
+群準同型
+\[
+ \operatorname{Sym}^2U\hookrightarrow\operatorname{End}U,
+ \qquad (g,\lambda)\longmapsto(g,g,\lambda)
+\]
+は商スタックの射
+\[
+ \iota:\bigl[(\operatorname{Sym}^2U)^{\mathrm{rs}}/P\bigr]
+       \longrightarrow
+       \bigl[(\operatorname{End}U)^{\mathrm{rs}}/Q\bigr]
+ \tag{OU-stack-4}\label{eq:qa-ou-generic-stack-fourfold}
+\]
+を誘導する。ここで$\mathrm{rs}$は
+固有値の非零・二乗の相異性・前命題のtrace条件を
+満たす滑らかなGIT安定稠密開とし、必要に応じて
+双方でさらに同じ像の稠密開へ縮める。
+
+この射は一般点の幾何慣性
+$\mu_2^2\to\mu_2^2$において\emph{同型}であり、
+接写像も同型である。従って$\iota$は
+ある稠密開への制限で、表現可能な有限étale次数四の射となる。
+この四重射は有限慣性$\mu_2^2$を消すrigidificationではなく、
+その慣性を各sheetで保持する。
+\end{theorem}
+\begin{proof}
+潜在的に異なる四つの$\GL_2$作用を、
+OU \cite[\S3, (3.6)--(3.10)]{OU2014}の
+$\Spin_4\simeq\SL_2\times\SL_2$と
+similitude scalarに変換すると、
+上記二つの忠実な有効群とその射になる。
+$Z=\{(\epsilon I,\eta I,\epsilon\eta)\}$なので
+$(g,g,\lambda)\in Z$は
+$g=\pm I$、$\lambda=1$に同値である。
+従って$P\to Q$は単射である。
+
+$x_1,\ldots,x_4$を一般の対角固有値として
+$X=\operatorname{diag}(x_1,\ldots,x_4)$とする。
+$P$の幾何安定化群では
+$\lambda gXg^{\mathsf T}=X$である。
+$\sum_i x_i\ne0$の開へ縮めると
+traceから$\lambda=1$が従い、
+相異なる$x_i$の固有直線の保存により
+$g=\operatorname{diag}(\epsilon_i)$、
+$\prod_i\epsilon_i=1$となる。
+$(-I,1)$で割ると$\mu_2^2$である。
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+により$Q$の同じ点の安定化群も$\mu_2^2$で、
+包含$g\mapsto(g,g)$はこれらを同型にする。
+
+$P$の無限小作用は、
+$\mathfrak{so}_4\oplus k$から対称行列への
+\[
+ (A,\alpha)\longmapsto AX-XA+\alpha X
+\]
+であり、$i<j$の対称非対角成分は
+$(x_j-x_i)A_{ij}$で全て得られる。
+従ってその商の接空間は
+$k^4/k(x_1,x_2,x_3,x_4)$である。
+$Q$側の無限小作用は
+$AX-XB+\alpha X$で、
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+により同じ商接空間となる。
+包含による接写像はこの同定の下で恒等写像である。
+
+正則半単純開では両群作用の安定化群は有限étaleで、
+商スタックは滑らかなDeligne--Mumfordスタックである。
+慣性への単射から射はこの開で代数空間に表現可能であり、
+上記の接写像同型からétaleとなる。
+OU \cite[Theorem 1.1(4)]{OU2014}の
+粗GIT商の射は有限次数四なので、
+分岐と非正則半単純部分の像を避けて開を縮めると、
+この表現可能étale射は有限で各幾何fiberに
+四点を持つ。群oidの点ごとの慣性も同型なので、
+粗空間での四点とスタックの幾何fiberの四対象は
+この開で一致する。
+\end{proof}
+
+\begin{proposition}[一般geometric quintupleの有限慣性はpointed忘却で消えない]
+\label{prop:qa-ou-generic-inertia-faithful-to-h2}
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia} の
+正則半単純な滑らかな非線型geometric quintuple
+$t$ と、その対応するpointed対象
+$y=\overline{\mathcal F}_{\mathrm{geo}}(t)\in\HHstack(k)$
+を考える。
+その$\mu_2^2$-有限慣性からpointed exact自己同値群への
+準同型
+\[
+ \operatorname{Stab}_{G_{\mathrm{eff}}}(t)
+       \longrightarrow\operatorname{Aut}_{\HHstack}(y)
+ \tag{OU-H2-I}\label{eq:qa-ou-h2-generic-inertia-injection}
+\]
+は単射である。
+従ってこの正則半単純滑らかな稠密開への制限では、
+剛体化quintupleから$\HHstack$への射
+~\eqref{eq:qa-geometric-cubic-rigid-map}は
+代数空間に表現可能である。
+ただしこの命題は標的の\emph{全}慣性群、
+接写像の階数、あるいは忘却射のétale性・次数を決定しない。
+\end{proposition}
+\begin{proof}
+Van den Berghの幾何的cubic $\mathbb Z$-代数から
+その点曲線$C$のtwisted homogeneous coordinate
+$\mathbb Z$-代数への標準商
+$D\twoheadrightarrow D_{\mathrm{geom}}$ が存在する
+\cite[Theorem 5.5.6]{VdB2011}。
+その商のtails圏は$\coh C$と同値であり、
+$\qgr D$へexactかつfully faithfulに埋め込まれる。
+本研究の分類主稿でも、二周期偶数環への移送後の
+正則正規商$B/(h)$で同じ包含を証明している
+\cite{QuadricIntrinsic2026}。
+右加群・添字反転による
+$C_{ij}=D_{-j,-i}$の規約でも、
+この幾何的部分圏と点対象の同型類の区別は保たれる。
+
+幾何的商$D\to D_{\mathrm{geom}}$は、
+許容四つ組$(C,\mathcal L_0,\mathcal L_1,\mathcal L_2)$の
+切断乗法から構成するため、その四つ組の自己同型に
+関して自然である。命題
+~\ref{prop:qa-ou-generic-quintuple-finite-inertia} の
+非単位元は$C$上の非零二捩れ平行移動
+$p\mapsto p+\xi$を誘導する。
+従って$\coh C$からの点対象$i_*(k(p))$は
+$i_*(k(p+\xi))$へ移る。
+平行移動に固定点はなく、$k(p)$と$k(p+\xi)$は
+$\coh C$内で非同型である。
+fully faithful性により、その像もpointed Abel圏で
+非同型となる。
+ゆえにこの自己同値は恒等関手と自然同型ではなく、
+慣性準同型の核には非単位元がない。
+
+正則半単純開でsource慣性は有限étaleであり、
+同じ議論を任意の代数閉幾何点に適用できる。
+したがって慣性射が単射となり、
+代数スタックの射の表現可能性の判定から
+この開で代数空間に表現可能である。
+\end{proof}
+
+\begin{theorem}[quintupleから内在的$\mathfrak H_2$への相対smoothnessと一般エタール性]
+\label{thm:qa-quintuple-h2-generic-etale}
+$k$ を標数零の代数閉体とし、非線型geometric quintupleの
+剛体化表示スタックを
+\[
+ \mathfrak Q_{\mathrm{geo}}^{\mathrm{rig}}
+ =[\mathscr G^{\mathrm{nl}}/G_{\mathrm{eff}}],
+ \qquad G_{\mathrm{eff}}=\widetilde G/K
+\]
+と書く。定理~\ref{thm:qa-geometric-cubic-relative-forgetting} の
+根を追加標識としない忘却射
+\[
+ \overline{\mathcal F}_{\mathrm{geo}}:
+ \mathfrak Q_{\mathrm{geo}}^{\mathrm{rig}}\longrightarrow\HHstack
+\]
+は、非線型geometric quintupleの全領域で
+Artinスタックの射としてsmooth、相対次元零である。
+
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia} と
+命題~\ref{prop:qa-ou-generic-inertia-faithful-to-h2}
+の正則半単純な滑らかな非空稠密開
+$\mathfrak Q_{\mathrm{rs}}^{\mathrm{rig}}$ に制限すると、
+この射は\emph{表現可能かつétale}となる。
+特に各幾何点で接複体への射は同型であり、
+有限foundation代数$\Lambda$に対して
+\[
+ \operatorname{HH}^1(\Lambda)=0,\qquad
+ \dim_k\operatorname{HH}^2(\Lambda)=3,\qquad
+ T_{[X]}\mathfrak Q_{\mathrm{rs}}^{\mathrm{rig}}
+ \xrightarrow{\ \sim\ }
+ T_{\overline{\mathcal F}_{\mathrm{geo}}([X])}\HHstack
+ \cong\operatorname{HH}^2(\Lambda).
+ \tag{OU-H2-KS}\label{eq:qa-ou-h2-generic-kodaira-spencer}
+\]
+最後の接空間は
+命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+の$k^4/k(x_1,x_2,x_3,x_4)$である。
+
+ここで証明したétale性は
+$\overline{\mathcal F}_{\mathrm{geo}}$の\emph{一般開での}
+性質である。幾何fiberの一般次数と一般有限慣性の全体は
+次の系~\ref{cor:qa-quintuple-h2-generic-degree-two}で決定するが、
+全cubic境界での表現可能性・étale性は主張しない。
+\end{theorem}
+\begin{proof}
+論文B~\cite[\PaperRef{B}{lem:universal-nonlinear-cubic-h2-family},
+\PaperRef{B}{thm:quintuple-chart-artin-lifting}]{QuadricModuli2026}
+により、射影化した非線型geometric quintupleの開
+$S_{\mathrm e}\subset\mathbb P^{15}$から
+$\HHstack$への、根を選ぶ前の普遍族の射
+$q_{\mathrm e}:S_{\mathrm e}\to\HHstack$は
+表現可能なsmooth射である。
+これは四項窓とその基底を指定されたpointed同型とともに
+Artin small extensionへ持ち上げる定理によっており、
+単なる全幾何点の分類や次元一致の推測ではない。
+
+$\mathscr G^{\mathrm{nl}}\to S_{\mathrm e}$は
+普遍quintupleのテンソル直線の
+非零ベクトルからなる$\mathbb G_m$-torsorであり、
+smoothな相対次元一の射である。
+したがって合成
+\[
+ \mathscr G^{\mathrm{nl}}\longrightarrow
+ S_{\mathrm e}\xrightarrow{q_{\mathrm e}}\HHstack
+\]
+はsmoothであり、定理
+~\ref{thm:qa-geometric-cubic-relative-forgetting}
+の$\overline{\mathcal F}_{\mathrm{geo}}$と
+商atlasを経由して一致する。
+$G_{\mathrm{eff}}$はsmoothな十三次元群だから
+$\mathscr G^{\mathrm{nl}}\to
+[\mathscr G^{\mathrm{nl}}/G_{\mathrm{eff}}]$
+はsmoothな相対次元十三の全射atlasである。
+smoothnessのsmooth被覆による局所判定
+（\href{https://stacks.math.columbia.edu/tag/075T}{Stacks Project, Tag 075T}）から
+$\overline{\mathcal F}_{\mathrm{geo}}$もsmoothとなる。
+$\dim\mathfrak Q_{\mathrm{geo}}^{\mathrm{rig}}
+=16-13=3$であり、論文Bの
+\cite[\PaperRef{B}{thm:global-h2-smooth-finite-type}]{QuadricModuli2026}
+により$\dim\HHstack=3$、両者とも純次元三である。
+相対次元は$3-3=0$となる。
+
+指定した稠密開での有限慣性の単射性は
+命題~\ref{prop:qa-ou-generic-inertia-faithful-to-h2}
+で既に証明した。よって同開では射が代数空間に
+表現可能となる。
+表現可能でsmooth相対次元零の射はétaleである。
+これは相対無限小持上げに関する証明であり、
+Lie軌道階数だけからétale性を推測したものではない。
+
+源の有限慣性は標数零でétaleなのでLie代数が零である。
+étale射は接複体を同型にするから、
+標的の無限小自己同型空間も零となる。
+論文B~\cite[\PaperRef{B}{cor:cubic-formal-h2-abelian}]{QuadricModuli2026}
+は標的の接・無限小自己同型を
+$\operatorname{HH}^2(\Lambda)$と
+$\operatorname{HH}^1(\Lambda)$にそれぞれ同定する。
+源の接空間は命題
+~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+で三次元と直接計算済みであり、
+式~\eqref{eq:qa-ou-h2-generic-kodaira-spencer}が従う。
+\end{proof}
+
+\begin{lemma}[複素乗法点でも二cubic ruling開には追加自己同型がない]
+\label{lem:qa-ou-cm-no-extra-two-cubic-automorphisms}
+$k$を標数零の代数閉体、$E/k$を原点付き楕円曲線とし、
+$\eta,\delta\in E(k)$が
+\[
+ \delta\ne0,\qquad
+ \eta\notin\{0,\delta,2\delta\}
+ \tag{CM-open}\label{eq:qa-ou-cm-two-cubic-open}
+\]
+を満たすとする。
+このとき任意の$\epsilon\in\Aut(E,0)$について以下が成り立つ。
+\begin{enumerate}
+\item $\epsilon(\eta)=\eta$かつ$\epsilon(\delta)=\delta$なら
+$\epsilon=1$または$\epsilon=-1$である。
+後者が可能なのは$\eta,\delta\in E[2]$のときに限る。
+\item $\epsilon(\delta)=\delta$かつ
+$\epsilon(\eta)=2\delta-\eta$なら
+$\epsilon=1$または$\epsilon=-1$である。
+前者の場合は$\eta-\delta\in E[2]$、
+後者の場合は$\delta\in E[2]$が必要十分である。
+\end{enumerate}
+特に$j(E)=0,1728$に由来する追加の位数
+$3,4,6$の自己同型は、
+二つのnormalized foundationがともにcubic型である
+開では、四つ組を保存も交換もできない。
+\end{lemma}
+\begin{proof}
+$\Aut(E,0)$の標数零における分類は
+\cite[Chapter III, Theorem 10.1]{SilvermanAEC1986}による。
+$j=1728$なら$\Aut(E,0)=\{\pm1,\pm\iota\}$、
+$\iota^2=-1$であり、$j=0$なら
+$\Aut(E,0)=\mu_6$である。
+$\epsilon=\pm\iota$のとき
+$\ker(\epsilon-1)=\ker(\epsilon+1)$は
+位数二の群で、非零元は一つだけである。
+これは$1+\iota=\iota(1-\iota)$と
+$\deg(1-\iota)=2$から従う。
+$\epsilon\delta=\delta$、$\delta\ne0$なら
+$\delta$はその唯一の非零元である。
+$\epsilon\eta=\eta$は$\eta=\delta$を強制する。
+一方、交換条件は
+$(\epsilon+1)\eta=2\delta=0$なので
+$\eta=0$または$\delta$を強制する。
+いずれも仮定に反する。
+
+$j=0$で$\epsilon$が原始六乗根の場合、
+$1-\epsilon$は次数一の自己同型であるため
+$\epsilon\delta=\delta$は$\delta=0$を強制する。
+$\epsilon$が位数三の場合は
+$1+\epsilon=-\epsilon^2$が単元なので、
+交換条件
+$(1+\epsilon)\eta=2\delta=(1+\epsilon)\delta$
+は$\eta=\delta$を強制する。
+保存条件のもとでは
+$\ker(\epsilon-1)\simeq C_3$の
+二つの非零元が$\delta,\eta$でなければならず、
+$\eta=-\delta=2\delta$となる。
+これも仮定に反する。
+
+残る$\epsilon=\pm1$を代入すると、
+保存条件では$-1$が可能なのは
+$2\eta=2\delta=0$のときである。
+交換条件では$\epsilon=1$が
+$2(\eta-\delta)=0$と同値、
+$\epsilon=-1$が$2\delta=0$と同値となる。
+\end{proof}
+
+\begin{lemma}[CM点での楕円変形には$j$でなくlevel-two座標を使う]
+\label{lem:qa-ou-cm-level-two-deformation-coordinate}
+標数零の滑らかな楕円曲線$E$の形式変形を
+フルlevel-two標識の有限étale被覆へ引き戻すと、
+Legendre表示
+\[
+ E_\lambda:\quad y^2=x(x-1)(x-\lambda),\qquad
+ \lambda\notin\{0,1\}
+\]
+のパラメータ$\lambda$を曲線変形の局所座標に取れる。
+\[
+ j(\lambda)=
+ 256\,\frac{(\lambda^2-\lambda+1)^3}
+              {\lambda^2(\lambda-1)^2},\qquad
+ j(\lambda)-1728=
+ 64\,\frac{(\lambda+1)^2(\lambda-2)^2(2\lambda-1)^2}
+           {\lambda^2(\lambda-1)^2}.
+ \tag{CM-lambda}\label{eq:qa-ou-cm-legendre-j}
+\]
+特に$j=0$では$j$は$\lambda$に三重、
+$j=1728$では二重に分岐するので、
+局所粗分岐の証明で $j$ を一つの形式変形座標に取る方法は、
+この二値ではそのまま使えない。
+
+他方、二cubic開~\eqref{eq:qa-ou-cm-two-cubic-open}
+上で前補題が適用できる限り、曲線変形の座標を
+$s=\lambda-\lambda_0$、線束差の変形を
+相対形式群座標$u,v$で取れる。
+ruling交換$R$と反転$[-1]$は$\lambda$を固定し、
+$u,v$には以前計算した整数係数の線形変換で作用する。
+従って片側二捩れ座での反射$(1,1,-1)$と
+二つの特別座の交点での独立符号変更・横断$A_1$
+という局所型は、$j=0,1728$でも
+追加のCM安定化群がない二cubic開ではそのまま成立する。
+\end{lemma}
+\begin{proof}
+フルlevel-two標識は三つの非零二捩れ点の順序を
+記録するので、$\PP^1$上の四分岐点を
+$(0,1,\lambda,\infty)$に正規化する。
+この操作は変形族に対してétale局所で可能であり、
+標数零では$E[2]$は有限étaleである。
+式~\eqref{eq:qa-ou-cm-legendre-j}は
+Legendreの判別式と三次不変式からの直接計算で、
+後半の恒等式も多項式展開で確かめられる。
+$\lambda^2-\lambda+1$の根は単根なので
+$j$の零点の位数は三、$j-1728$の零点の位数は
+指定した三点でそれぞれ二である。
+一方、level-two標識を固定すると非自明な
+複素乗法自己同型は三つの非零二捩れ点の
+置換を誘導して標識を保てない。
+残る$[-1]$は各二捩れ点を固定するが、
+前補題により二cubic開の四つ組への作用は
+既に扱ったものだけである。
+$\lambda$はその$[-1]$でも不変で、
+相対楕円形式群の対数は任意の底変更と整合する。
+従って$ruling$変換の法表現は従来と同じとなる。
+\end{proof}
+
+\begin{proposition}[$j=0$の一cubic ruling例外と$A_4$慣性]
+\label{prop:qa-ou-cm-jzero-one-cubic-a4}
+$k$を標数零の代数閉体とする。
+$j(E)=0$とし、位数三の原点固定自己同型
+$\rho$を一つ取り、
+\[
+ 0\ne\delta\in\ker(\rho-1)\simeq C_3,
+ \qquad \eta=2\delta=-\delta
+ \tag{CM-A4}\label{eq:qa-ou-cm-a4-parameters}
+\]
+と置く。任意の$L_0\in\Pic^2(E)$に対し、
+$L_1=L_0\otimes\eta$、
+$L_2=L_0\otimes\delta$による四つ組は
+Van den Berghの滑らかなgeometric cubic型であるが、
+ruling交換後の四つ組はcubic型ではない。
+その剛体化quintupleの幾何的自己同型群は
+\[
+ \Aut_{\mathrm{qui}}(E,L_0,L_1,L_2)
+       \simeq E[2]\rtimes\langle\rho\rangle
+       \simeq(\mathbb Z/2)^2\rtimes C_3
+       \simeq A_4 .
+ \tag{CM-A4-I}\label{eq:qa-ou-cm-a4-inertia}
+\]
+また内在的pointed対象$y$の全自己同値群も
+$A_4$であり、剛体化quintupleから$\HHstack$への
+忘却のこの点における2-fiberは、
+自明な慣性を持つ\emph{ただ一つ}の対象からなる。
+この忘却射は、この点で表現可能étaleである。
+
+例えば$E:y^2=x^3+1$、
+$\rho(x,y)=(\zeta_3x,y)$、
+$\delta=(0,1)$、$\eta=(0,-1)$は
+式~\eqref{eq:qa-ou-cm-a4-parameters}を満たす。
+\end{proposition}
+\begin{proof}
+$\ker(\rho-1)$は次数三のisogenyの核で、
+その二つの非零元は三捩れ点である。
+よって$\eta=2\delta\ne0,\delta$かつ$\delta\ne0$
+なので、三つの次数二線束は相異なり
+滑らかなgeometric cubicを定める
+\cite[Definition 5.3.1, Theorem 5.5.10]{VdB2011}。
+しかしruling交換は
+$\eta'=2\delta-\eta=0$を与えるので、
+交換後には最初の二つの次数二線束が一致し、
+geometric cubicではない
+\cite[\PaperRef{B}{lem:elliptic-two-reflections}]{QuadricModuli2026}。
+
+$L_0$が$\mathcal O_E(2o)$となる原点$o$を選び直す。
+$\rho$の固定原点はこの選択と異なってもよいが、
+$[2]:E\to E$の全射性により、各$\rho$の固定
+$\eta,\delta$作用を実現する曲線自己同型の
+translation部分は一意な$E[2]$-torsorとして選べる。
+原点を固定する部分の候補は、
+$\eta,\delta$をともに固定する
+$\Aut(E,0)$の元である。
+$\rho$の三乗巡回群がこれを満たすが、
+$-1$は三捩れ非零点を固定しない。
+他の原始六乗根も非零$\delta$を固定しない。
+従って安定化群は$E[2]$による拡大で位数十二である。
+$L_0=\mathcal O_E(2o)$とし、$\rho$の原点を
+$o$に取るように最初の表示を平行移動で置き直せば
+$\rho$は三つの線束を保つ実際の位数三の
+自己同型となるため拡大は分裂する。
+$\rho$は$E[2]\setminus\{0\}$を三巡回置換する。
+よって半直積は$A_4$である。
+Van den Berghのquintuple復元と
+論文Bのfoundation groupoidの全充満性から
+表示の自己同型群も同じである。
+
+構造対象から始まる内在的normalized foundationは
+論文Bの
+\cite[\PaperRef{B}{cor:two-intrinsic-foundations}]{QuadricModuli2026}
+でちょうど二つに限られる。
+一つはcubic、もう一方はnoncubicなので、
+pointed自己同値は両者を交換できない。
+同論文の
+\cite[\PaperRef{B}{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+により全pointed自己同値はcubic foundation側の
+表示自己同型で尽くされる。
+従って全慣性も$A_4$となる。
+命題~\ref{prop:qa-forgetful-homotopy-fiber}の
+自己同型群剰余類の公式から
+相対2-fiberは一点かつその慣性は自明となる。
+最後に論文Bの普遍quintupleのsmooth相対次元零と、
+この点での慣性単射を合わせると
+忘却射は表現可能étaleである。
+
+例では$\rho$の固定点$x=0$の二点は
+三次曲線の変曲点で位数三であり、
+互いに負元となる。
+\end{proof}
+
+\begin{corollary}[一cubic ruling境界では忘却fiberが一点となる]
+\label{cor:qa-ou-one-cubic-fiber-and-nonfiniteness}
+標数零の代数閉体上の滑らかな許容楕円四つ組
+$U=(E,L_0,L_1,L_2)$が
+\[
+ \delta\notin E[2],\qquad \eta=2\delta
+ \tag{one-cubic}\label{eq:qa-ou-one-cubic-divisor}
+\]
+を満たすとする。
+このとき$U$は非線型geometric cubicで、
+もう一つのnormalized foundationはnoncubicである。
+剛体化quintupleから$\HHstack$への忘却は
+この点で\emph{表現可能étale}であり、
+$y=\overline{\mathcal F}_{\mathrm{geo}}(U)$の
+幾何的2-fiberは自明慣性を持つただ一つの対象からなる。
+またquintuple側の全慣性と
+$\Aut_{\HHstack}(y)$は同型である。
+
+一般の二cubic locusのfiberは二点なので、
+この一cubic境界を含む連結な開において
+quintuple忘却を\emph{有限étale次数二の射として
+延長することは不可能}である。
+失われる第二sheetは、ruling交換後に必要となる
+noncubic foundationであり、stack的な分岐ではない。
+\end{corollary}
+\begin{proof}
+$\delta\notin E[2]$だから
+$\delta\ne0$かつ$\eta=2\delta\ne0,\delta$であり、
+三つの次数二線束は相異なる。
+よって$U$は滑らかなgeometric cubicを与える。
+論文Bの
+\cite[\PaperRef{B}{lem:elliptic-two-reflections},
+\PaperRef{B}{cor:two-intrinsic-foundations}]{QuadricModuli2026}
+ではruling交換後の第一差は
+$\eta'=2\delta-\eta=0$となり、
+最初の二つの次数二線束が一致するため
+もう一方はnoncubicとなる。
+
+pointed自己同値はnormal foundationの非順序対を
+保つが、cubicであることは復元される
+$\mathbb Z$-代数の条件なので保存する。
+従ってこの点では唯一のcubic foundationを保存し、
+論文Bの全充満なfoundation groupoid
+\cite[\PaperRef{B}{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+により全pointed自己同値群は
+quintuple表示の剛体化自己同型群と一致する。
+同様に幾何的2-fiberの対象はcubic foundationの
+ただ一つの同型類に対応し、
+慣性の核もないので自明慣性の一点となる。
+
+幾何的quintupleの自己同型は
+$E$の自己同型として忠実に作用し、
+点曲線商のfully faithful包含
+$\coh E\hookrightarrow\qgr D$によって
+pointed自己同値へ単射となる。
+論文Bの普遍nonlinear cubic smooth atlasと
+定理~\ref{thm:qa-quintuple-h2-generic-etale}の
+smooth相対次元零の結論から、
+この点でも忘却は表現可能étaleである。
+
+有限étale次数二の射は連結な底上で全てのfiberが
+二点となる。一方、上のfiberは一点で、
+二cubic一般点では系
+~\ref{cor:qa-quintuple-h2-generic-degree-two}
+により二点である。従って同じ開に有限étale
+次数二として延長できない。
+\end{proof}
+
+\begin{corollary}[一cubic境界を横断する内在的二sheetの実現]
+\label{cor:qa-ruling-cover-one-cubic-extension}
+式~\eqref{eq:qa-ou-one-cubic-divisor}の
+一cubic楕円点の任意の有限型smooth近傍上でも、
+$\pi_{\mathrm{rul}}$は有限étale次数二のままである。
+その二つの幾何sheetは、
+一つのcubic normal foundationと、
+もう一つの\emph{noncubic} normal foundationの選択である。
+従って系~\ref{cor:qa-ou-one-cubic-fiber-and-nonfiniteness}
+で示した「有限étale次数二として延長できない」という
+障害は、\emph{quintupleだけから作る}忘却射
+の障害であって、normal foundation全体の
+選択被覆の障害ではない。
+\end{corollary}
+\begin{proof}
+論文Bの定理~\ref{thm:qa-global-two-ruling-etale-cover}の
+有限étale被覆をこの近傍へ基底変更する。
+論文Bの二foundationの内在性と
+\cite[\PaperRef{B}{lem:elliptic-two-reflections}]{QuadricModuli2026}
+の$\eta=2\delta$の計算から、
+一方がcubic、他方がnoncubicと分かる。
+二つのnormal foundationは
+Artin基底でそれぞれ一意に持ち上がる
+（命題~\ref{prop:qa-ou-formal-two-ruling-lifts}）。
+従って有限étale被覆の二sheetは
+形式変形でも境界を越えて維持される。
+\end{proof}
+
+\begin{corollary}[$j=0$の$A_4$点の三次元接表現と粗形式商]
+\label{cor:qa-ou-cm-a4-tangent-representation}
+命題~\ref{prop:qa-ou-cm-jzero-one-cubic-a4}の
+具体例
+\[
+ E_0:y^2=x^3+1,\quad
+ \delta_0=(0,1),\quad\eta_0=(0,-1)
+\]
+で、内在的$\HHstack$および剛体化quintupleの
+三次元接空間における$A_4$の作用は、
+正規部分群$E[2]\simeq C_2^2$上では自明であり、
+$A_4/E[2]\simeq C_3$の生成元に対し
+\[
+ (a,u,v)\longmapsto
+   (\zeta_3^2a,\zeta_3u,\zeta_3v),
+ \qquad \zeta_3^3=1,\quad\zeta_3\ne1
+ \tag{CM-A4-T}\label{eq:qa-ou-cm-a4-tangent-weights}
+\]
+となる形式座標を取れる。
+したがって対応する局所的な形式粗不変式環は
+\[
+ k[[a,u,v]]^{C_3},\qquad
+ C_3\text{ の重み }(2,1,1)\pmod3
+ \tag{CM-A4-Q}\label{eq:qa-ou-cm-a4-coarse-invariants}
+\]
+であり、孤立した三次元巡回商特異点
+$\frac13(2,1,1)$を持つ。
+この例は一cubic rulingの点であり、
+一般の有限étale二重忘却の欠けた第二sheetが、
+粗空間の特異性や分岐の「もう一方のsheet」として
+存在することを意味しない。
+\end{corollary}
+\begin{proof}
+最初の次数二線束$L_0=\mathcal O_{E_0}(2o)$を保つ
+変形を取る。楕円曲線自体の一パラメータversal族は
+\[
+ E_a:\quad y^2=x^3+ax+1
+\]
+で記述できる。$[3]$は標数零で有限étaleなので
+$\delta_0,\eta_0$は局所的に三捩れsection
+$\delta_a,\eta_a=2\delta_a$へ一意に延長できる。
+それらからの相対形式群の偏差を$u,v$として、
+$\delta,\eta$を独立に動かせる。
+したがって$(a,u,v)$は四つ組表示の
+三次元の形式変形座標となる。
+
+原点固定自己同型
+$\rho(x,y)=(\zeta_3x,y)$は、
+$E_a$を$E_{\zeta_3^2a}$へ写す。
+よって曲線変形の基底座標は
+$a\mapsto\zeta_3^2a$となる。
+$\rho$は$\delta_0,\eta_0$を固定し、
+相対楕円形式群の接空間では
+$x\mapsto\zeta_3x$によって
+$u,v\mapsto\zeta_3u,\zeta_3v$となる。
+標数零の有限群作用は形式的に線型化できるので、
+全次数で式~\eqref{eq:qa-ou-cm-a4-tangent-weights}
+を実現する形式座標を取れる。
+他方、$E[2]$のtranslationは$\Pic^0(E)$の差と
+楕円曲線の変形を恒等に保つため、接作用も恒等である。
+
+命題~\ref{prop:qa-ou-cm-jzero-one-cubic-a4}で
+sourceとtargetの慣性が同型な$A_4$で、
+忘却射がétaleであることを証明した。
+従って両接表現は一致する。
+$C_3$の三重固有値はいずれも$1$でないので、
+固定部分空間は零次元であり、
+生成元はpseudo-reflectionでない。
+よって不変式環は原点に孤立した
+非正則な巡回商特異点を持つ。
+\end{proof}
+
+\begin{corollary}[一般pointed忘却の幾何次数は二]
+\label{cor:qa-quintuple-h2-generic-degree-two}
+定理~\ref{thm:qa-quintuple-h2-generic-etale}の開をさらに縮め、
+対応する滑らかな楕円四つ組
+$U=(E,L_0,L_1,L_2)$ について
+\[
+ \eta=[L_1]-[L_0],\quad
+ \delta=[L_2]-[L_0]\in\Pic^0(E),\qquad
+ \delta\notin E[2],\quad
+ \eta-\delta\notin E[2],\quad
+ \eta\notin\{0,2\delta\}
+ \tag{OU-H2-gen}\label{eq:qa-ou-h2-two-rulings-open}
+\]
+を仮定する。この条件は非空な稠密開を定める。
+このとき、固定したpointed対象
+$y=(\mathcal C,\mathcal O)$の
+$\overline{\mathcal F}_{\mathrm{geo}}$に関する
+幾何的2-fiberは、自己同型群が自明な
+\emph{二つの対象}からなる。
+それらは$y$の二つの内在的normalized foundationを
+選ぶことに対応する。
+従って一般の表現可能étale忘却射の幾何次数は二である。
+さらに適切な稠密開へ制限すると
+この忘却射は有限étale次数二となる。
+
+この次数二と、
+定理~\ref{thm:qa-ou-rigid-potential-quintuple-generic-etale}
+の\emph{表示間}の次数四、
+ならびにPicard平方根の四つの局所選択とは異なる。
+\end{corollary}
+\begin{proof}
+論文Bの
+\cite[\PaperRef{B}{cor:two-intrinsic-foundations}]{QuadricModuli2026}
+によれば$y$の構造対象から始まるnormalized foundationは、
+各項の同型までちょうど二つである。
+第一のfoundationは$U$を与え、
+もう一方は同論文
+\cite[\PaperRef{B}{lem:elliptic-two-reflections}]{QuadricModuli2026}
+のruling交換により
+\[
+ R(U)=(E,L_0L_1L_2^{-1},L_2,L_1),\qquad
+ (\eta,\delta)\longmapsto(2\delta-\eta,\delta)
+\]
+を与える。式~\eqref{eq:qa-ou-h2-two-rulings-open}の条件で
+両者は非線型geometric cubicに属する。
+Van den Berghのquintuple復元
+\cite[Theorem 5.5.10]{VdB2011}により、
+選んだ各normalized foundationは
+$G_{\mathrm{eff}}$による同型を除いて一意の
+quintuple表示を定める。
+従って忘却の幾何的2-fiberには高々二つの
+quintuple同型類があり、各foundationから少なくとも一つを得る。
+
+この二つが同型なら、$U$と$R(U)$は
+曲線同型を介した四つ組として同型である。
+任意の$E$の自己同型はtranslationと
+$\epsilon\in\Aut(E,0)$の合成であり、translationは
+$\Pic^0(E)$の差に自明に作用する。
+よって必要条件は
+\[
+ \epsilon(\delta)=\delta,\qquad
+ \epsilon(\eta)=2\delta-\eta.
+\]
+補題~\ref{lem:qa-ou-cm-no-extra-two-cubic-automorphisms}
+により、$j(E)=0,1728$を含めて
+$\epsilon\in\{\pm1\}$に限られる。
+$\delta\notin E[2]$なので$\epsilon=1$しかない。
+このとき第二式は$2(\eta-\delta)=0$となり、
+$\eta-\delta\notin E[2]$に反する。
+従って二つは異なる。
+
+さらに論文Bの
+\cite[\PaperRef{B}{cor:h2-point-groupoid-foundation}]{QuadricModuli2026}
+によれば、pointed自己同値は二つのfoundationを
+置換し、そのうち一方を保つ成分は
+quintuple表示の剛体化自己同型群と一致する。
+上で二つのfoundationを交換する自己同値が
+存在しないことを示したから、
+$\operatorname{Aut}_{\HHstack}(y)$は
+両者を保つ群に等しい。
+この群は命題~\ref{prop:qa-ou-generic-quintuple-finite-inertia}
+の$\mu_2^2$である。
+従って各源点の慣性から標的慣性への写像は同型である。
+相対2-fiberの自己同型はその核なので自明、
+また相対fiberの同型類に関する
+命題~\ref{prop:qa-forgetful-homotopy-fiber} の剰余集合は
+各quintuple同型類に対して一点になる。
+よってfiberはちょうど二つの離散的対象を持つ。
+
+定理~\ref{thm:qa-quintuple-h2-generic-etale}により忘却射はこの開で表現可能étale、
+したがって局所準有限である。
+ここでの射は有限型かつ準分離であり、
+一般fiberは有限なので、
+\href{https://stacks.math.columbia.edu/tag/0BBA}{Stacks Project, Tag 0BBA,
+Lemma 68.21.1}を標的のsmooth atlas上で適用し、
+étale降下を用いて標的の稠密開へ縮めると有限となる。
+もともとétaleだから、その開では有限étaleである。
+その次数は上で示した二である。
+\end{proof}
+

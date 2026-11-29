@@ -1,0 +1,151 @@
+% !TeX root = ../nc-quadric-surface-good-moduli.tex
+% 2026-11-29 / v0.1。
+\subsection{OU四重射の有限群と特殊fiber}
+
+\begin{proposition}[OU四重射の全符号群と一般 Galois 閉包]
+\label{prop:qa-ou-fourfold-s4-monodromy}
+Okawa--Ueda \cite[\S5, (5.3), (5.8)]{OU2014} の
+potential GIT から quintuple GIT への有限射は、
+\emph{同論文(5.3)の四固有値の対称群と整合するように}
+対角表示を読み直すと
+\[
+ \PP^3/S_4^{\mathrm{coord}}
+ \longrightarrow
+ \PP^3/\bigl((\mathbb Z/2)^3\rtimes
+                    S_4^{\mathrm{coord}}\bigr)
+ \tag{OU-4}\label{eq:qa-ou-fourfold-diagonal}
+\]
+である。ここで $(\mathbb Z/2)^3$ は四座標の
+\emph{偶数個の符号変更}からなる群であり、
+同時に全四座標を反転する元は $\PP^3$ 上自明に作用する。
+従って有効符号群と有効全群は
+\[
+ V=\bigl\{(\epsilon_1,\ldots,\epsilon_4)\in\mathbb F_2^4:
+             \textstyle\sum_i\epsilon_i=0\bigr\}
+        /\langle(1,1,1,1)\rangle
+   \simeq\mathbb F_2^2,\qquad
+ G=V\rtimes S_4^{\mathrm{coord}},\quad |G|=96.
+ \tag{OU-G}\label{eq:qa-ou-projective-effective-group}
+\]
+$S_4^{\mathrm{coord}}$ の $V$ への作用は、
+四点を二組へ分ける三つの分割の置換作用を通じて
+\[
+ S_4^{\mathrm{coord}}\twoheadrightarrow
+ \operatorname{GL}_2(\mathbb F_2)\simeq S_3
+\]
+へ因数分解し、その核は
+\[
+ K_4=\{1,(12)(34),(13)(24),(14)(23)\}\simeq(\mathbb Z/2)^2.
+\]
+一般位置の関数体拡大
+$k(\PP^3)^{S_4^{\mathrm{coord}}}/k(\PP^3)^G$
+は次数四で、非 Galois であり、その Galois 閉包の群は
+\[
+ G/K_4\simeq V\rtimes\operatorname{GL}_2(\mathbb F_2)
+ \simeq\operatorname{AGL}_2(\mathbb F_2)
+ \simeq S_4^{\mathrm{mon}}.
+ \tag{OU-mon}\label{eq:qa-ou-galois-closure-s4}
+\]
+従って座標を置換する $S_4^{\mathrm{coord}}$ と
+四枚のsheetのmonodromy群 $S_4^{\mathrm{mon}}$ は、
+同じ抽象群でも異なる役割を持つ。
+\end{proposition}
+\begin{proof}
+原論文の式~(5.3)は四つの固有値の不変式環を
+$k[x_1,x_2,x_3,x_4]^{S_4}=k[f_1,f_2,f_3,f_4]$
+と明示する。しかし(5.8)直後の商表示には
+二箇所 $S_3$ と印刷されており、(5.3)と不整合である。
+ここで使う $S_4$ は(5.3)の四座標の任意の置換から
+導出した\emph{訂正解釈}であり、(5.8)の印刷内容を
+そのまま引用したものではない。
+偶数符号群 $(\mathbb Z/2)^3$ の
+同時反転の中心二元を割ると
+式~\eqref{eq:qa-ou-projective-effective-group} の $V$ と
+$G$ が得られる。非零の $V$ の三元は、四点集合を二対に分ける
+$\{12|34,13|24,14|23\}$ と同一視される。
+その置換に対する $S_4$ の核は上記 $K_4$ である。
+
+$H=S_4^{\mathrm{coord}}\subset G$ とする。
+$G/H$ は四元集合 $V$ と同一視され、
+$(v,\sigma)\in V\rtimes H$ は $u\in V$ に
+$u\mapsto v+\sigma(u)$ と作用する。
+この作用の核は $K_4$ なので、像は
+$V\rtimes\operatorname{GL}_2(\mathbb F_2)$、
+位数 $4\cdot6=24$ の四元上忠実な置換群である。
+従って像は $S_4^{\mathrm{mon}}$ に等しい。
+一般の対角座標で $G$ の射影作用の安定化群は自明だから、
+有限群不変体の次数は $[G:H]=4$ となる。
+$H$ の全共役の共通部分 $\operatorname{Core}_G(H)$ は、
+$G/H$ への置換作用の核 $K_4$ である。
+従って関数体拡大の Galois 閉包は
+$k(\PP^3)^{K_4}$ で、その Galois 群は $G/K_4$。
+位数・核・四元への全置換は
+\path{computations/verify_ou_fourfold.py} で検算できる。
+\end{proof}
+
+\begin{corollary}[古典 conifold の像の上の GIT ファイバー]
+\label{cor:qa-ou-classical-scheme-fiber}
+標数零の代数閉体 $k$ 上で、古典 potential
+$\Phi_0=a_1b_1a_2b_2-a_1b_2a_2b_1$ の quintuple GIT 商での像を $q_0$ とする。
+命題~\ref{prop:qa-ou-fourfold-s4-monodromy} の有限射の $q_0$ 上の
+スキーム論的ファイバーは
+\[
+ \operatorname{Spec} k\ \amalg\ \operatorname{Spec} k[t]/(t^3)
+\]
+である。被約点はそれぞれ固有値 $[1:1:1:1]$ と $[1:1:-1:-1]$ で表される。
+従って、このファイバーの幾何点と、可換二次曲面上の四種類の適合
+Serre 平方根 \cite[\PaperRef{A}{thm:commutative-four-roots}]{QuadricIntrinsic2026}
+との間には全単射がない。
+\end{corollary}
+\begin{proof}
+$z_{ij}=a_i\otimes b_j$ とすると、巡回語を二つの長さ二のブロックに分けた
+$\Phi_0$ は $\operatorname{Sym}^2 U$ で
+$z_{11}z_{22}-z_{12}z_{21}$ となる。この行列式の偏極が
+$U=k^2\otimes k^2$ の直交形式であり、この形式で $U$ と $U^\vee$ を
+同定すると対応する自己準同型は恒等のスカラー倍である
+\cite[(1.2), (3.5)--(3.9), (5.1)--(5.8)]{OU2014}。
+従って $q_0$ の対角代表は $[1:1:1:1]$ である。
+
+固有値 $x=(x_1,\ldots,x_4)$ の基本対称式を $s_i=e_i(x)$、
+二乗の基本対称式を $h_i=e_i(x_1^2,\ldots,x_4^2)$ と書く。
+始域の対称式環は $k[s_1,s_2,s_3,s_4]$ であり、偶数個の符号変更も
+許す終域の環は $k[h_1,h_2,h_3,s_4]$ である。実際、符号不変な
+単項式は各指数がすべて偶数またはすべて奇数であり、
+$h_4=s_4^2$ である。$h_1\ne0$ 上で $h_1=4$ と正規化すると、
+射影スケールの残りは同時符号反転 $\mu_2$ である。
+この切片で $q_0$ は $(h_2,h_3,s_4)=(6,4,1)$ となる。
+従ってファイバーの座標環は、この値と $h_1=4$ を課した始域の環の
+$\mu_2$ 不変部分である。これは次数零の局所化を上の切片で書いたもので、
+標数零では終域から来る四つの不変な方程式による商と不変部分を取る操作は可換する。
+
+積 $\prod_i(1+x_i z)(1-x_i z)$ の係数を比べると
+\[
+ h_1=s_1^2-2s_2,\quad h_2=s_2^2-2s_1s_3+2s_4,\quad
+ h_3=s_3^2-2s_2s_4 .
+\]
+$u=s_1,\ v=s_3$ と置くと $s_4=1$, $s_2=(u^2-4)/2$ であり、
+残る式は $v^2=u^2$ と $u^4-8u^2-8uv=0$ になる。
+同時符号反転の不変環は $A=u^2,B=uv,C=v^2$ と関係 $AC=B^2$ で与えられる。
+$C=A$, $B=A^2/8-A$ を消去すると
+\[
+ k[A]/\bigl(A^3(A-16)\bigr)
+ \simeq k[A]/(A^3)\times k .
+\]
+$[1:1:1:1]$ が $A=16$ に、二正二負の代表が $A=0$ に対応する。
+\end{proof}
+
+\begin{remark}[OU原論文の式(5.3)と(5.8)の不整合]
+\label{rem:qa-ou-source-s3-s4-discrepancy}
+\cite[\S5, p.~9]{OU2014} の(5.3)は $S_4$ を用いる。
+一方、(5.8)の直後の商表示では
+$S_3$ が二度印刷されている。
+前者は四つの固有値の全対称式
+$f_1,f_2,f_3,f_4$ と、(5.7)の
+$\PP(1,2,3,4)$ の記述に直接対応する。
+三座標しか置換しない $S_3$ では同じ不変環にはならない。
+本節の四重被覆は(5.3)の $S_4$ に従って再構成したもので、
+(5.8)の印刷上の不整合を明示的に訂正して扱う。
+GIT有限射そのものとその次数四は
+\cite[Theorem~1.1(4)]{OU2014} の既知の結論である。
+\end{remark}
+
